@@ -55,9 +55,25 @@ function fold(title,items){
   if(!items?.length) return "";
   return `<details class="block fold"><summary>${title}</summary><ul>${items.map(x=>`<li>${x}</li>`).join("")}</ul></details>`;
 }
+const SUSPENDED_TOOLS = ["coamox14","augmentin228","cloxacillin-ssti","seizure-benzo","dexamethasone-croup","magnesium-iv-asthma","aeba-bundle","maintenance-deficit","oseltamivir"];
+const SAFETY_MSG={
+  "Invalid input. Check age, weight, concentration and dehydration.":"safetyInvalid",
+  "Enter a valid age in years before calculating.":"safetyAge",
+  "Age/weight combination requires manual verification.":"safetyAgeWeight",
+  "Enter a positive concentration or leave blank.":"safetyConc",
+  "Calculator temporarily suspended pending clinical validation of dose, indication or formulation. Use the current source guideline and local protocol.":"safetySuspended"
+};
+function safetyText(msg){ const k=SAFETY_MSG[msg]; return {h:t("safetyStop"), m:k?t(k):msg}; }
 function toolButtons(c){
   const tl=caseTools[c.id]; if(!tl) return "";
-  return `<div class="case-tools"><span class="small">${t("doseTool")}</span>${tl.map(([v,l])=>`<button type="button" class="chip tool-link" data-tool="${v}">${l} →</button>`).join("")}</div>`;
+  return `<div class="case-tools"><span class="small">${t("doseTool")}</span>${tl.map(([v,l])=>SUSPENDED_TOOLS.includes(v)
+    ? `<button type="button" class="chip tool-link suspended" data-tool="${v}" title="${t("suspendedTitle")}">⏸ ${l} — ${t("suspendedShort")}</button>`
+    : `<button type="button" class="chip tool-link" data-tool="${v}">${l} →</button>`).join("")}</div>`;
+}
+function markSuspendedOptions(){
+  [...els.doseSelect.options].forEach(o=>{ if(!SUSPENDED_TOOLS.includes(o.value)) return;
+    if(!o.dataset.base) o.dataset.base=o.textContent;
+    o.textContent=`⏸ ${o.dataset.base} (${t("suspendedShort")})`; });
 }
 // ---- favourites & recently viewed (stored only in this browser) ----
 function loadList(k){try{const v=JSON.parse(localStorage.getItem(k)||"[]");return Array.isArray(v)?v.filter(id=>cases.some(c=>c.id===id)):[];}catch(e){return [];}}
@@ -244,7 +260,7 @@ function doseTool(){
   else if (weight>150 || (age<1 && weight>15) || (age<12 && weight>90)) safetyError="Age/weight combination requires manual verification.";
   else if (els.concentration.value!=="" && (!Number.isFinite(conc)||conc<=0)) safetyError="Enter a positive concentration or leave blank.";
   else if (blocked.includes(tool)) safetyError="Calculator temporarily suspended pending clinical validation of dose, indication or formulation. Use the current source guideline and local protocol.";
-  if(safetyError){els.dose.innerHTML='<h3>Safety stop</h3><p class="dose-caution" role="alert">'+safetyError+'</p>';els.dose.classList.remove("hidden");return;}
+  if(safetyError){const tr=(typeof safetyText==="function")?safetyText(safetyError):{h:"Safety stop",m:safetyError};els.dose.innerHTML='<h3>'+tr.h+'</h3><p class="dose-caution" role="alert">'+tr.m+'</p>';els.dose.classList.remove("hidden");return;}
   let answer="",note="",caution="",syr=null;
   let weightWarn="";
   if(weight>150) weightWarn="Weight above 150 kg — check for a typing error.";
@@ -547,7 +563,7 @@ scoreWrap.addEventListener("click",e=>{const b=e.target.closest(".tool-link"); i
 // language
 const langBtn=document.getElementById("langToggle");
 function syncLangUi(){
-  applyI18n(); langBtn.textContent=t("langBtn");
+  applyI18n(); langBtn.textContent=t("langBtn"); markSuspendedOptions();
   document.getElementById("versionBadge").textContent=`v3.0 safety review · ${cases.length} ${t("topics")} · NAG 23 Nov 2026`;
   doseToggle.textContent=t(dosePanelWrap.classList.contains("hidden")?"doseBtn":"doseBtnClose");
   scoreToggle.textContent=t(scoreWrap.classList.contains("hidden")?"toolsBtn":"toolsBtnClose");

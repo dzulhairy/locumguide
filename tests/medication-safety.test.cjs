@@ -18,3 +18,9 @@ test('dose-specific arithmetic boundaries in actual calculator branches (not cli
  for(const [w,expected] of [[10,100],[40,400],[50,500],[60,500]])assert.equal(evaluate('azithro5',/const d1=(Math\.min\(weight\*10,500\)), d25=/,w),expected);
  for(const [w,expected] of [[10,750],[20,1500]])assert.equal(evaluate('ors-plan-b',/const total=([^,]+), hourly=/,w),expected);
 });
+
+test('suspended labels in cards/dropdown match the safety guard list',()=>{
+ const guard=JSON.parse(src.match(/const blocked = (\[[^\n]+\]);/)[1]);
+ const labels=JSON.parse(src.match(/const SUSPENDED_TOOLS = (\[[^\n]+\]);/)[1]);
+ assert.deepEqual([...labels].sort(),[...guard].sort());
+});
