@@ -55,9 +55,25 @@ function fold(title,items){
   if(!items?.length) return "";
   return `<details class="block fold"><summary>${title}</summary><ul>${items.map(x=>`<li>${x}</li>`).join("")}</ul></details>`;
 }
+const SUSPENDED_TOOLS = ["coamox14","augmentin228","cloxacillin-ssti","seizure-benzo","dexamethasone-croup","magnesium-iv-asthma","aeba-bundle","maintenance-deficit"];
+const SAFETY_MSG={
+  "Invalid input. Check age, weight, concentration and dehydration.":"safetyInvalid",
+  "Enter a valid age in years before calculating.":"safetyAge",
+  "Age/weight combination requires manual verification.":"safetyAgeWeight",
+  "Enter a positive concentration or leave blank.":"safetyConc",
+  "Calculator temporarily suspended pending clinical validation of dose, indication or formulation. Use the current source guideline and local protocol.":"safetySuspended"
+};
+function safetyText(msg){ const k=SAFETY_MSG[msg]; return {h:t("safetyStop"), m:k?t(k):msg}; }
 function toolButtons(c){
   const tl=caseTools[c.id]; if(!tl) return "";
-  return `<div class="case-tools"><span class="small">${t("doseTool")}</span>${tl.map(([v,l])=>`<button type="button" class="chip tool-link" data-tool="${v}">${l} →</button>`).join("")}</div>`;
+  return `<div class="case-tools"><span class="small">${t("doseTool")}</span>${tl.map(([v,l])=>SUSPENDED_TOOLS.includes(v)
+    ? `<button type="button" class="chip tool-link suspended" data-tool="${v}" title="${t("suspendedTitle")}">⏸ ${l} — ${t("suspendedShort")}</button>`
+    : `<button type="button" class="chip tool-link" data-tool="${v}">${l} →</button>`).join("")}</div>`;
+}
+function markSuspendedOptions(){
+  [...els.doseSelect.options].forEach(o=>{ if(!SUSPENDED_TOOLS.includes(o.value)) return;
+    if(!o.dataset.base) o.dataset.base=o.textContent;
+    o.textContent=`⏸ ${o.dataset.base} (${t("suspendedShort")})`; });
 }
 // ---- favourites & recently viewed (stored only in this browser) ----
 function loadList(k){try{const v=JSON.parse(localStorage.getItem(k)||"[]");return Array.isArray(v)?v.filter(id=>cases.some(c=>c.id===id)):[];}catch(e){return [];}}
@@ -191,7 +207,7 @@ const STOCK={
   cephalexin:{rx:"Cephalexin",syr:[{s:125},{s:250}]},
   cloxacillin:{rx:"Cloxacillin",syr:[{s:125}]},
   acyclovir:{rx:"Acyclovir",syr:[{s:200}],tab:[200,800]},
-  oseltamivir:{rx:"Oseltamivir",syr:[{s:30,name:"6 mg/mL (30 mg/5 mL)",rxs:"6mg/ml"}],tab:[30,45,75],cap:true},
+  oseltamivir:{rx:"Oseltamivir",syr:[{s:30,name:"6 mg/mL (30 mg/5 mL) — Tamiflu suspension or compounded from 75 mg capsules",rxs:"6mg/ml"}],tab:[30,45,75],cap:true},
   prednisolone:{rx:"Prednisolone",tab:[5]}
 };
 function mlFmt(x){return round(x,1);}
@@ -237,14 +253,14 @@ function doseTool(){
   if(!tool){els.dose.classList.add("hidden");return;}
   if(!Number.isFinite(weight)||weight<=0){els.dose.innerHTML=`<h3>${t("doseResult")}</h3><p class="dose-answer">${t("enterWeight")}</p>`;els.dose.classList.remove("hidden");return;}
   // Safety audit: fail closed for invalid inputs and unresolved high-risk pathways.
-  const blocked = ["coamox14","augmentin228","cloxacillin-ssti","seizure-benzo","dexamethasone-croup","magnesium-iv-asthma","aeba-bundle","maintenance-deficit","oseltamivir"];
+  const blocked = ["coamox14","augmentin228","cloxacillin-ssti","seizure-benzo","dexamethasone-croup","magnesium-iv-asthma","aeba-bundle","maintenance-deficit"];
   let safetyError = "";
   if ([els.age,els.weight,els.concentration,els.dehydration].some(el=>el.validity.badInput || el.validity.rangeUnderflow || el.validity.rangeOverflow)) safetyError="Invalid input. Check age, weight, concentration and dehydration.";
   else if (age===null || age<0) safetyError="Enter a valid age in years before calculating.";
   else if (weight>150 || (age<1 && weight>15) || (age<12 && weight>90)) safetyError="Age/weight combination requires manual verification.";
   else if (els.concentration.value!=="" && (!Number.isFinite(conc)||conc<=0)) safetyError="Enter a positive concentration or leave blank.";
   else if (blocked.includes(tool)) safetyError="Calculator temporarily suspended pending clinical validation of dose, indication or formulation. Use the current source guideline and local protocol.";
-  if(safetyError){els.dose.innerHTML='<h3>Safety stop</h3><p class="dose-caution" role="alert">'+safetyError+'</p>';els.dose.classList.remove("hidden");return;}
+  if(safetyError){const tr=(typeof safetyText==="function")?safetyText(safetyError):{h:"Safety stop",m:safetyError};els.dose.innerHTML='<h3>'+tr.h+'</h3><p class="dose-caution" role="alert">'+tr.m+'</p>';els.dose.classList.remove("hidden");return;}
   let answer="",note="",caution="",syr=null;
   let weightWarn="";
   if(weight>150) weightWarn="Weight above 150 kg — check for a typing error.";
@@ -307,13 +323,29 @@ function doseTool(){
     caution="Avoid/seek advice in dehydration, renal impairment, GI bleeding risk, NSAID-sensitive asthma or suspected dengue. FUKKM does not indicate ibuprofen for fever due to infection. Calculator caps at 400 mg/dose.";
     }
   } else if(tool==="oseltamivir"){
-    if(age===null){ els.dose.innerHTML=`<h3>Dose result</h3><p class="dose-answer">Enter age as well — infants &lt;1 year use mg/kg dosing, not weight bands.</p>`;els.dose.classList.remove("hidden");return; }
-    const months=age*12; let mg;
-    if(months!==null && months<9) mg=weight*3; else if(months!==null && months<12) mg=weight*3.5; else if(weight<=15) mg=30; else if(weight<=23) mg=45; else if(weight<=40) mg=60; else mg=75;
-    answer=`Treatment dose: <strong>${round(mg,1)} mg PO twice daily for 5 days</strong>${liquidText(mg,conc)}.`;
+    // Infants <1 year stay blocked: infant regimen still differs across guidance (clinical-validation-register.json).
+    if(age<1){ answer=`<strong>${t("oselInfantBlock")}</strong>`; note="NAG: <9 months 3 mg/kg BD, 9–11 months 3.5 mg/kg BD; Tamiflu label: 2 weeks–<1 year 3 mg/kg BD. Infant dosing awaits clinical reconciliation — use the current source guideline."; caution="Use an oral syringe that measures small volumes accurately."; }
+    else {
+    const mg = weight<=15 ? 30 : weight<=23 ? 45 : weight<=40 ? 60 : 75;
+    const ml = mg/6;
+    // Tamiflu label Table 3/4: total volume of 6 mg/mL suspension for a 5-day BD treatment course, capsules, water, vehicle.
+    const COMP = {30:[75,6,5,69],45:[100,8,7,91],60:[125,10,8,115],75:[150,12,10,137]};
+    const [vol,caps,water,veh]=COMP[mg];
+    answer=`Treatment (age ≥1 year, weight band): <strong>${mg} mg PO twice daily for 5 days</strong> = <strong>${round(ml,1)} mL</strong> of 6 mg/mL suspension per dose.${mg===75?`<br>${t("oselCapsule")}`:""}
+      <div class="compound-box"><strong>🧪 ${t("oselCompoundTitle")}</strong>
+      <table class="clinical-table" style="min-width:0"><tbody>
+        <tr><td>${t("oselTotal")}</td><td><strong>${vol} mL</strong></td></tr>
+        <tr><td>${t("oselCaps")}</td><td><strong>${caps}</strong> (${caps*75} mg)</td></tr>
+        <tr><td>${t("oselWater")}</td><td><strong>${water} mL</strong></td></tr>
+        <tr><td>${t("oselVehicle")}</td><td><strong>${veh} mL</strong></td></tr>
+        <tr><td>${t("oselFinal")}</td><td><strong>6 mg/mL</strong></td></tr>
+      </tbody></table>
+      <ol class="small">${t("oselSteps")}</ol>
+      <p class="small">${t("oselVehicleNote")}</p></div>`;
     syr={drug:"oseltamivir",rows:[{low:mg}],freq:t("f_bd5"),rx:{code:"BD",dur:"5/7"}};
-    note="Malaysia NAG: <9 months 3 mg/kg BD; 9–11 months 3.5 mg/kg BD; age 1–12 years uses weight bands; >40 kg 75 mg BD.";
-    caution="Renal dose adjustment may be required. Verify exact formulation/concentration.";
+    note="Weight bands (age ≥1 year): ≤15 kg 30 mg; 15.1–23 kg 45 mg; 23.1–40 kg 60 mg; >40 kg 75 mg — twice daily for 5 days (Malaysia NAG; Tamiflu prescribing information Table 1). Emergency preparation from 75 mg capsules: Tamiflu prescribing information section 2.5, Tables 3–4 (final 6 mg/mL; volume includes overage).";
+    caution="Use the compounded suspension only when the commercial oral suspension is unavailable. Renal dose adjustment may be required. Label 'Shake well before use'; discard any remainder after the course.";
+    }
   } else if(tool==="adrenaline"){
     const mg=Math.min(weight*0.01,0.5); answer=`IM adrenaline 1 mg/mL (1:1000): <strong>${round(mg,2)} mg = ${round(mg,2)} mL</strong> into the outer mid-thigh.${age!==null?`<br>PP5 pre-hospital age-band dose: <strong>${age<6?"150 mcg (0.15 mL)":age<=12?"300 mcg (0.3 mL)":"500 mcg (0.5 mL)"}</strong>.`:""}`;
     note="PP5 Ch. 116: in hospital 10 mcg/kg (0.01 mL/kg of 1:1000), repeat after 5 min if no improvement; pre-hospital <6 y 150 mcg, 6–12 y 300 mcg, >12 y 500 mcg. Maximum 0.5 mg per dose.";
@@ -547,7 +579,7 @@ scoreWrap.addEventListener("click",e=>{const b=e.target.closest(".tool-link"); i
 // language
 const langBtn=document.getElementById("langToggle");
 function syncLangUi(){
-  applyI18n(); langBtn.textContent=t("langBtn");
+  applyI18n(); langBtn.textContent=t("langBtn"); markSuspendedOptions();
   document.getElementById("versionBadge").textContent=`v3.0 safety review · ${cases.length} ${t("topics")} · NAG 23 Nov 2026`;
   doseToggle.textContent=t(dosePanelWrap.classList.contains("hidden")?"doseBtn":"doseBtnClose");
   scoreToggle.textContent=t(scoreWrap.classList.contains("hidden")?"toolsBtn":"toolsBtnClose");

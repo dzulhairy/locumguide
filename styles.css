@@ -178,3 +178,18 @@ details.gallery{padding:8px 0}
 .lightbox figcaption{color:#fff;font-size:.9rem;margin-top:8px}
 .lightbox .credit,.lightbox .credit a{color:#ccc}
 .lb-close{position:absolute;top:-6px;right:-6px;background:#fff;color:#000;border-radius:999px;width:36px;height:36px;padding:0;font-size:1rem}
+.chip.tool-link.suspended{color:var(--muted);background:#f1f3f4;border-style:dashed;font-weight:600}
+/* compact dashboard on phones */
+@media (max-width:640px){
+  #clinicalDashboard{padding:12px}
+  #clinicalDashboard h2{font-size:.98rem;margin:2px 0 8px}
+  #clinicalDashboard .section-kicker{margin:0}
+  #clinicalDashboard > .dash-grid{display:flex !important;gap:6px;overflow-x:auto;padding-bottom:2px}
+  #clinicalDashboard > .dash-grid button{flex:0 0 auto;min-height:40px !important;padding:8px 10px !important;font-size:.85rem;white-space:nowrap}
+  #clinicalDashboard details{margin-top:8px !important}
+}
+.badge-row{flex-wrap:wrap}
+.review-badge{white-space:normal}
+.compound-box{margin-top:10px;padding:10px 12px;border:1px dashed #b7c7cf;border-radius:10px;background:#fbfdfe;font-weight:400}
+.compound-box td{font-size:.9rem}
+.compound-box ol{margin:8px 0 4px;padding-left:20px}

@@ -18,3 +18,18 @@ test('dose-specific arithmetic boundaries in actual calculator branches (not cli
  for(const [w,expected] of [[10,100],[40,400],[50,500],[60,500]])assert.equal(evaluate('azithro5',/const d1=(Math\.min\(weight\*10,500\)), d25=/,w),expected);
  for(const [w,expected] of [[10,750],[20,1500]])assert.equal(evaluate('ors-plan-b',/const total=([^,]+), hourly=/,w),expected);
 });
+
+test('suspended labels in cards/dropdown match the safety guard list',()=>{
+ const guard=JSON.parse(src.match(/const blocked = (\[[^\n]+\]);/)[1]);
+ const labels=JSON.parse(src.match(/const SUSPENDED_TOOLS = (\[[^\n]+\]);/)[1]);
+ assert.deepEqual([...labels].sort(),[...guard].sort());
+});
+
+test('oseltamivir: infants blocked in branch; compounding table matches Tamiflu label Tables 3-4',()=>{
+ const start=src.indexOf('if(tool==="oseltamivir"){'); const body=src.slice(start, src.indexOf('} else if(tool==="adrenaline"){'));
+ assert.ok(/if\(age<1\)\{ answer=/.test(body),'infant block missing');
+ const comp=body.match(/const COMP = (\{[^\n]+\});/); assert.ok(comp);
+ const COMP=JSON.parse(JSON.stringify(vm.runInNewContext('('+comp[1]+')')));
+ assert.deepEqual(COMP,{30:[75,6,5,69],45:[100,8,7,91],60:[125,10,8,115],75:[150,12,10,137]});
+ for(const [mg,[vol,caps,water,veh]] of Object.entries(COMP)){ assert.ok(caps*75/vol>=6, 'concentration at least 6 mg/mL incl. overage'); assert.ok(vol*6>=mg*10, 'enough for 10 doses'); }
+});
