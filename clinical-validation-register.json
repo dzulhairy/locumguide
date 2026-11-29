@@ -26,18 +26,20 @@
     {
       "id": "dexamethasone-croup",
       "status": "pending_validation",
-      "availability": "suspended",
+      "availability": "reference_only",
       "source": "PP5 / relevant CPG",
       "reviewer": null,
-      "sourceLocator": null
+      "sourceLocator": "Paediatric Protocols 5th ed. (2025) Ch. 33 croup algorithm",
+      "finding": "Re-checked 29 Nov 2026 against Paediatric Protocols 5th ed. (2025) Ch. 33 croup algorithm. Westley-based doses match PP5; PP5 gives no dexamethasone maximum (RCH 12 mg noted). Re-enabled at the owner's request; formal clinical approval still pending."
     },
     {
       "id": "seizure-benzo",
       "status": "pending_validation",
-      "availability": "suspended",
+      "availability": "reference_only",
       "source": "PP5 / relevant CPG",
       "reviewer": null,
-      "sourceLocator": null
+      "sourceLocator": "Paediatric Protocols 5th ed. (2025) Ch. 48 algorithm and Table 1",
+      "finding": "Re-checked 29 Nov 2026 against Paediatric Protocols 5th ed. (2025) Ch. 48 algorithm and Table 1. Benzodiazepine routes, age/weight bands and second-line doses match PP5. Re-enabled at the owner's request; formal clinical approval still pending."
     },
     {
       "id": "ibuprofen",
@@ -76,11 +78,11 @@
     {
       "id": "coamox14",
       "status": "pending_validation",
-      "availability": "suspended",
+      "availability": "reference_only",
       "source": "NAG",
       "reviewer": null,
-      "sourceLocator": "NAG B9 and/or B10",
-      "finding": "Initial source comparison only; indication, formulation, treatment duration and boundary tests pending."
+      "sourceLocator": "NAG 2024 C2, B9 (AOM max 3 g/day), B13 (UTI max 2 g/day), B7 (preseptal max 2 g/day)",
+      "finding": "Re-checked 29 Nov 2026 against NAG 2024 C2, B9 (AOM max 3 g/day), B13 (UTI max 2 g/day), B7 (preseptal max 2 g/day). Calculator now shows both caps (AOM 3 g/day; UTI/preseptal 2 g/day). Re-enabled at the owner's request; formal clinical approval still pending."
     },
     {
       "id": "azithro5",
@@ -111,10 +113,11 @@
     {
       "id": "augmentin228",
       "status": "pending_validation",
-      "availability": "suspended",
+      "availability": "reference_only",
       "source": "NPRA product PI",
       "reviewer": null,
-      "sourceLocator": null
+      "sourceLocator": "NAG 2024 B7, B13 (7:1 40–50 mg/kg/day, max 2 g/day); NAG B13 0–2 months IV regimen",
+      "finding": "Re-checked 29 Nov 2026 against NAG 2024 B7, B13 (7:1 40–50 mg/kg/day, max 2 g/day); NAG B13 0–2 months IV regimen. Unverified product-PI figures removed; NAG 7:1 range retained; <2 months and >40 kg still refused. Re-enabled at the owner's request; formal clinical approval still pending."
     },
     {
       "id": "coamox7",
@@ -144,10 +147,11 @@
     {
       "id": "cloxacillin-ssti",
       "status": "pending_validation",
-      "availability": "suspended",
+      "availability": "reference_only",
       "source": "NAG",
       "reviewer": null,
-      "sourceLocator": null
+      "sourceLocator": "NAG 2024 B11 (abscess 50–100 mg/kg/day q6h, max 2 g/day; impetigo max 1 g/day); C6 (<25 kg, else adult 500 mg q6h)",
+      "finding": "Re-checked 29 Nov 2026 against NAG 2024 B11 (abscess 50–100 mg/kg/day q6h, max 2 g/day; impetigo max 1 g/day); C6 (<25 kg, else adult 500 mg q6h). Caps verified. Re-enabled at the owner's request; formal clinical approval still pending."
     },
     {
       "id": "acyclovir-varicella",
@@ -160,10 +164,11 @@
     {
       "id": "aeba-bundle",
       "status": "pending_validation",
-      "availability": "suspended",
+      "availability": "reference_only",
       "source": "PP5 / relevant CPG",
       "reviewer": null,
-      "sourceLocator": null
+      "sourceLocator": "Paediatric Protocols 5th ed. (2025) Ch. 31 acute asthma dosage table",
+      "finding": "Re-checked 29 Nov 2026 against Paediatric Protocols 5th ed. (2025) Ch. 31 acute asthma dosage table. MDI, nebulised salbutamol/ipratropium, prednisolone caps, hydrocortisone, MgSO4 and budesonide match PP5. Re-enabled at the owner's request; formal clinical approval still pending."
     },
     {
       "id": "hydrocortisone-iv-asthma",
@@ -184,10 +189,11 @@
     {
       "id": "magnesium-iv-asthma",
       "status": "pending_validation",
-      "availability": "suspended",
+      "availability": "reference_only",
       "source": "PP5 / relevant CPG",
       "reviewer": null,
-      "sourceLocator": null
+      "sourceLocator": "Paediatric Protocols 5th ed. (2025) Ch. 31 acute asthma dosage table",
+      "finding": "Re-checked 29 Nov 2026 against Paediatric Protocols 5th ed. (2025) Ch. 31 acute asthma dosage table. 50 mg/kg (0.1 mL/kg 50%) over 20 min matches PP5; 2 g cap is a calculator safety cap, labelled as such. Re-enabled at the owner's request; formal clinical approval still pending."
     },
     {
       "id": "budesonide-neb-asthma",
@@ -232,10 +238,11 @@
     {
       "id": "maintenance-deficit",
       "status": "pending_validation",
-      "availability": "suspended",
+      "availability": "reference_only",
       "source": "PP5 / relevant CPG",
       "reviewer": null,
-      "sourceLocator": null
+      "sourceLocator": "Paediatric Protocols 5th ed. (2025) Ch. 9 (Holliday–Segar) and Ch. 10 (fluid deficit = % x weight)",
+      "finding": "Re-checked 29 Nov 2026 against Paediatric Protocols 5th ed. (2025) Ch. 9 (Holliday–Segar) and Ch. 10 (fluid deficit = % x weight). Formulas match PP5. Re-enabled at the owner's request; formal clinical approval still pending."
     }
   ]
 }

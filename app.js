@@ -55,7 +55,7 @@ function fold(title,items){
   if(!items?.length) return "";
   return `<details class="block fold"><summary>${title}</summary><ul>${items.map(x=>`<li>${x}</li>`).join("")}</ul></details>`;
 }
-const SUSPENDED_TOOLS = ["coamox14","augmentin228","cloxacillin-ssti","seizure-benzo","dexamethasone-croup","magnesium-iv-asthma","aeba-bundle","maintenance-deficit"];
+const SUSPENDED_TOOLS = [];
 const SAFETY_MSG={
   "Invalid input. Check age, weight, concentration and dehydration.":"safetyInvalid",
   "Enter a valid age in years before calculating.":"safetyAge",
@@ -253,7 +253,7 @@ function doseTool(){
   if(!tool){els.dose.classList.add("hidden");return;}
   if(!Number.isFinite(weight)||weight<=0){els.dose.innerHTML=`<h3>${t("doseResult")}</h3><p class="dose-answer">${t("enterWeight")}</p>`;els.dose.classList.remove("hidden");return;}
   // Safety audit: fail closed for invalid inputs and unresolved high-risk pathways.
-  const blocked = ["coamox14","augmentin228","cloxacillin-ssti","seizure-benzo","dexamethasone-croup","magnesium-iv-asthma","aeba-bundle","maintenance-deficit"];
+  const blocked = [];
   let safetyError = "";
   if ([els.age,els.weight,els.concentration,els.dehydration].some(el=>el.validity.badInput || el.validity.rangeUnderflow || el.validity.rangeOverflow)) safetyError="Invalid input. Check age, weight, concentration and dehydration.";
   else if (age===null || age<0) safetyError="Enter a valid age in years before calculating.";
@@ -356,11 +356,12 @@ function doseTool(){
     note="Malaysia NAG: high-dose amoxicillin 80–90 mg/kg/day in 2–3 divided doses for selected paediatric AOM/CAP; this calculator uses 90 mg/kg/day divided twice daily, max 1 g/dose.";
     caution="Check penicillin allergy, renal function, diagnosis and duration. This is not a generic antibiotic calculator.";
   } else if(tool==="coamox14"){
-    const daily=Math.min(weight*90,3000), mg=daily/2;
-    answer=`14:1 formulation: <strong>${round(mg,1)} mg amoxicillin component per dose</strong>${liquidText(mg,conc)} every 12 hours.`;
-    syr={drug:"coamox14",rows:[{low:mg}],freq:t("f_bd"),rx:{code:"BD"}};
-    note="Malaysia NAG: 80–90 mg/kg/day of the amoxicillin component in 2 divided doses; this calculator uses 90 mg/kg/day with the AOM cap of 3 g/day (NAG C2). For paediatric UTI and preseptal cellulitis NAG caps at 2 g/day (1 g/dose BD).";
-    caution="Enter the AMOXICILLIN COMPONENT in mg/5 mL, not the combined amoxicillin+clavulanate total. Confirm the exact formulation and indication-specific maximum.";
+    // NAG: 80–90 mg/kg/day amoxicillin component in 2 doses. Max 3 g/day for AOM (C2, B9); 2 g/day for UTI (B13) and preseptal cellulitis (B7).
+    const aom=Math.min(weight*90,3000)/2, other=Math.min(weight*90,2000)/2;
+    answer=`14:1 formulation, 90 mg/kg/day amoxicillin component, every 12 hours:<br>• <strong>AOM (max 3 g/day): ${round(aom,1)} mg per dose</strong>${liquidText(aom,conc)}<br>• <strong>UTI / preseptal cellulitis (max 2 g/day): ${round(other,1)} mg per dose</strong>${liquidText(other,conc)}`;
+    syr={drug:"coamox14",rows:aom===other?[{low:aom}]:[{name:"AOM (max 3 g/day)",low:aom,rxCode:"BD"},{name:"UTI / preseptal (max 2 g/day)",low:other,rxCode:"BD"}],freq:t("f_bd"),rx:{code:"BD"}};
+    note="Malaysia NAG 2024: amoxicillin/clavulanate 14:1 80–90 mg/kg/day (amoxicillin component) PO in 2 divided doses — max 3 g/day for AOM (C2, B9); max 2 g/day for paediatric UTI (B13) and preseptal cellulitis (B7). Duration per diagnosis (AOM <2 y 7–10 days, ≥2 y 5–7 days; lower UTI 3–5 days; pyelonephritis 7–10 days).";
+    caution="Enter the AMOXICILLIN COMPONENT in mg/5 mL, not the combined amoxicillin+clavulanate total. Confirm the exact formulation and indication.";
   } else if(tool==="azithro5"){
     const d1=Math.min(weight*10,500), d25=Math.min(weight*5,250);
     answer=`Day 1: <strong>${round(d1,1)} mg once daily</strong>${liquidText(d1,conc)}. Days 2–5: <strong>${round(d25,1)} mg once daily</strong>${liquidText(d25,conc)}.`;
@@ -382,8 +383,8 @@ function doseTool(){
   } else if(tool==="augmentin228"){
     if(age!==null && age<2/12){
       answer="<strong>Do not calculate from this tool for age under 2 months.</strong>";
-      note="The Malaysian Augmentin 228/457 mg per 5 mL product information does not provide dosage recommendations for children under 2 months.";
-      caution="Use an age-appropriate neonatal/young-infant regimen and guideline.";
+      note="NAG 2024 does not give an oral 7:1 regimen for infants under 2 months; e.g. NAG B13 treats infection at 0–2 months with IV ampicillin + gentamicin.";
+      caution="Use an age-appropriate neonatal/young-infant regimen and refer.";
     } else if(weight>40){
       answer="<strong>Weight exceeds the paediatric product-information table range.</strong>";
       note="Augmentin 228 mg/5 mL contains 200 mg amoxicillin + 28.5 mg clavulanate per 5 mL (7:1).";
@@ -391,9 +392,8 @@ function doseTool(){
     } else {
       const nagLow=weight*40/2, nagHigh=weight*50/2;
       const mlLow=nagLow*5/200, mlHigh=nagHigh*5/200;
-      const piMild=weight*25/2, piSerious=weight*45/2;
       answer=`<strong>NAG 7:1 selected-pathway range:</strong> ${round(nagLow,1)}–${round(nagHigh,1)} mg amoxicillin component per dose = <strong>${round(mlLow,2)}–${round(mlHigh,2)} mL BD</strong> of Augmentin 228 mg/5 mL.`;
-      note=`This product is 200 mg amoxicillin + 28.5 mg clavulanate per 5 mL. Product PI usual total daily doses are 25/3.6 mg/kg/day for mild–moderate infection and 45/6.4 mg/kg/day for more serious infection, both divided BD (weight-based amoxicillin volumes here would be about ${round(piMild*5/200,2)} mL BD and ${round(piSerious*5/200,2)} mL BD respectively).`;
+      note="This product is 200 mg amoxicillin + 28.5 mg clavulanate per 5 mL (7:1). NAG 2024: 7:1 formulation 40–50 mg/kg/day (amoxicillin component) PO in 2 divided doses (B7, B13; max 2 g/day — at ≤40 kg the upper value is ≤1 g per dose).";
       caution="Use the diagnosis-specific NAG pathway. Maximum amoxicillin/day differs by indication (for example AOM vs UTI/SSTI). Give at the start of a meal; avoid in significant beta-lactam allergy and review renal function.";
     }
   } else if(tool==="coamox7"){
@@ -470,7 +470,7 @@ function doseTool(){
     const mg=Math.min(weight*50,2000), ml=mg/500;
     answer=`Magnesium sulphate 50%: <strong>${round(mg,0)} mg = ${round(ml,2)} mL IV over 20 minutes</strong> (50 mg/kg, max 2 g).`;
     note="MOH/MPA Paediatric Protocols 5th ed.: IV MgSO₄ is an adjunct/second-line option for severe or life-threatening AEBA not responding adequately to first-line inhaled therapy.";
-    caution="Monitor blood pressure and cardiorespiratory status; calculator caps at 2 g single dose; verify local unit policy.";
+    caution="Monitor blood pressure and cardiorespiratory status. PP5 gives 50 mg/kg (0.1 mL/kg of 50%) without a stated maximum; this calculator applies a 2 g safety cap — verify local unit policy for larger children.";
   } else if(tool==="budesonide-neb-asthma"){
     answer="<strong>Budesonide nebulised 0.5 mg/dose ×3 doses within the first hour</strong>; maximum total daily dose 2 mg.";
     note="MOH/MPA Paediatric Protocols 5th ed.: may be mixed with SABA/SAMA and considered in severe/life-threatening AEBA.";
