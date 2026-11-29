@@ -24,3 +24,12 @@ test('suspended labels in cards/dropdown match the safety guard list',()=>{
  const labels=JSON.parse(src.match(/const SUSPENDED_TOOLS = (\[[^\n]+\]);/)[1]);
  assert.deepEqual([...labels].sort(),[...guard].sort());
 });
+
+test('oseltamivir: infants blocked in branch; compounding table matches Tamiflu label Tables 3-4',()=>{
+ const start=src.indexOf('if(tool==="oseltamivir"){'); const body=src.slice(start, src.indexOf('} else if(tool==="adrenaline"){'));
+ assert.ok(/if\(age<1\)\{ answer=/.test(body),'infant block missing');
+ const comp=body.match(/const COMP = (\{[^\n]+\});/); assert.ok(comp);
+ const COMP=JSON.parse(JSON.stringify(vm.runInNewContext('('+comp[1]+')')));
+ assert.deepEqual(COMP,{30:[75,6,5,69],45:[100,8,7,91],60:[125,10,8,115],75:[150,12,10,137]});
+ for(const [mg,[vol,caps,water,veh]] of Object.entries(COMP)){ assert.ok(caps*75/vol>=6, 'concentration at least 6 mg/mL incl. overage'); assert.ok(vol*6>=mg*10, 'enough for 10 doses'); }
+});

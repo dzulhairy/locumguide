@@ -50,11 +50,11 @@
     {
       "id": "oseltamivir",
       "status": "pending_validation",
-      "availability": "suspended",
+      "availability": "reference_only",
       "source": "NAG",
       "reviewer": null,
-      "sourceLocator": "NAG B10; MOH influenza guideline 2023; FUKKM oseltamivir",
-      "finding": "Infant regimen differs across guidance; listed FUKKM suspension concentration differs from current stock preset. Confirm actual product and current infant guidance."
+      "sourceLocator": "NAG B10; Tamiflu prescribing information (Genentech) Table 1 and section 2.5 Tables 3–4; MOH influenza guideline 2023; FUKKM oseltamivir",
+      "finding": "Age >=1 year weight-band dosing re-enabled with 6 mg/mL concentration from the Tamiflu label (commercial suspension or emergency compounding from 75 mg capsules). Infants <1 year remain blocked inside the calculator branch pending infant-regimen reconciliation (NAG 3/3.5 mg/kg vs label 3 mg/kg)."
     },
     {
       "id": "adrenaline",

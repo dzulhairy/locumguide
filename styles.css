@@ -190,3 +190,6 @@ details.gallery{padding:8px 0}
 }
 .badge-row{flex-wrap:wrap}
 .review-badge{white-space:normal}
+.compound-box{margin-top:10px;padding:10px 12px;border:1px dashed #b7c7cf;border-radius:10px;background:#fbfdfe;font-weight:400}
+.compound-box td{font-size:.9rem}
+.compound-box ol{margin:8px 0 4px;padding-left:20px}
