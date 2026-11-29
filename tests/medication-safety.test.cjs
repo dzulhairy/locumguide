@@ -6,7 +6,7 @@ const src=fs.readFileSync('app.js','utf8');
 const register=require('../clinical-validation-register.json');
 test('all calculator branches are inventoried',()=>assert.deepEqual([...new Set([...src.matchAll(/tool==="([^"]+)"/g)].map(x=>x[1]))].sort(),register.calculators.map(x=>x.id).sort()));
 test('no unreviewed tool marked clinically validated',()=>{for(const x of register.calculators)assert.equal(x.status,'pending_validation')});
-test('all suspended calculators remain blocked',()=>{const m=src.match(/const blocked = (\[[^\n]+\]);/);assert.ok(m);const blocked=JSON.parse(m[1]);for(const x of register.calculators.filter(x=>x.availability==='suspended'))assert.ok(blocked.includes(x.id));});
+test('all suspended calculators remain blocked',()=>{const m=src.match(/const blocked = (\[[^\n]*\]);/);assert.ok(m);const blocked=JSON.parse(m[1]);for(const x of register.calculators.filter(x=>x.availability==='suspended'))assert.ok(blocked.includes(x.id));});
 test('actual safety guard rejects invalid inputs and suspended tools',()=>{const guard=src.slice(src.indexOf('  const blocked ='),src.indexOf('  let answer="",note=""'));assert.ok(guard.includes('safetyError'));const run=(age,weight,conc,tool)=>{const el=(value)=>({value,validity:{}});const dose={innerHTML:'',classList:{remove(){}}};const result=vm.runInNewContext('(function(){'+guard+';return "allowed";})()', {age,weight,conc,tool,els:{age:el(age),weight:el(weight),concentration:el(conc),dehydration:el(''),dose}});return result;};assert.equal(run(null,15,'','paracetamol'),undefined);assert.equal(run(4,151,'','paracetamol'),undefined);assert.equal(run(4,15,0,'paracetamol'),undefined);for(const x of register.calculators.filter(x=>x.availability==='suspended'))assert.equal(run(4,15,'',x.id),undefined);assert.equal(run(4,15,'','paracetamol'),'allowed');});
 
 
@@ -20,8 +20,8 @@ test('dose-specific arithmetic boundaries in actual calculator branches (not cli
 });
 
 test('suspended labels in cards/dropdown match the safety guard list',()=>{
- const guard=JSON.parse(src.match(/const blocked = (\[[^\n]+\]);/)[1]);
- const labels=JSON.parse(src.match(/const SUSPENDED_TOOLS = (\[[^\n]+\]);/)[1]);
+ const guard=JSON.parse(src.match(/const blocked = (\[[^\n]*\]);/)[1]);
+ const labels=JSON.parse(src.match(/const SUSPENDED_TOOLS = (\[[^\n]*\]);/)[1]);
  assert.deepEqual([...labels].sort(),[...guard].sort());
 });
 
@@ -32,4 +32,24 @@ test('oseltamivir: infants blocked in branch; compounding table matches Tamiflu 
  const COMP=JSON.parse(JSON.stringify(vm.runInNewContext('('+comp[1]+')')));
  assert.deepEqual(COMP,{30:[75,6,5,69],45:[100,8,7,91],60:[125,10,8,115],75:[150,12,10,137]});
  for(const [mg,[vol,caps,water,veh]] of Object.entries(COMP)){ assert.ok(caps*75/vol>=6, 'concentration at least 6 mg/mL incl. overage'); assert.ok(vol*6>=mg*10, 'enough for 10 doses'); }
+});
+
+test('re-enabled calculators: arithmetic boundaries vs PP5 / NAG (not clinical approval)',()=>{
+ const ev=(id,re,ctx)=>{const st=src.indexOf('if(tool==="'+id+'"){');assert.ok(st>=0,id);const m=src.slice(st).match(re);assert.ok(m,'formula missing: '+id);return vm.runInNewContext(m[1],Object.assign({Math},ctx));};
+ // co-amoxiclav 14:1: AOM cap 3 g/day (1.5 g/dose), UTI/preseptal cap 2 g/day (1 g/dose)
+ assert.equal(ev('coamox14',/const aom=(.+?), other=/,{weight:40}),1500);
+ assert.equal(ev('coamox14',/, other=(.+?);/,{weight:40}),1000);
+ assert.equal(ev('coamox14',/const aom=(.+?), other=/,{weight:10}),450);
+ // MgSO4 50 mg/kg with 2 g safety cap
+ assert.equal(ev('magnesium-iv-asthma',/const mg=(.+?), ml=/,{weight:20}),1000);
+ assert.equal(ev('magnesium-iv-asthma',/const mg=(.+?), ml=/,{weight:60}),2000);
+ // croup nebulised adrenaline 0.5 mL/kg max 5 mL; dexamethasone 0.15 mg/kg
+ assert.equal(ev('dexamethasone-croup',/adrMl=([^;]+);/,{weight:8}),4);
+ assert.equal(ev('dexamethasone-croup',/adrMl=([^;]+);/,{weight:20}),5);
+ assert.equal(ev('dexamethasone-croup',/const mild=(.+?), modLo/,{weight:12}),12*0.15);
+ // seizure: IV/IN midazolam 0.2 mg/kg max 10 mg
+ assert.equal(ev('seizure-benzo',/const mid=(.+?), diazMax/,{weight:12}),12*0.2);
+ assert.equal(ev('seizure-benzo',/const mid=(.+?), diazMax/,{weight:60}),10);
+ // cloxacillin <25 kg: 50–100 mg/kg/day q6h, max 500 mg/dose (2 g/day)
+ assert.equal(ev('cloxacillin-ssti',/high=(.+?), impHigh/,{weight:24}),500);
 });
