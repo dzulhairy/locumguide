@@ -2,6 +2,11 @@
 
 Mobile-first clinician quick-reference for common primary-care / locum presentations in Malaysia.
 
+## Version 3.1 changes (29 Nov 2026) — ophthalmology
+- **8 new Eye topics (68 total):** red eye triage, corneal abrasion/foreign body, chemical eye injury, keratitis (bacterial/contact lens/HSV), allergic conjunctivitis, subconjunctival haemorrhage, ophthalmia neonatorum, dacryocystitis.
+- Medications from MOH NAG 2024 A7/B6 (e.g. acyclovir 3% eye ointment, fluoroquinolone drops, neonatal cefotaxime/erythromycin/azithromycin, co-amoxiclav for dacryocystitis) and RCH Melbourne "Acute red eye" / "Acute eye injury" (chloramphenicol after abrasion, irrigation protocol for chemical injury).
+- Eye-drop counselling added to the new cards.
+
 ## Version 2.12 changes (23 Nov 2026) — clinical photos and measles
 - **📷 Clinical photos:** 29 photos on 18 cards (zoster, varicella, measles, genital ulcer, HFMD, impetigo, scabies, tinea, pityriasis versicolor, intertrigo/candida, cellulitis/erysipelas, urticaria/angioedema, conjunctivitis, stye, preseptal cellulitis, dengue rash, and rash triage incl. a non-blanching purpura red flag).
   - Each photo has a BM/EN caption, a tap-to-enlarge view, and the author and licence.

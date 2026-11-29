@@ -134,6 +134,15 @@ Patient-counselling text follows the doses and cautions on each card. Device tec
 | `images/derm/dengue-1.jpg` | United States Military | Public domain | https://commons.wikimedia.org/wiki/File:Denguerash.JPG |
 | `images/derm/rash-triage-1.jpg` | Глей А.І., Шкурба А.В. | Public domain | https://commons.wikimedia.org/wiki/File:%D0%A2%D0%B8%D0%BF%D0%BE%D0%B2%D0%B8%D0%B9_%D0%B2%D0%B8%D1%81%D0%B8%D0%BF_%D0%BD%D0%B0_%D0%BA%D0%B8%D1%81%D1%82%D1%96_%D0%BF%D1%80%D0%B8_%D0%BC%D0%B5%D0%BD%D1%96%D0%BD%D0%B3%D0%BE%D0%BA%D0%BE%D0%BA%D1%86%D0%B5%D0%BC%D1%96%D1%97.jpg |
 
+## 8. Added in v3.1 — ophthalmology
+
+| Source | Used for | Link |
+|---|---|---|
+| MOH NAG 2024 — A7 Ocular infections | Keratitis (bacterial, contact lens, HSV), dacryocystitis, conjunctivitis | https://sites.google.com/moh.gov.my/nag/contents/section-a-adult/a7-ocular-infections |
+| MOH NAG 2024 — B6 Neonatal infections | Gonococcal and chlamydial ophthalmia neonatorum | https://sites.google.com/moh.gov.my/nag/contents/section-b-paediatrics/b6-neonatal-infections |
+| RCH Melbourne — Acute red eye | Red eye triage, allergic conjunctivitis, subconjunctival haemorrhage, neonatal conjunctivitis | https://www.rch.org.au/clinicalguide/guideline_index/Acute_red_eye/ |
+| RCH Melbourne — Acute eye injury | Corneal abrasion/foreign body, chemical and thermal injury irrigation | https://www.rch.org.au/clinicalguide/guideline_index/Acute_eye_injury/ |
+
 ## 5. Known limitations
 
 - The **2019 STEMI CPG** could not be downloaded (moh.gov.my blocks automated access). The Paediatric Protocols 5th ed. was obtained from the Malaysian Paediatric Association copy in v2.8.

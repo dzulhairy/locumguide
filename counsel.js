@@ -163,7 +163,7 @@ const MAP = {
   scabies:["scabiesPerm","scabiesOther"],
   "asthma-exacerbation":["mdi"], "aeba-paediatric":["mdi"], "copd-exacerbation":["mdi"],
   "allergic-rhinitis":["nasal"],
-  conjunctivitis:["eye"], "stye-blepharitis":["eye","lid"],
+  conjunctivitis:["eye"], "corneal-abrasion":["eye"], keratitis:["eye"], "allergic-conjunctivitis":["eye"], "neonatal-conjunctivitis":["eye"], "stye-blepharitis":["eye","lid"],
   "otitis-externa":["ear"], otomycosis:["ear"], "otorrhoea-child":["ear","syrup"], aom:["syrup"],
   pharyngitis:["syrup"], cap:["syrup","doxy"], "uti-paeds":["syrup","nitro"], "preseptal-cellulitis":["syrup"],
   uti:["nitro"], "uti-pregnancy":["nitro"],

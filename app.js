@@ -141,7 +141,7 @@ const AGE={
   "uti-pregnancy":"A","vaginal-discharge":"A","urethral-discharge":"A","genital-ulcer":"A","pid":"A","mastitis":"A",
   "h-pylori-dyspepsia":"A","gout":"A","hypoglycaemia":"A","acs":"A","migraine":"A","renal-colic":"A","dysmenorrhoea":"A",
   "hyperglycaemic-crisis":"A","copd-exacerbation":"A","herpes-simplex-skin":"A","dental-abscess":"A",
-  "aeba-paediatric":"C","measles":"B","dengue-paeds":"C","hfmd":"C","croup":"C","bronchiolitis":"C","febrile-seizure":"C","uti-paeds":"C","otorrhoea-child":"C"
+  "aeba-paediatric":"C","measles":"B","dengue-paeds":"C","hfmd":"C","croup":"C","bronchiolitis":"C","febrile-seizure":"C","uti-paeds":"C","otorrhoea-child":"C","neonatal-conjunctivitis":"C","dacryocystitis":"A"
 };
 const ageOf=c=>AGE[c.id]||"B";
 let openId=null;
