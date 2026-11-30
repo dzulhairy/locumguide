@@ -134,6 +134,27 @@ const add = [
   sources:[S.b6, S.redeye]
 },
 {
+  id:"uveitis", title:"Uveitis / iritis (anterior uveitis)", category:"Eye", tags:["Emergency"],
+  synonyms:["uveitis","iritis","anterior uveitis","radang uvea","radang iris","photophobia","silau","ciliary flush","painful red eye","hypopyon"],
+  evidence:"RCH CPG + NAG",
+  redFlags:["<strong>Refer to ophthalmology</strong> for any suspected uveitis — it needs slit-lamp examination; reduced vision, hypopyon or very high pain → same day.",
+    "Hypopyon after recent eye surgery or a penetrating injury: think <strong>endophthalmitis</strong> — urgent.",
+    "<strong>Do NOT start steroid eye drops in primary care</strong>: steroids worsen herpes simplex keratitis and infective uveitis, and can raise eye pressure.",
+    "Immunocompromised patient (e.g. HIV) or systemic features: consider infective causes (toxoplasmosis, CMV, syphilis, TB)."],
+  assessment:["<strong>Symptoms:</strong> dull aching eye pain, photophobia, watering, blurred vision; blepharospasm (RCH).",
+    "<strong>Signs:</strong> redness concentrated around the cornea (ciliary flush), pupil small, irregular or poorly reactive; little or no discharge; reduced visual acuity in some.",
+    "<strong>How it differs from conjunctivitis:</strong> conjunctivitis has discharge/itch, normal vision, normal pupil and no photophobia.",
+    "<strong>Causes (RCH):</strong> autoimmune/systemic inflammatory disease, infection, trauma. Ask about joint pain or back stiffness, bowel symptoms, rashes, previous episodes, sexual history, TB exposure.",
+    "Check visual acuity, pupils and fluorescein (exclude keratitis/dendritic ulcer)."],
+  treatment:["Same-day ophthalmology referral; analgesia meanwhile. Treatment (topical steroid ± cycloplegic) is started by the ophthalmologist after slit-lamp examination.",
+    "Consider systemic inflammatory/autoimmune disease once the eye is managed (RCH)."],
+  meds:["<strong>Primary care:</strong> no topical steroid; oral analgesia only, then refer.",
+    "<strong>Infective uveitis (NAG A7, specialist-managed):</strong> ocular toxoplasmosis — trimethoprim/sulfamethoxazole 160/800 mg PO q12h for ≥6 weeks (alternatives pyrimethamine + folinic acid + sulfadiazine, or azithromycin/clindamycin); ocular syphilis (syphilitic uveitis) — treat as neurosyphilis (see Genital ulcer / NAG A13); ocular TB — per MOH TB CPG (anti-TB, often with steroids under specialist care); CMV retinitis — ganciclovir/valganciclovir (specialist)."],
+  prevention:["Patients with known recurrent uveitis should seek same-day review at the first symptoms."],
+  referral:["Ophthalmology the same day for all suspected uveitis; urgent if hypopyon, severe pain or reduced vision. Rheumatology/medicine if a systemic disease is suspected."],
+  sources:[S.redeye, S.a7]
+},
+{
   id:"dacryocystitis", title:"Dacryocystitis (lacrimal sac infection)", category:"Eye", tags:[],
   synonyms:["dacryocystitis","lacrimal sac","bengkak tepi hidung mata","watery eye infection","nasolacrimal duct","tear duct infection"],
   evidence:"MOH NAG 2024",
