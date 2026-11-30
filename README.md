@@ -2,6 +2,18 @@
 
 Mobile-first clinician quick-reference for common primary-care / locum presentations in Malaysia.
 
+## Version 3.2 changes (30 Nov 2026) — eye photos
+- 11 clinical photos on 9 eye cards. The cards and their photos:
+  - uveitis: ciliary flush, hypopyon
+  - corneal abrasion: fluorescein stain, foreign body
+  - keratitis: dendritic ulcer, corneal ulcer
+  - allergic conjunctivitis
+  - gonococcal ophthalmia neonatorum
+  - dacryocystitis
+  - acute angle-closure glaucoma (red eye triage)
+  - late chemical injury
+- Photos come from Wikimedia Commons (public domain, CC BY or CC BY-SA). The author and licence are shown with each photo and listed in REFERENCES.md.
+
 ## Version 3.1 changes (29 Nov 2026) — ophthalmology
 - **9 new Eye topics (69 total):** red eye triage, uveitis/iritis (referral-focused; NAG A7 infective uveitis), corneal abrasion/foreign body, chemical eye injury, keratitis (bacterial/contact lens/HSV), allergic conjunctivitis, subconjunctival haemorrhage, ophthalmia neonatorum, dacryocystitis.
 - Medications from MOH NAG 2024 A7/B6 (e.g. acyclovir 3% eye ointment, fluoroquinolone drops, neonatal cefotaxime/erythromycin/azithromycin, co-amoxiclav for dacryocystitis) and RCH Melbourne "Acute red eye" / "Acute eye injury" (chloramphenicol after abrasion, irrigation protocol for chemical injury).
