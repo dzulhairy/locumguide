@@ -420,5 +420,153 @@ window.CASE_IMAGES = {
     "en": "Convalescent dengue rash ('islands of white in a sea of red')"
    }
   }
+ ],
+ "uveitis": [
+  {
+   "src": "images/derm/uveitis-1.jpg",
+   "w": 500,
+   "h": 325,
+   "author": "Jonathan Trobe, M.D.",
+   "license": "CC BY 3.0, resized",
+   "page": "https://commons.wikimedia.org/wiki/File:Ciliary-flush.jpg",
+   "cap": {
+    "ms": "Uveitis anterior: kemerahan di sekeliling kornea (ciliary flush) — ilustrasi",
+    "en": "Anterior uveitis: redness around the cornea (ciliary flush) — illustration"
+   }
+  },
+  {
+   "src": "images/derm/uveitis-2.jpg",
+   "w": 500,
+   "h": 456,
+   "author": "Imrankabirhossain",
+   "license": "CC BY-SA 4.0, resized",
+   "page": "https://commons.wikimedia.org/wiki/File:Hypopyon_1.jpg",
+   "cap": {
+    "ms": "Hipopion: nanah berlapis di bawah kebuk depan — rujuk segera",
+    "en": "Hypopyon: layered pus in the anterior chamber — urgent referral"
+   }
+  }
+ ],
+ "corneal-abrasion": [
+  {
+   "src": "images/derm/corneal-abrasion-1.jpg",
+   "w": 330,
+   "h": 312,
+   "author": "James Heilman, MD",
+   "license": "CC BY-SA 3.0, resized",
+   "page": "https://commons.wikimedia.org/wiki/File:Human_cornea_with_abrasion_highlighted_by_fluorescein_staining.jpg",
+   "cap": {
+    "ms": "Calar kornea diserlahkan dengan pewarna fluorescein",
+    "en": "Corneal abrasion highlighted with fluorescein stain"
+   }
+  },
+  {
+   "src": "images/derm/corneal-abrasion-2.jpg",
+   "w": 500,
+   "h": 488,
+   "author": "E van Herk",
+   "license": "CC BY-SA 3.0, resized",
+   "page": "https://commons.wikimedia.org/wiki/File:Foreign_body_in_eye.jpg",
+   "cap": {
+    "ms": "Benda asing pada mata — terbalikkan kelopak atas untuk mencari benda asing tersembunyi",
+    "en": "Foreign body in the eye — evert the upper lid to look for a hidden one"
+   }
+  }
+ ],
+ "keratitis": [
+  {
+   "src": "images/derm/keratitis-1.jpg",
+   "w": 500,
+   "h": 462,
+   "author": "Imrankabirhossain",
+   "license": "CC BY-SA 4.0, resized",
+   "page": "https://commons.wikimedia.org/wiki/File:Dendritic_corneal_ulcer.jpg",
+   "cap": {
+    "ms": "Ulser kornea dendritik (bercabang) herpes simplex dengan fluorescein — JANGAN beri steroid",
+    "en": "Dendritic (branching) herpes simplex corneal ulcer on fluorescein — NO steroids"
+   }
+  },
+  {
+   "src": "images/derm/keratitis-2.jpg",
+   "w": 500,
+   "h": 375,
+   "author": "Yoanmb",
+   "license": "CC BY-SA 4.0, resized",
+   "page": "https://commons.wikimedia.org/wiki/File:Corneal_Ulcer.png",
+   "cap": {
+    "ms": "Ulser kornea dengan pewarnaan fluorescein — rujuk oftalmologi hari yang sama",
+    "en": "Corneal ulcer with fluorescein staining — same-day ophthalmology"
+   }
+  }
+ ],
+ "allergic-conjunctivitis": [
+  {
+   "src": "images/derm/allergic-conjunctivitis-1.jpg",
+   "w": 500,
+   "h": 384,
+   "author": "James Heilman, MD",
+   "license": "CC BY-SA 4.0, resized",
+   "page": "https://commons.wikimedia.org/wiki/File:Allergicconjunctivitis.jpg",
+   "cap": {
+    "ms": "Konjunktivitis alergi: mata merah, berair dan gatal",
+    "en": "Allergic conjunctivitis: red, watery, itchy eye"
+   }
+  }
+ ],
+ "neonatal-conjunctivitis": [
+  {
+   "src": "images/derm/neonatal-conjunctivitis-1.jpg",
+   "w": 640,
+   "h": 372,
+   "author": "CDC/ J. Pledger",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Gonococcal_ophthalmia_neonatorum.jpg",
+   "cap": {
+    "ms": "Oftalmia neonatorum gonokokal: discaj nanah banyak dan kelopak bengkak — kecemasan",
+    "en": "Gonococcal ophthalmia neonatorum: profuse purulent discharge and lid swelling — emergency"
+   }
+  }
+ ],
+ "red-eye-triage": [
+  {
+   "src": "images/derm/red-eye-triage-1.jpg",
+   "w": 330,
+   "h": 111,
+   "author": "James Heilman, MD",
+   "license": "CC BY-SA 3.0, resized",
+   "page": "https://commons.wikimedia.org/wiki/File:Acute_angle_closure_glaucoma.JPG",
+   "cap": {
+    "ms": "Glaukoma sudut tertutup akut: mata merah, kornea kabur, pupil separa luas tidak bertindak balas — rujuk segera",
+    "en": "Acute angle-closure glaucoma: red eye, hazy cornea, fixed mid-dilated pupil — urgent referral"
+   }
+  }
+ ],
+ "chemical-eye-injury": [
+  {
+   "src": "images/derm/chemical-eye-injury-1.jpg",
+   "w": 500,
+   "h": 377,
+   "author": "Secker, G.A., and Daniels, J.T.",
+   "license": "CC BY 3.0, resized",
+   "page": "https://commons.wikimedia.org/wiki/File:Chemical_burn_injury..jpg",
+   "cap": {
+    "ms": "Kesan lewat kecederaan kimia (alkali): kornea legap dan bersalur darah — sebab bilasan segera amat penting",
+    "en": "Late effect of a chemical (alkali) injury: opaque, vascularised cornea — why immediate irrigation matters"
+   }
+  }
+ ],
+ "dacryocystitis": [
+  {
+   "src": "images/derm/dacryocystitis-1.jpg",
+   "w": 500,
+   "h": 889,
+   "author": "Natanalyzator",
+   "license": "CC BY-SA 4.0, resized",
+   "page": "https://commons.wikimedia.org/wiki/File:Left_side_Dacryocystitis_woman_80_years.jpg",
+   "cap": {
+    "ms": "Dakriosistitis: bengkak merah di bucu dalam mata dengan nanah dari punctum",
+    "en": "Dacryocystitis: red swelling at the inner canthus with pus from the punctum"
+   }
+  }
  ]
 };

@@ -143,6 +143,24 @@ Patient-counselling text follows the doses and cautions on each card. Device tec
 | RCH Melbourne — Acute red eye | Red eye triage, allergic conjunctivitis, subconjunctival haemorrhage, neonatal conjunctivitis | https://www.rch.org.au/clinicalguide/guideline_index/Acute_red_eye/ |
 | RCH Melbourne — Acute eye injury | Corneal abrasion/foreign body, chemical and thermal injury irrigation | https://www.rch.org.au/clinicalguide/guideline_index/Acute_eye_injury/ |
 
+## 9. Added in v3.2 — eye photos
+
+11 Wikimedia Commons photos (public domain, CC BY or CC BY-SA; resized to ≤640 px). Each was checked on its file page; the author and licence are shown under each photo.
+
+| File | Author | Licence | Source page |
+|---|---|---|---|
+| `images/derm/uveitis-1.jpg` | Jonathan Trobe, M.D. | CC BY 3.0, resized | https://commons.wikimedia.org/wiki/File:Ciliary-flush.jpg |
+| `images/derm/uveitis-2.jpg` | Imrankabirhossain | CC BY-SA 4.0, resized | https://commons.wikimedia.org/wiki/File:Hypopyon_1.jpg |
+| `images/derm/corneal-abrasion-1.jpg` | James Heilman, MD | CC BY-SA 3.0, resized | https://commons.wikimedia.org/wiki/File:Human_cornea_with_abrasion_highlighted_by_fluorescein_staining.jpg |
+| `images/derm/corneal-abrasion-2.jpg` | E van Herk | CC BY-SA 3.0, resized | https://commons.wikimedia.org/wiki/File:Foreign_body_in_eye.jpg |
+| `images/derm/keratitis-1.jpg` | Imrankabirhossain | CC BY-SA 4.0, resized | https://commons.wikimedia.org/wiki/File:Dendritic_corneal_ulcer.jpg |
+| `images/derm/keratitis-2.jpg` | Yoanmb | CC BY-SA 4.0, resized | https://commons.wikimedia.org/wiki/File:Corneal_Ulcer.png |
+| `images/derm/allergic-conjunctivitis-1.jpg` | James Heilman, MD | CC BY-SA 4.0, resized | https://commons.wikimedia.org/wiki/File:Allergicconjunctivitis.jpg |
+| `images/derm/neonatal-conjunctivitis-1.jpg` | CDC/ J. Pledger | Public domain | https://commons.wikimedia.org/wiki/File:Gonococcal_ophthalmia_neonatorum.jpg |
+| `images/derm/red-eye-triage-1.jpg` | James Heilman, MD | CC BY-SA 3.0, resized | https://commons.wikimedia.org/wiki/File:Acute_angle_closure_glaucoma.JPG |
+| `images/derm/chemical-eye-injury-1.jpg` | Secker, G.A., and Daniels, J.T. | CC BY 3.0, resized | https://commons.wikimedia.org/wiki/File:Chemical_burn_injury..jpg |
+| `images/derm/dacryocystitis-1.jpg` | Natanalyzator | CC BY-SA 4.0, resized | https://commons.wikimedia.org/wiki/File:Left_side_Dacryocystitis_woman_80_years.jpg |
+
 ## 5. Known limitations
 
 - The **2019 STEMI CPG** could not be downloaded (moh.gov.my blocks automated access). The Paediatric Protocols 5th ed. was obtained from the Malaysian Paediatric Association copy in v2.8.
