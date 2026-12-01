@@ -337,11 +337,11 @@ function doseTool(){
         <tr><td>${t("oselTotal")}</td><td><strong>${vol} mL</strong></td></tr>
         <tr><td>${t("oselCaps")}</td><td><strong>${caps}</strong> (${caps*75} mg)</td></tr>
         <tr><td>${t("oselWater")}</td><td><strong>${water} mL</strong></td></tr>
-        <tr><td>${t("oselVehicle")}</td><td><strong>${veh} mL</strong></td></tr>
+        <tr><td>Syrup Simplex (66.7% w/w sucrose)</td><td><strong>${veh} mL</strong></td></tr>
         <tr><td>${t("oselFinal")}</td><td><strong>6 mg/mL</strong></td></tr>
       </tbody></table>
       <ol class="small">${t("oselSteps")}</ol>
-      <p class="small">${t("oselVehicleNote")}</p></div>`;
+      <p class="small">${t("oselVehicleNote")}</p><p class="small"><strong>Vehicle reference: US FDA Tamiflu emergency compounding (6 mg/mL).</strong> Simple syrup is a listed vehicle. KCK Syrup Simplex contains methyl and propyl parabens; product-specific compatibility and beyond-use date are not established here. Use only a locally approved compounding formula; do not substitute this vehicle into the Malaysian sodium-benzoate formula or use the syrup container expiry as the compounded medicine expiry.</p></div>`;
     syr={drug:"oseltamivir",rows:[{low:mg}],freq:t("f_bd5"),rx:{code:"BD",dur:"5/7"}};
     note="Weight bands (age ≥1 year): ≤15 kg 30 mg; 15.1–23 kg 45 mg; 23.1–40 kg 60 mg; >40 kg 75 mg — twice daily for 5 days (Malaysia NAG; Tamiflu prescribing information Table 1). Emergency preparation from 75 mg capsules: Tamiflu prescribing information section 2.5, Tables 3–4 (final 6 mg/mL; volume includes overage).";
     caution="Use the compounded suspension only when the commercial oral suspension is unavailable. Renal dose adjustment may be required. Label 'Shake well before use'; discard any remainder after the course.";
