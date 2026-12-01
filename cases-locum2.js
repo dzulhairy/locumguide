@@ -385,21 +385,25 @@ const add = [
   sources:[SRC.obg]
 },
 {
-  id:"h-pylori-dyspepsia", title:"Dyspepsia / gastritis — H. pylori eradication", category:"GI", tags:[],
+  id:"h-pylori-dyspepsia", title:"Dyspepsia / gastritis — adult treatment and H. pylori", category:"GI", tags:[],
   synonyms:["dyspepsia","gastritis","gastrik","sakit ulu hati","epigastric pain","h pylori","helicobacter","peptic ulcer","ppi","omeprazole","gerd"],
-  evidence:"MOH NAG 2024",
+  evidence:"MOH NAG 2024; Malaysian H. pylori consensus 2023; MIMS MY 2026",
   redFlags:["Alarm features: GI bleeding (haematemesis/melaena), anaemia, weight loss, dysphagia, persistent vomiting, epigastric mass, or new onset in an older adult: refer for endoscopy.",
     "Epigastric pain may be cardiac: consider ACS in at-risk patients (ECG). Also consider pancreatitis or biliary disease."],
-  assessment:["Review NSAID/aspirin use, alcohol and smoking. Test for H. pylori where available (UBT/stool antigen; stop PPI 2 weeks before testing)."],
-  treatment:["Uncomplicated dyspepsia: lifestyle advice, stop NSAIDs if possible, trial of PPI.",
-    "H. pylori positive: eradication therapy for 14 days."],
-  meds:["<strong>First-line triple therapy (14 days):</strong> PPI q12h + amoxicillin 1 g q12h + clarithromycin 500 mg q12h.",
+  assessment:["Review NSAID/aspirin use, alcohol and smoking. Test for H. pylori where available (UBT/stool antigen; stop PPI 2 weeks and antibiotics/bismuth 4 weeks before testing)."],
+  treatment:["Uninvestigated dyspepsia: test for H. pylori before PPI where feasible. If negative or testing unavailable, trial one PPI for 4 weeks; reassess, extend to 8 weeks if indicated. Review NSAIDs and individual dietary triggers.",
+    "H. pylori positive: eradication therapy for 14 days according to local susceptibility, prior macrolide exposure, allergy and MOH NAG. Confirm eradication at least 4 weeks after antibiotics, off PPI for 2 weeks."],
+  meds:["<strong>Uncomplicated adult dyspepsia — choose ONE PPI:</strong> omeprazole 20 mg OD, pantoprazole 40 mg OD, esomeprazole 20 mg OD or lansoprazole 30 mg OD; before breakfast for 4 weeks, then review.",
+    "<strong>Alternative:</strong> famotidine 20 mg BD if PPI unsuitable; adjust for renal impairment.",
+    "<strong>Heartburn/reflux overlap:</strong> standard alginate liquid 10–20 mL after meals and at bedtime PRN, maximum QID; verify formulation and sodium content. Separate antacids from interacting oral medicines by 2–4 hours as appropriate.",
+    "<strong>Bloating:</strong> simethicone 80–125 mg after meals and at bedtime PRN, up to QID, subject to product maximum; symptomatic adjunct only. Persistent early satiety/fullness requires reassessment.",
+    "<strong>First-line triple therapy (14 days):</strong> PPI q12h + amoxicillin 1 g q12h + clarithromycin 500 mg q12h.",
     "<strong>PPI doses (q12h):</strong> omeprazole 20 mg, pantoprazole 40 mg, lansoprazole 30 mg, esomeprazole 20 mg, rabeprazole 20 mg.",
     "<strong>Penicillin allergy:</strong> PPI + clarithromycin 500 mg q12h + metronidazole 400 mg q12h.",
     "<strong>Second line:</strong> bismuth quadruple (PPI + tetracycline 500 mg q6h + metronidazole 400 mg q8h + bismuth) or PPI + levofloxacin 500 mg daily + amoxicillin 1 g q12h."],
   prevention:["Avoid unnecessary NSAIDs; gastroprotection when NSAIDs are needed in high-risk patients."],
-  referral:["Endoscopy for alarm features or failure of eradication; ED for GI bleeding."],
-  sources:[SRC.gi]
+  referral:["Endoscopy assessment for alarm features or persistent symptoms despite appropriate treatment. Emergency assessment for acute GI bleeding, suspected ACS, haemodynamic instability or severe acute abdominal pain."],
+  sources:[SRC.gi,["Malaysian H. pylori consensus 2023","https://doi.org/10.1002/jgh3.12886"],["MIMS Malaysia — Dyspepsia management (2026)","https://www.mims.com/malaysia/disease/dyspepsia/management"]]
 },
 {
   id:"skin-abscess", title:"Boil / skin abscess / folliculitis", category:"Dermatology", tags:["Paediatrics"],
