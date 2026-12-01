@@ -403,7 +403,7 @@ const add = [
     "<strong>Second line:</strong> bismuth quadruple (PPI + tetracycline 500 mg q6h + metronidazole 400 mg q8h + bismuth) or PPI + levofloxacin 500 mg daily + amoxicillin 1 g q12h."],
   prevention:["Avoid unnecessary NSAIDs; gastroprotection when NSAIDs are needed in high-risk patients."],
   referral:["Endoscopy assessment for alarm features or persistent symptoms despite appropriate treatment. Emergency assessment for acute GI bleeding, suspected ACS, haemodynamic instability or severe acute abdominal pain."],
-  sources:[SRC.gi,["Malaysian H. pylori consensus 2023","https://doi.org/10.1002/jgh3.12886"],["MIMS Malaysia — Dyspepsia management (2026)","https://www.mims.com/malaysia/disease/dyspepsia/management"]]
+  sources:[SRC.gi,["Malaysian H. pylori consensus 2023","https://pmc.ncbi.nlm.nih.gov/articles/PMC10134769/"],["MIMS Malaysia — Dyspepsia management (2026)","https://www.mims.com/malaysia/disease/dyspepsia/management"]]
 },
 {
   id:"skin-abscess", title:"Boil / skin abscess / folliculitis", category:"Dermatology", tags:["Paediatrics"],
