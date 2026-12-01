@@ -216,6 +216,16 @@
       </div>
     </section>
 
+    <section class="tool-card" id="userSuggestions" aria-labelledby="suggestionTitle">
+      <h2 id="suggestionTitle">Cadangan &amp; penambahbaikan / Suggestions</h2>
+      <p class="small">Cadangkan topik klinikal, kalkulator, pembetulan atau penambahbaikan aplikasi.</p>
+      <form id="suggestionForm">
+        <label for="suggestionText">Cadangan anda / Your suggestion</label>
+        <textarea id="suggestionText" required maxlength="2000" rows="4" style="display:block;width:100%;box-sizing:border-box;margin:8px 0;padding:12px;border:1px solid #9cb8c5;border-radius:10px;font:inherit;background:var(--card,#fff);color:#123c50" placeholder="Tulis cadangan anda di sini..."></textarea>
+        <p class="small">Jangan masukkan nama, nombor IC, rekod pesakit atau maklumat sulit. Feedback dibuka sebagai draf GitHub Issue; akaun GitHub diperlukan dan isu mungkin boleh dilihat umum.</p>
+        <button type="submit" class="dose-toggle">Hantar feedback / Send feedback</button>
+      </form>
+    </section>
   </main>
 
   <footer>
@@ -254,6 +264,17 @@ document.getElementById("clinicalDashboard").addEventListener("click",function(e
  const t=document.getElementById(b.dataset.target);if(!t)return;
  if(b.dataset.panel){const p=document.getElementById(b.dataset.panel);if(p.classList.contains("hidden"))t.click();p.scrollIntoView({block:"start"});}
  else{t.scrollIntoView({block:"center"});t.focus();}
+});
+</script>
+<script>
+document.getElementById("suggestionForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ const value=document.getElementById("suggestionText").value.trim();
+ if(!value)return;
+ const url=new URL("https://github.com/dzulhairy/locumguide/issues/new");
+ url.searchParams.set("title","User suggestion");
+ url.searchParams.set("body",value);
+ window.location.assign(url.toString());
 });
 </script>
 </body>
