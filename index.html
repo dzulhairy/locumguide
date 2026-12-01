@@ -220,11 +220,11 @@
       <h2 id="suggestionTitle">Cadangan &amp; penambahbaikan / Suggestions</h2>
       <p class="small">Cadangkan topik klinikal, kalkulator, pembetulan atau penambahbaikan aplikasi.</p>
       <form id="suggestionForm">
-        <label for="suggestionText">Cadangan anda / Your suggestion</label>
+        <label>Kategori <select id="suggestionCategory"><option value="clinical">Topik klinikal</option><option value="dose">Dos ubat</option><option value="app">Aplikasi</option><option value="other">Lain-lain</option></select></label><label for="suggestionText">Cadangan anda / Your suggestion</label>
         <textarea id="suggestionText" required maxlength="2000" rows="4" style="display:block;width:100%;box-sizing:border-box;margin:8px 0;padding:12px;border:1px solid #9cb8c5;border-radius:10px;font:inherit;background:var(--card,#fff);color:#123c50" placeholder="Tulis cadangan anda di sini..."></textarea>
-        <p class="small">Jangan masukkan nama, nombor IC, rekod pesakit atau maklumat sulit. Feedback dibuka sebagai draf GitHub Issue; akaun GitHub diperlukan dan isu mungkin boleh dilihat umum.</p>
+        <p class="small">Jangan masukkan nama, nombor IC, rekod pesakit atau maklumat sulit. Feedback disimpan dalam pangkalan data dan hanya boleh dibaca oleh admin yang dibenarkan.</p>
         <button type="submit" class="dose-toggle">Hantar feedback / Send feedback</button>
-      </form>
+      </form><p id="suggestionStatus" role="status"></p><a href="./feedback-admin.html">Admin Feedback</a>
     </section>
   </main>
 
@@ -267,14 +267,8 @@ document.getElementById("clinicalDashboard").addEventListener("click",function(e
 });
 </script>
 <script>
-document.getElementById("suggestionForm").addEventListener("submit",function(e){
- e.preventDefault();
- const value=document.getElementById("suggestionText").value.trim();
- if(!value)return;
- const url=new URL("https://github.com/dzulhairy/locumguide/issues/new");
- url.searchParams.set("title","User suggestion");
- url.searchParams.set("body",value);
- window.location.assign(url.toString());
+document.getElementById("suggestionForm").addEventListener("submit",async function(e){
+e.preventDefault();const box=document.getElementById("suggestionText"),status=document.getElementById("suggestionStatus"),btn=this.querySelector('button[type=submit]');const message=box.value.trim();if(message.length<5){status.textContent="Minimum 5 characters.";return;}btn.disabled=true;try{const r=await fetch("https://dzeirapajrbuypfypusr.supabase.co/rest/v1/mcg_feedback",{method:"POST",headers:{apikey:"sb_publishable_UTaNqLEkJYEC8h0ZmgRNvQ_hG0t_KCK","Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({category:document.getElementById("suggestionCategory").value,message})});if(!r.ok)throw Error();box.value="";status.textContent="Terima kasih! Feedback telah diterima.";}catch{status.textContent="Feedback belum dihantar. Cuba lagi.";}finally{btn.disabled=false;}
 });
 </script>
 </body>
