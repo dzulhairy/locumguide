@@ -161,6 +161,13 @@ Patient-counselling text follows the doses and cautions on each card. Device tec
 | `images/derm/chemical-eye-injury-1.jpg` | Secker, G.A., and Daniels, J.T. | CC BY 3.0, resized | https://commons.wikimedia.org/wiki/File:Chemical_burn_injury..jpg |
 | `images/derm/dacryocystitis-1.jpg` | Natanalyzator | CC BY-SA 4.0, resized | https://commons.wikimedia.org/wiki/File:Left_side_Dacryocystitis_woman_80_years.jpg |
 
+## 10. Added in v3.2.1 — subconjunctival haemorrhage photos
+
+| File | Author | Licence | Source page |
+|---|---|---|---|
+| `images/derm/subconjunctival-haemorrhage-1.jpg` | Daniel Flather | CC BY-SA 3.0, resized | https://commons.wikimedia.org/wiki/File:Subconjunctival_hemorrhage_eye.JPG |
+| `images/derm/subconjunctival-haemorrhage-2.jpg` | James Heilman, MD | CC BY-SA 4.0, resized | https://commons.wikimedia.org/wiki/File:SubconjunctivalBleed.JPG |
+
 ## 5. Known limitations
 
 - The **2019 STEMI CPG** could not be downloaded (moh.gov.my blocks automated access). The Paediatric Protocols 5th ed. was obtained from the Malaysian Paediatric Association copy in v2.8.

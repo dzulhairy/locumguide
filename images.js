@@ -568,5 +568,31 @@ window.CASE_IMAGES = {
     "en": "Dacryocystitis: red swelling at the inner canthus with pus from the punctum"
    }
   }
+ ],
+ "subconjunctival-haemorrhage": [
+  {
+   "src": "images/derm/subconjunctival-haemorrhage-1.jpg",
+   "w": 500,
+   "h": 333,
+   "author": "Daniel Flather",
+   "license": "CC BY-SA 3.0, resized",
+   "page": "https://commons.wikimedia.org/wiki/File:Subconjunctival_hemorrhage_eye.JPG",
+   "cap": {
+    "ms": "Pendarahan subkonjunktiva: tompok merah terang bersempadan jelas, tanpa discaj — penglihatan normal",
+    "en": "Subconjunctival haemorrhage: bright red, well-demarcated patch, no discharge — normal vision"
+   }
+  },
+  {
+   "src": "images/derm/subconjunctival-haemorrhage-2.jpg",
+   "w": 500,
+   "h": 394,
+   "author": "James Heilman, MD",
+   "license": "CC BY-SA 4.0, resized",
+   "page": "https://commons.wikimedia.org/wiki/File:SubconjunctivalBleed.JPG",
+   "cap": {
+    "ms": "Pendarahan subkonjunktiva yang lebih luas — jika selepas trauma atau sempadan belakang tidak kelihatan, rujuk",
+    "en": "More extensive subconjunctival haemorrhage — refer if after trauma or the posterior edge cannot be seen"
+   }
+  }
  ]
 };
