@@ -447,7 +447,7 @@ function doseTool(){
     answer=`<strong>AEBA quick-dose bundle</strong>
       <ul>
         <li><strong>Salbutamol MDI + spacer:</strong> ${mdi}; may repeat q20 min ×3 in the first hour.</li>
-        <li><strong>Salbutamol neb:</strong> 0.15 mg/kg = ${round(salbWeight,2)} mg (max 5 mg)${salbBand!==null?`; protocol age-band ${salbBand} mg`:""}. If 5 mg/mL solution, ${round(salbWeight/5,2)} mL by weight.</li>
+        <li><strong>Salbutamol neb:</strong> 0.15 mg/kg = ${round(salbWeight,2)} mg (max 5 mg)${salbBand!==null?`; protocol age-band ${salbBand} mg`:""}. If 5 mg/mL concentrate: ${round(salbWeight/5,2)} mL drug + ${round(2.5-salbWeight/5,2)} mL sterile NS 0.9% to final 2.5 mL (salbutamol alone, suitable device only). Ready-to-use nebules generally undiluted; account for ipratropium separately.</li>
         <li><strong>Ipratropium neb (severe):</strong> ${iprat}; q20 min ×3 in first hour.</li>
         <li><strong>Prednisolone PO:</strong> ${round(predLow,1)}–${round(predHigh,1)} mg/day (1–2 mg/kg/day; ${predCapText}).</li>
         <li><strong>Hydrocortisone IV:</strong> ${round(hydLow,1)}–${round(hydHigh,1)} mg/dose q6h (4–5 mg/kg/dose; max 100 mg).</li>
@@ -490,9 +490,9 @@ function doseTool(){
     caution="Give systemic corticosteroid early in AEBA. Use IV hydrocortisone if vomiting/unable to tolerate PO or in severe/life-threatening exacerbation.";
   } else if(tool==="salbutamol-neb"){
     const mg=Math.min(weight*0.15,5), band=age===null?"Enter age for the protocol age-band reference.":(age<=5?"Age-band reference: 2.5 mg/dose for age ≤5 years.":"Age-band reference: 5 mg/dose for age >5 years.");
-    answer=`Weight-based reference: <strong>${round(mg,2)} mg/dose</strong>. If using 5 mg/mL solution: <strong>${round(mg/5,2)} mL</strong>. ${band}`;
+    answer=`Weight-based reference: <strong>${round(mg,2)} mg/dose</strong>. If using 5 mg/mL concentrate: <strong>${round(mg/5,2)} mL drug + ${round(2.5-mg/5,2)} mL sterile NS 0.9%</strong> to final 2.5 mL (salbutamol alone; check device fill volume). Ready-to-use nebules generally undiluted. ${band}`;
     note="MOH Paediatric Protocols 5th ed.: nebulised salbutamol 0.15 mg/kg; ≤5 years 2.5 mg/dose and >5 years 5 mg/dose.";
-    caution="Acute asthma requires severity assessment and escalation when indicated. The generic mg/5 mL field is not used for this calculator.";
+    caution="Acute asthma requires severity assessment and escalation when indicated. The generic mg/5 mL field is not used for this calculator. Verify formulation, device fill volume and local protocol. Do not use the salbutamol-only dilution for combined ipratropium nebulisation.";
   } else if(tool==="ors-plan-b"){
     const total=weight*75, hourly=total/4;
     answer=`Plan B ORS: <strong>${round(total,0)} mL over 4 hours</strong> (about <strong>${round(hourly,0)} mL/hour</strong> if evenly distributed).`;
