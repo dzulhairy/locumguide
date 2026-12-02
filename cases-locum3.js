@@ -209,4 +209,66 @@ window.LOCUM_CASES = [...(window.LOCUM_CASES || []), ...add];
   oe.sources.push(["MOH NAG 2024 — B9 Otorhinolaryngology infections (paediatric)","https://sites.google.com/moh.gov.my/nag/contents/section-b-paediatrics/b9-otorhinolaryngology-infections"]);
 })();
 
+window.LOCUM_CASES.push({
+  "id": "type-2-diabetes",
+  "title": "Type 2 Diabetes Mellitus — adult primary care",
+  "category": "Endocrine",
+  "tags": [],
+  "synonyms": [
+    "T2DM",
+    "diabetes mellitus",
+    "diabetes",
+    "DM",
+    "kencing manis",
+    "HbA1c",
+    "metformin",
+    "gliclazide",
+    "insulin",
+    "SGLT2"
+  ],
+  "evidence": "Malaysia MOH CPG T2DM 6th edition (2020); official listing checked 2 Dec 2026",
+  "redFlags": [
+    "Suspected DKA/HHS, vomiting, dehydration, altered consciousness or ketonaemia: urgent ED assessment. SGLT2 inhibitors may cause DKA without marked hyperglycaemia.",
+    "Suspected type 1 diabetes, pregnancy or symptomatic catabolic hyperglycaemia requires prompt separate assessment."
+  ],
+  "assessment": [
+    "Confirm diagnosis using laboratory HbA1c ≥6.3% (standardised assay), fasting venous plasma glucose ≥7.0 mmol/L or random/2-hour OGTT plasma glucose ≥11.1 mmol/L. In asymptomatic patients obtain two abnormal diagnostic results; consider conditions affecting HbA1c reliability.",
+    "Assess BP, BMI, renal function/eGFR, urine ACR, lipids, cardiovascular history, hypoglycaemia risk, foot and retinal status.",
+    "Individualise HbA1c: <7% for most adults; ≤6.5% for selected younger uncomplicated patients; relax targets when frailty, comorbidity or hypoglycaemia risk warrants."
+  ],
+  "treatment": [
+    "Lifestyle intervention and diabetes education throughout. Newly diagnosed stable T2DM: CPG HbA1c-based approach — <6.5% consider metformin; 6.5–7.4% mono/dual therapy; 7.5–8.4% dual therapy; 8.5–10% triple therapy; >10% or FPG >13 mmol/L consider insulin-based treatment. Review full CPG for corresponding FPG criteria and exceptions.",
+    "Choose therapy by cardiorenal profile, weight, hypoglycaemia risk, affordability and renal function. ASCVD: consider GLP-1 RA or SGLT2 inhibitor with demonstrated benefit; HF/CKD: prioritise eligible SGLT2 inhibitor. Check current product-specific renal initiation limits and indication; 2020 CPG predates newer evidence.",
+    "Review HbA1c in about 3 months after treatment adjustment. Intensify if above individualised goal; assess adherence and tolerability first.",
+    "Consider insulin at diagnosis with symptomatic hyperglycaemia or HbA1c >10% or FPG >13 mmol/L, and if inadequately controlled on other therapy. Exclude acute metabolic crisis first."
+  ],
+  "meds": [
+    "Metformin IR: 500 mg OD with food, gradually increase as tolerated to usual 1000 mg BD. XR: 500 mg OD, titrate to 2000 mg OD if appropriate. eGFR 30–44: review continuation/reduce to ≤1000 mg/day; do not routinely initiate; <30 contraindicated. Hold during significant dehydration/AKI.",
+    "Gliclazide MR: 30 mg OM with breakfast, titrate to max 120 mg OM; IR: 40 mg OM to max 160 mg BD. Do not interchange formulations mg-for-mg. Counsel on hypoglycaemia; conservative dosing in CKD/frailty.",
+    "Linagliptin 5 mg OD (no renal dose adjustment); sitagliptin 100 mg OD with preserved renal function, 50 mg OD at eGFR 30–44, 25 mg OD at eGFR <30. Verify product information; do not combine DPP4 inhibitors with GLP-1 RA.",
+    "Empagliflozin 10 mg OD or dapagliflozin 10 mg OD when appropriate for indication and renal function. Counsel on genital infection, volume depletion and sick-day withholding; stop before major surgery according to product/local protocol.",
+    "Basal insulin: 10 units OD or 0.1–0.2 units/kg/day using clinician-supervised fasting glucose titration. Reduce by 10–20% for unexplained hypoglycaemia and review. Reassess sulphonylurea when starting insulin; provide SMBG and hypoglycaemia education. If fasting glucose at goal but HbA1c high, assess postprandial glucose rather than escalating basal indefinitely."
+  ],
+  "prevention": [
+    "Dietitian/diabetes educator referral where available; physical activity as tolerated, smoking cessation, weight management. Review BP, lipids and statin indication; consider ACE inhibitor/ARB for appropriate albuminuric hypertension.",
+    "At least annual renal assessment (eGFR and urine ACR), foot examination, retinal screening according to findings/local schedule; more frequent follow-up if abnormal. HbA1c every 3–6 months according to control."
+  ],
+  "referral": [
+    "Urgent ED for suspected DKA/HHS, severe hypoglycaemia or acute diabetic foot infection/ischaemia. Refer for persistent poor control, complex insulin treatment, advanced CKD or progressive complications."
+  ],
+  "sources": [
+    [
+      "MOH Malaysia T2DM CPG 6th edition (2020) — full guideline via MEMS",
+      "https://mems.my/wp-content/uploads/2021/03/CPG-T2DM_6th-Edition-2020_210226.pdf"
+    ],
+    [
+      "MOH T2DM quick reference guide",
+      "https://www.moh.gov.my/images/04-penerbitan/penerbitan-klinikal/panduan-amalan-klinikal/QR_T2DM_6th_Edition_QR_Guide_Digital.pdf"
+    ],
+    [
+      "MEMS guideline landing page",
+      "https://mems.my/cpg-management-of-type-2-diabetes-mellitus-6th-edition/"
+    ]
+  ]
+});
 })();
