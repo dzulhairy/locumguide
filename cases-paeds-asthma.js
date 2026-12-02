@@ -23,7 +23,7 @@ window.LOCUM_CASES = [...(window.LOCUM_CASES || []), {
   ],
   meds:[
     "<strong>Salbutamol pMDI + spacer:</strong> ≤6 years 4–6 puffs; >6 years 8–10 puffs. May repeat every 20 min ×3 in the first hour.",
-    "<strong>Salbutamol nebuliser:</strong> 0.15 mg/kg/dose (max 5 mg); protocol age-band reference: ≤5 years 2.5 mg, >5 years 5 mg. Oxygen-driven nebulisation is preferred in severe/life-threatening AEBA.",
+    "<strong>Salbutamol nebuliser:</strong> 0.15 mg/kg/dose (max 5 mg); protocol age-band reference: ≤5 years 2.5 mg, >5 years 5 mg. Oxygen-driven nebulisation is preferred in severe/life-threatening AEBA. <strong>Dilution (5 mg/mL concentrate, intermittent salbutamol alone):</strong> 2.5 mg = 0.5 mL + 2 mL sterile NS 0.9%; 5 mg = 1 mL + 1.5 mL NS, both to final 2.5 mL if suitable for the device. Ready-to-use nebules generally require no dilution; follow product and device instructions. If adding ipratropium, account for its volume separately. Reference: Ventolin SmPC section 4.2 (https://www.medicines.org.uk/emc/product/852/smpc).",
     "<strong>Ipratropium nebuliser:</strong> <6 years 125–250 mcg; ≥6 years 250–500 mcg. In severe AEBA, may give every 20 min ×3 in the first hour; frequent dosing may continue into the second hour before spacing/discontinuing.",
     "<strong>Prednisolone PO:</strong> 1–2 mg/kg/day for 3–7 days. Age-specific maximum daily dose: <2 years 10 mg; 2–5 years 20 mg; 6–11 years 30–40 mg; ≥12 years 40–50 mg (generally 5–7 days in adolescents).",
     "<strong>Hydrocortisone IV:</strong> 4–5 mg/kg/dose every 6 h, max 100 mg/dose. Use IV route when vomiting/unable to tolerate PO or in severe/life-threatening exacerbation.",
