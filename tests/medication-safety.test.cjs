@@ -81,3 +81,21 @@ test('25 mg/5 mL dimenhydrinate references and NPRA liquid restriction',()=>{
  assert.match(run('gi-lomotil',8,23,5).note,/NPRA DRGD July 2026/);
  assert.equal(25*5/25,5);assert.equal(150*5/25,30);
 });
+
+
+test('Smecta sachets: age limits, 7-day course, formulation and ORS warnings',()=>{
+ const start=src.indexOf('function giReference('), end=src.indexOf('function doseTool(){',start);
+ const run=vm.runInNewContext(src.slice(start,end)+';giReference');
+ for(const a of [0.75,1.99,NaN])assert.match(run('gi-smecta',a,10,NaN).answer,/No dose generated/);
+ for(const a of [2,6,17.99]){
+  const r=run('gi-smecta',a,20,NaN);
+  assert.match(r.answer,/4 sachets\/day \(12 g\/day\)/);
+  assert.match(r.answer,/2 sachets\/day \(6 g\/day\)/);
+  assert.match(r.answer,/20 sachets/);
+  assert.match(r.caution,/ORS is primary/);
+  assert.match(r.caution,/pregnancy\/breastfeeding/);
+ }
+ assert.match(run('gi-smecta',18,60,NaN).answer,/usual 3 sachets\/day/);
+ assert.match(run('gi-smecta',8,23,15).answer,/Clear the liquid-strength field/);
+ assert.match(run('gi-smecta',8,0,NaN).answer,/No dose generated/);
+});
