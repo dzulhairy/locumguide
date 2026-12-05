@@ -69,3 +69,15 @@ test('GI reference tools: strength, age boundaries, daily cap and restricted med
  assert.ok(8.4*15/5>=25 && 16.6*15/5<=50 && 50*15/5===150);
  for(const id of ['gi-lomotil','gi-maxolon','gi-domperidone'])assert.match(run(id,8,23,5).answer,/No automatic/);
 });
+
+
+test('25 mg/5 mL dimenhydrinate references and NPRA liquid restriction',()=>{
+ const start=src.indexOf('function giReference('), end=src.indexOf('function doseTool(){',start);
+ const run=vm.runInNewContext(src.slice(start,end)+';giReference');
+ for(const a of [2,5.99])assert.match(run('gi-dimenhydrinate',a,18,25).answer,/75 mg \(15 mL\)/);
+ for(const a of [7,12.9])assert.match(run('gi-dimenhydrinate',a,23,25).answer,/150 mg \(30 mL\)/);
+ for(const a of [6,6.99])assert.match(run('gi-dimenhydrinate',a,20,25).answer,/check the exact product/);
+ for(const a of [1.99,13])assert.match(run('gi-dimenhydrinate',a,18,25).answer,/Outside/);
+ assert.match(run('gi-lomotil',8,23,5).note,/NPRA DRGD July 2026/);
+ assert.equal(25*5/25,5);assert.equal(150*5/25,30);
+});
