@@ -60,6 +60,7 @@
 <button type="button" data-target="doseToggle" data-panel="doseTools">🧮 Dose tools</button>
 <button type="button" data-target="normToggle" data-panel="normTools">🩺 Paediatric values</button>
 <button type="button" data-target="scoreToggle" data-panel="scoreTools">📊 Scores &amp; renal</button>
+<button type="button" data-target="npraSafetyOpen">🛡 NPRA Drug Safety</button>
 </div>
 <details><summary>Emergency references / Rujukan kecemasan</summary>
 <p class="small">Use existing clinical cards; do not delay emergency assessment or escalation.</p>
@@ -74,6 +75,20 @@
 <p class="small">Dashboard update only. Clinical content and dose algorithms unchanged; verify current guidance before prescribing.</p>
 </details>
 </section>
+<section id="npraSafety" class="tool-card" aria-label="NPRA drug safety">
+<p class="section-kicker">Malaysia · Regulatory and clinical reference</p>
+<h2>NPRA Drug Safety &amp; Regulatory Checker</h2>
+<p class="small">Search selected rules and safety notices. Product-registration restrictions are not automatic prohibitions on separate prescriptions. This is not a comprehensive interaction checker or clinical clearance tool.</p>
+<details id="npraSafetyOpen"><summary>Open drug safety checker / Semak keselamatan ubat</summary>
+<div class="tool-grid">
+<label>Drug / ingredient / formulation<input id="npraQuery" type="search" placeholder="e.g. Lomotil, paracetamol, NSAID" autocomplete="off"></label>
+<label>Category<select id="npraType"><option value="all">All references</option><option value="ingredient">Prohibited ingredients</option><option value="combination">Prohibited product combinations</option><option value="restricted">Restricted formulations</option><option value="clinical">Selected clinical warnings</option></select></label>
+</div>
+<p class="small">For combination products, search each active ingredient and relevant drug class separately. No-match results do not mean safe. Verify patient factors, PI, current registration and a comprehensive interaction reference.</p>
+<p><a href="https://quest3plus.bpfk.gov.my/pmo2/" target="_blank" rel="noopener noreferrer">Check MAL number / product status in QUEST3+</a> · <a href="https://www.npra.gov.my/index.php/en/health-professionals/safety-alertsen.html" target="_blank" rel="noopener noreferrer">Current NPRA safety alerts</a> · <a href="https://www.npra.gov.my/index.php/en/drug-registration-guidance-documents-drgd-e-book.html" target="_blank" rel="noopener noreferrer">Current DRGD</a></p>
+<p class="small">Reference: Appendix 18, section 1, July 2026 text; verify the current revision at the official portal. Selected clinical warnings are separate from registration rules. No live MAL lookup or patient information is stored.</p>
+<p id="npraCount" role="status" class="small"></p><div id="npraResults"></div>
+</details></section>
     <section id="doseTools" class="tool-card hidden" aria-label="Dose calculators">
       <div class="section-title-row">
         <div>
@@ -246,6 +261,7 @@
   <script src="scores.js?v=3.2"></script>
   <script src="normals.js?v=3.2"></script>
   <script src="app.js?v=3.2"></script>
+  <script src="npra-safety.js?v=20261205"></script>
   <script src="derm-guide.js?v=3.2"></script>
   <script>
     if ("serviceWorker" in navigator) {
@@ -258,7 +274,7 @@ document.getElementById("clinicalDashboard").addEventListener("click",function(e
  if(b.dataset.query){const q=document.getElementById("searchInput");q.value=b.dataset.query;q.dispatchEvent(new Event("input",{bubbles:true}));q.scrollIntoView({block:"center"});return;}
  const t=document.getElementById(b.dataset.target);if(!t)return;
  if(b.dataset.panel){const p=document.getElementById(b.dataset.panel);if(p.classList.contains("hidden"))t.click();p.scrollIntoView({block:"start"});}
- else{t.scrollIntoView({block:"center"});t.focus();}
+ else{if(t.tagName==="DETAILS")t.open=true;t.scrollIntoView({block:"center"});t.focus();}
 });
 </script>
 <script>
