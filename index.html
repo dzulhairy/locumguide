@@ -36,6 +36,7 @@
     <div class="topbar-side">
       <div class="badge-row"><span class="review-badge" id="versionBadge">v2.7 · NAG-checked 23 Nov 2026</span><button id="langToggle" class="lang-toggle" type="button" data-i18n-aria="langLabel">EN</button><button id="logoutBtn" class="lang-toggle" type="button" onclick="mcgLogout()" data-i18n="logout">Log keluar</button></div>
       <button id="doseToggle" class="dose-toggle" type="button" aria-expanded="false" aria-controls="doseTools">🧮 Dose calculator</button>
+      <button id="npraSafetyToggle" class="dose-toggle" type="button" aria-expanded="false" aria-controls="npraSafety">🛡 NPRA Drug Safety</button>
       <div class="side-pair">
         <button id="normToggle" class="dose-toggle secondary" type="button" aria-expanded="false" aria-controls="normTools">🩺 Normal values</button>
         <button id="scoreToggle" class="dose-toggle secondary" type="button" aria-expanded="false" aria-controls="scoreTools">📊 Scores &amp; CrCl</button>
@@ -60,7 +61,7 @@
 <button type="button" data-target="doseToggle" data-panel="doseTools">🧮 Dose tools</button>
 <button type="button" data-target="normToggle" data-panel="normTools">🩺 Paediatric values</button>
 <button type="button" data-target="scoreToggle" data-panel="scoreTools">📊 Scores &amp; renal</button>
-<button type="button" data-target="npraSafetyOpen">🛡 NPRA Drug Safety</button>
+<button type="button" data-target="npraSafetyToggle" data-panel="npraSafety">🛡 NPRA Drug Safety</button>
 </div>
 <details><summary>Emergency references / Rujukan kecemasan</summary>
 <p class="small">Use existing clinical cards; do not delay emergency assessment or escalation.</p>
@@ -75,11 +76,10 @@
 <p class="small">Dashboard update only. Clinical content and dose algorithms unchanged; verify current guidance before prescribing.</p>
 </details>
 </section>
-<section id="npraSafety" class="tool-card" aria-label="NPRA drug safety">
+<section id="npraSafety" class="tool-card hidden" aria-label="NPRA drug safety">
 <p class="section-kicker">Malaysia · Regulatory and clinical reference</p>
-<h2>NPRA Drug Safety &amp; Regulatory Checker</h2>
+<div class="section-title-row"><h2>NPRA Drug Safety &amp; Regulatory Checker</h2><button id="npraSafetyClose" class="lang-toggle" type="button" aria-label="Close NPRA drug safety checker">✕ Close</button></div>
 <p class="small">Search selected rules and safety notices. Product-registration restrictions are not automatic prohibitions on separate prescriptions. This is not a comprehensive interaction checker or clinical clearance tool.</p>
-<details id="npraSafetyOpen"><summary>Open drug safety checker / Semak keselamatan ubat</summary>
 <div class="tool-grid">
 <label>Drug / ingredient / formulation<input id="npraQuery" type="search" placeholder="e.g. Lomotil, paracetamol, NSAID" autocomplete="off"></label>
 <label>Category<select id="npraType"><option value="all">All references</option><option value="ingredient">Prohibited ingredients</option><option value="combination">Prohibited product combinations</option><option value="restricted">Restricted formulations</option><option value="clinical">Selected clinical warnings</option></select></label>
@@ -88,7 +88,7 @@
 <p><a href="https://quest3plus.bpfk.gov.my/pmo2/" target="_blank" rel="noopener noreferrer">Check MAL number / product status in QUEST3+</a> · <a href="https://www.npra.gov.my/index.php/en/health-professionals/safety-alertsen.html" target="_blank" rel="noopener noreferrer">Current NPRA safety alerts</a> · <a href="https://www.npra.gov.my/index.php/en/drug-registration-guidance-documents-drgd-e-book.html" target="_blank" rel="noopener noreferrer">Current DRGD</a></p>
 <p class="small">Reference: Appendix 18, section 1, July 2026 text; verify the current revision at the official portal. Selected clinical warnings are separate from registration rules. No live MAL lookup or patient information is stored.</p>
 <p id="npraCount" role="status" class="small"></p><div id="npraResults"></div>
-</details></section>
+</section>
     <section id="doseTools" class="tool-card hidden" aria-label="Dose calculators">
       <div class="section-title-row">
         <div>
@@ -269,6 +269,18 @@
     }
   </script>
 <script>
+(function(){
+ const button=document.getElementById("npraSafetyToggle"),panel=document.getElementById("npraSafety"),close=document.getElementById("npraSafetyClose");
+ function setOpen(open){
+  panel.classList.toggle("hidden",!open);
+  button.setAttribute("aria-expanded",String(open));
+  button.textContent=open?"🛡 Close NPRA Drug Safety":"🛡 NPRA Drug Safety";
+  if(open){panel.scrollIntoView({block:"start",behavior:"smooth"});}
+  else{button.focus({preventScroll:true});button.scrollIntoView({block:"nearest"});}
+ }
+ button.addEventListener("click",()=>setOpen(panel.classList.contains("hidden")));
+ close.addEventListener("click",()=>setOpen(false));
+})();
 document.getElementById("clinicalDashboard").addEventListener("click",function(e){
  const b=e.target.closest("button"); if(!b)return;
  if(b.dataset.query){const q=document.getElementById("searchInput");q.value=b.dataset.query;q.dispatchEvent(new Event("input",{bubbles:true}));q.scrollIntoView({block:"center"});return;}
