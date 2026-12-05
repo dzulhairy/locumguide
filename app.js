@@ -247,6 +247,29 @@ async function copyText(text){
   }
 }
 function liquidText(mg,conc){if(!conc||conc<=0)return ""; return ` ≈ <strong>${round(mg*5/conc,2)} mL</strong> at ${conc} mg/5 mL`;}
+// GI reference tools: preserve the existing HTML and dose engine.
+{
+  const group=document.createElement("optgroup"); group.label="Gastrointestinal / paediatric references";
+  for(const [value,label] of [["gi-hyoscine","GI — Buscopan / hyoscine butylbromide liquid (spasm)"],["gi-dimenhydrinate","GI — Dimenhydrinate syrup (motion sickness)"],["gi-lomotil","GI — Lomotil syrup (restricted reference)"],["gi-maxolon","GI — Maxolon syrup (restricted reference)"],["gi-domperidone","GI — Domperidone suspension (restricted reference)"]]){const option=document.createElement("option");option.value=value;option.textContent=label;group.appendChild(option);}
+  els.doseSelect.appendChild(group);
+}
+function giReference(tool,age,weight,conc) {
+  const ref=(url)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">FUKKM source</a> (reviewed 5 Dec 2026).`;
+  const hy=ref("https://pharmacy.moh.gov.my/en/apps/fukkm?generic=hyoscine");
+  const di=ref("https://pharmacy.moh.gov.my/en/apps/fukkm/1000?page=16");
+  const lo=ref("https://pharmacy.moh.gov.my/en/apps/fukkm?page=17");
+  const me=ref("https://pharmacy.moh.gov.my/ms/apps/fukkm?page=34");
+  const stop=(answer,note,caution)=>({answer:"<strong>"+answer+"</strong>",note,caution});
+  if(tool==="gi-lomotil") return stop("No automatic paediatric or syrup dose.",lo+" FUKKM entry is the adult tablet; syrup strength and paediatric regimen are not established by this source.","Do not use routinely for childhood acute gastroenteritis; prioritise rehydration. Risk of CNS/respiratory depression and anticholinergic toxicity; avoid in invasive infectious diarrhoea.");
+  if(tool==="gi-maxolon") return stop("No automatic paediatric dose for routine vomiting.",me+" Oral paediatric use is restricted to second-line prevention of delayed chemotherapy-induced nausea/vomiting in ages 1–18 years.","Contraindicated below 1 year. Risk of acute dystonia and other extrapyramidal reactions. Use oncology protocol and product information if indicated.");
+  if(tool==="gi-domperidone") return stop("No automatic paediatric dose.",lo+" Review the current registered product information for age, weight and indication restrictions.","QT prolongation/arrhythmia risk; check cardiac history, electrolyte disturbance, QT-prolonging drugs and CYP3A4 interactions. Not routine treatment for childhood gastroenteritis.");
+  if(tool!=="gi-hyoscine"&&tool!=="gi-dimenhydrinate")return null;
+  const isHy=tool==="gi-hyoscine", source=isHy?hy:di, expected=isHy?5:15;
+  if(!Number.isFinite(age)||age<6||age>=13||!Number.isFinite(weight)||weight<=0||weight>90) return stop("Outside supported paediatric age/weight range.",source+" This tool supports completed ages 6–12 years only.","Review age-specific product information and clinical indication. Do not extrapolate.");
+  if(conc!==expected)return stop("Confirm the bottle strength: enter "+expected+" mg/5 mL in the strength field.",source,"No volume is generated for an absent or different concentration. Verify actual product and units.");
+  if(isHy) return {answer:"GI smooth-muscle spasm, ages 6–12: <strong>10 mg = 10 mL per dose orally, three times daily</strong> (1 mg/mL). Total on this regimen: 30 mg = 30 mL per 24 h.",note:hy,caution:"Exclude acute surgical abdomen and obstruction. Avoid in myasthenia gravis, megacolon, GI obstruction or narrow-angle glaucoma; assess anticholinergic risks. Not a routine treatment for unexplained abdominal pain."};
+  return {answer:"Motion sickness, ages 6–12: <strong>25–50 mg orally every 6–8 hours as needed</strong> (15 mg/5 mL: approximately 8.33–16.67 mL). If measuring in 0.1 mL steps, 8.4–16.6 mL stays within the reference range. <strong>Maximum 150 mg = 50 mL in any 24 hours</strong>; 50 mg doses must not exceed three in 24 hours. Select the dose clinically.",note:di,caution:"Not a routine antiemetic for childhood gastroenteritis. Sedation, paradoxical excitation and anticholinergic effects may occur. Avoid duplicate sedating antihistamines and other CNS depressants; verify contraindications and product-specific directions."};
+}
 function doseTool(){
   const tool=els.doseSelect.value, ageVal=parseFloat(els.age.value), weight=parseFloat(els.weight.value), conc=parseFloat(els.concentration.value), dehydrationVal=parseFloat(els.dehydration.value);
   const age=Number.isFinite(ageVal)?ageVal:null, dehydration=Number.isFinite(dehydrationVal)?dehydrationVal:null;
@@ -266,7 +289,10 @@ function doseTool(){
   if(weight>150) weightWarn="Weight above 150 kg — check for a typing error.";
   else if(age!==null && age<1 && weight>15) weightWarn="Weight looks high for an infant — check age (years) and weight (kg).";
   else if(age!==null && age<12 && weight>90) weightWarn="Weight looks high for this age — check entry.";
-  if(tool==="paracetamol"){
+  if(tool.startsWith("gi-")){
+    const result=giReference(tool,age,weight,conc);
+    if(result){answer=result.answer;note=result.note;caution=result.caution;}
+  } else if(tool==="paracetamol"){
     const mg=Math.min(weight*15,1000);
     answer=`${t("singleDose")}: <strong>${round(mg,1)} mg</strong> (15 mg/kg${weight*15>1000?", max 1 g":""})${liquidText(mg,conc)}`;
     syr={drug:"paracetamol",rows:[{low:mg}],freq:t("f_pcm"),maxMg:1000,rx:{code:"4-6 hourly PRN (max 4x/day)"}};
