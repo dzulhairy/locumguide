@@ -53,3 +53,19 @@ test('re-enabled calculators: arithmetic boundaries vs PP5 / NAG (not clinical a
  // cloxacillin <25 kg: 50–100 mg/kg/day q6h, max 500 mg/dose (2 g/day)
  assert.equal(ev('cloxacillin-ssti',/high=(.+?), impHigh/,{weight:24}),500);
 });
+
+
+test('GI reference tools: strength, age boundaries, daily cap and restricted medicines',()=>{
+ const start=src.indexOf('function giReference('), end=src.indexOf('function doseTool(){',start);
+ assert.ok(start>=0&&end>start);
+ const run=vm.runInNewContext(src.slice(start,end)+';giReference');
+ for(const a of [6,8,12.9])assert.match(run('gi-hyoscine',a,23,5).answer,/10 mL per dose/);
+ for(const a of [5.99,13,NaN])assert.match(run('gi-hyoscine',a,23,5).answer,/Outside/);
+ for(const c of [NaN,0,10])assert.match(run('gi-hyoscine',8,23,c).answer,/Confirm/);
+ assert.match(run('gi-dimenhydrinate',8,23,15).answer,/Maximum 150 mg = 50 mL/);
+ assert.match(run('gi-dimenhydrinate',8,23,5).answer,/Confirm/);
+ assert.match(run('gi-dimenhydrinate',5,18,15).answer,/Outside/);
+ assert.match(run('gi-dimenhydrinate',8,0,15).answer,/Outside/);
+ assert.ok(8.4*15/5>=25 && 16.6*15/5<=50 && 50*15/5===150);
+ for(const id of ['gi-lomotil','gi-maxolon','gi-domperidone'])assert.match(run(id,8,23,5).answer,/No automatic/);
+});
