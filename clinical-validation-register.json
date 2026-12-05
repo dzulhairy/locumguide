@@ -257,19 +257,19 @@
       "id": "gi-dimenhydrinate",
       "status": "pending_validation",
       "availability": "reference_only",
-      "source": "FUKKM",
+      "source": "FUKKM / NPRA product PI",
       "reviewer": null,
-      "sourceLocator": "Dimenhydrinate Syrup 15mg/5ml",
-      "finding": "Source comparison 5 Dec 2026. Ages 6–12; motion sickness; 150 mg/day cap; exact formulation gate. Formal clinical approval pending."
+      "sourceLocator": "FUKKM 15 mg/5 mL; Dimerine MAL19890411ACZ and Pridrinate MAL19900148AZ 25 mg/5 mL",
+      "finding": "15 mg/5 mL existing age 6–12 reference; 25 mg/5 mL named-product reference ages 2–<6 (75 mg/day cap) and 7–12 (conservative FUKKM 150 mg/day cap); age 6 manual PI review due to differing bands. Formal clinical validation pending."
     },
     {
       "id": "gi-lomotil",
       "status": "pending_validation",
       "availability": "reference_only",
-      "source": "FUKKM",
+      "source": "NPRA DRGD July 2026 / FUKKM",
       "reviewer": null,
-      "sourceLocator": "Diphenoxylate HCl 2.5mg with Atropine Sulphate 0.025mg Tablet",
-      "finding": "Source comparison 5 Dec 2026. No syrup or paediatric dose generated. Formal clinical approval pending."
+      "sourceLocator": "Appendix 18 page 6 item 17; FUKKM diphenoxylate tablet",
+      "finding": "Liquid oral antidiarrhoeal diphenoxylate not allowed in NPRA registration guidance; no syrup or paediatric dose generated."
     },
     {
       "id": "gi-maxolon",
