@@ -288,6 +288,15 @@
       "reviewer": null,
       "sourceLocator": "Domperidone 1 mg/ml Suspension",
       "finding": "Source comparison 5 Dec 2026. No automatic dose; product restrictions and cardiac risks. Formal clinical approval pending."
+    },
+    {
+      "id": "gi-smecta",
+      "status": "pending_validation",
+      "availability": "reference_only",
+      "source": "NPRA RiMUP and safety alert",
+      "reviewer": null,
+      "sourceLocator": "Smecta Orange-Vanilla 3 g MAL10053679X RiMUP revised 23 Sep 2025; NPRA safety alert 30 Oct 2019",
+      "finding": "Acute diarrhoea adjunct to ORS; below 2 years blocked; age 2–17 uses 4 sachets/day for 3 days then 2/day for 4 days; adult usual 3/day, initial doubling informational only. Liquid concentration not applicable. Pregnancy/breastfeeding and product-specific excipient warnings. Formal clinical approval pending."
     }
   ]
 }
