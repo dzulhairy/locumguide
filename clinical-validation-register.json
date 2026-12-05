@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-27",
+  "date": "2026-12-05",
   "clinicalApproval": false,
   "sources": {
     "NAG": "https://pharmacy.moh.gov.my/nag",
@@ -243,6 +243,51 @@
       "reviewer": null,
       "sourceLocator": "Paediatric Protocols 5th ed. (2025) Ch. 9 (Holliday–Segar) and Ch. 10 (fluid deficit = % x weight)",
       "finding": "Re-checked 29 Nov 2026 against Paediatric Protocols 5th ed. (2025) Ch. 9 (Holliday–Segar) and Ch. 10 (fluid deficit = % x weight). Formulas match PP5. Re-enabled at the owner's request; formal clinical approval still pending."
+    },
+    {
+      "id": "gi-hyoscine",
+      "status": "pending_validation",
+      "availability": "reference_only",
+      "source": "FUKKM",
+      "reviewer": null,
+      "sourceLocator": "Hyoscine N-Butylbromide 1mg/ml Liquid",
+      "finding": "Source comparison 5 Dec 2026. Ages 6–12; only 5 mg/5 mL confirmed; reference only. Formal clinical approval pending."
+    },
+    {
+      "id": "gi-dimenhydrinate",
+      "status": "pending_validation",
+      "availability": "reference_only",
+      "source": "FUKKM",
+      "reviewer": null,
+      "sourceLocator": "Dimenhydrinate Syrup 15mg/5ml",
+      "finding": "Source comparison 5 Dec 2026. Ages 6–12; motion sickness; 150 mg/day cap; exact formulation gate. Formal clinical approval pending."
+    },
+    {
+      "id": "gi-lomotil",
+      "status": "pending_validation",
+      "availability": "reference_only",
+      "source": "FUKKM",
+      "reviewer": null,
+      "sourceLocator": "Diphenoxylate HCl 2.5mg with Atropine Sulphate 0.025mg Tablet",
+      "finding": "Source comparison 5 Dec 2026. No syrup or paediatric dose generated. Formal clinical approval pending."
+    },
+    {
+      "id": "gi-maxolon",
+      "status": "pending_validation",
+      "availability": "reference_only",
+      "source": "FUKKM",
+      "reviewer": null,
+      "sourceLocator": "Metoclopramide HCl 1mg/ml Syrup",
+      "finding": "Source comparison 5 Dec 2026. No automatic dose; paediatric oral indication restricted to second-line delayed CINV. Formal clinical approval pending."
+    },
+    {
+      "id": "gi-domperidone",
+      "status": "pending_validation",
+      "availability": "reference_only",
+      "source": "FUKKM",
+      "reviewer": null,
+      "sourceLocator": "Domperidone 1 mg/ml Suspension",
+      "finding": "Source comparison 5 Dec 2026. No automatic dose; product restrictions and cardiac risks. Formal clinical approval pending."
     }
   ]
 }
