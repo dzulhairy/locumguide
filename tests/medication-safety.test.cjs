@@ -99,3 +99,23 @@ test('Smecta sachets: age limits, 7-day course, formulation and ORS warnings',()
  assert.match(run('gi-smecta',8,23,15).answer,/Clear the liquid-strength field/);
  assert.match(run('gi-smecta',8,0,NaN).answer,/No dose generated/);
 });
+
+
+test('NPRA reference library preserves regulatory and clinical distinctions',()=>{
+ const npra=require('../npra-safety.js');
+ assert.equal(npra.rows.filter(x=>x.kind==='ingredient').length,48);
+ assert.equal(npra.rows.filter(x=>x.kind==='combination').length,15);
+ assert.equal(npra.rows.filter(x=>x.kind==='restricted').length,49);
+ assert.ok(npra.search('Lomotil','restricted').some(x=>/oral liquid antidiarrhoeal/i.test(x.detail)));
+ assert.ok(npra.search('loperamide','restricted').some(x=>/oral liquid antidiarrhoeal/i.test(x.detail)));
+ assert.ok(npra.search('paracetamol','restricted').some(x=>/500 mg\/5 mL/.test(x.detail)));
+ assert.ok(npra.search('ampicillin cloxacillin','combination').some(x=>/not an automatic ban on separate prescriptions/.test(x.detail)));
+ assert.ok(npra.search('domperidone clarithromycin','clinical').some(x=>/QT prolongation/.test(x.detail)));
+ assert.equal(npra.search('not-a-real-drug-xyz').length,0);
+ assert.ok(npra.rows.every(x=>x.source.startsWith('https://')));
+ const html=fs.readFileSync('index.html','utf8'),sw=fs.readFileSync('sw.js','utf8');
+ assert.match(html,/id="npraSafety"/);
+ assert.match(html,/npra-safety\.js/);
+ assert.match(html,/No-match results do not mean safe/);
+ assert.match(sw,/npra-safety\.js/);
+});
