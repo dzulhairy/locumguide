@@ -632,3 +632,18 @@ window.CASE_IMAGES['genital-warts'] = [
     }
   }
 ];
+
+window.CASE_IMAGES['gdl-medical-checkup'] = [
+  {
+    "src": "images/derm/gdl-neck-circumference.svg",
+    "w": 640,
+    "h": 460,
+    "author": "MyClinicalGuide.MY — original schematic",
+    "license": "Original educational illustration",
+    "page": "https://github.com/dzulhairy/locumguide/blob/main/images/derm/gdl-neck-circumference.svg",
+    "cap": {
+      "ms": "Lilitan leher: kepala neutral, pita mendatar tepat di bawah Adam's apple, rapat tanpa menekan kulit. Rekod dalam cm; >40 cm = 1 mata STOP-BANG mengikut JPJL8A.",
+      "en": "Neck circumference: neutral head, horizontal tape just below the laryngeal prominence, snug without compressing the skin. Record in cm; >40 cm = 1 STOP-BANG point on JPJL8A."
+    }
+  }
+];
