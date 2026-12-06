@@ -1,5 +1,5 @@
 const reviewed = "5 October 2026";
-const categories = ["All","Respiratory","ENT","Eye","Dental","Dermatology","Paediatrics","GI","GU","O&G","Sexual health","MSK","Neurology","Endocrine","Infection","Emergency"];
+const categories = ["All","Respiratory","ENT","Eye","Dental","Dermatology","Paediatrics","GI","GU","O&G","Sexual health","MSK","Neurology","Endocrine","Infection","Emergency","Occupational Health"];
 let activeCategory = "All";
 const cases = window.LOCUM_CASES || [];
 const caseTools = {
