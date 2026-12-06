@@ -570,3 +570,65 @@ window.CASE_IMAGES = {
   }
  ]
 };
+
+// External clinical reference photos; original files unchanged. Internet connection required.
+window.CASE_IMAGES['genital-warts'] = [
+  {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/d/d0/SOA-Condylomata-acuminata-man.jpg",
+    "w": 480,
+    "h": 358,
+    "author": "SOA-AIDS Amsterdam",
+    "license": "CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/)",
+    "page": "https://commons.wikimedia.org/wiki/File:SOA-Condylomata-acuminata-man.jpg",
+    "cap": {
+      "ms": "Condyloma acuminata: ketuat genital dengan permukaan tidak sekata.",
+      "en": "Condyloma acuminata: irregular verrucous genital papules."
+    }
+  },
+  {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/4/46/Penile_Pearly_Papules.jpg",
+    "w": 2590,
+    "h": 2647,
+    "author": "Indifeat",
+    "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+    "page": "https://commons.wikimedia.org/wiki/File:Penile_Pearly_Papules.jpg",
+    "cap": {
+      "ms": "Pearly penile papules: papul seragam di corona glans, variasi normal.",
+      "en": "Pearly penile papules: uniform papules around the corona, a normal variant."
+    }
+  },
+  {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/3/33/Molluscum_bumps.jpg",
+    "w": 400,
+    "h": 327,
+    "author": "CDC / Dave Bray, MD",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Molluscum_bumps.jpg",
+    "cap": {
+      "ms": "Molluscum contagiosum: papul licin berbentuk kubah dengan lekukan tengah; contoh kulit bukan genital.",
+      "en": "Molluscum contagiosum: smooth dome-shaped papules with central umbilication; non-genital skin example."
+    }
+  },
+  {
+    "src": "https://wwwn.cdc.gov/phil/PHIL_Images/16770/16770_lores.jpg",
+    "author": "CDC / Susan Lindsley",
+    "license": "Public domain",
+    "page": "https://wwwn.cdc.gov/phil/Details.aspx?pid=16770",
+    "cap": {
+      "ms": "Condyloma lata: lesi perianal akibat sifilis sekunder; lakukan serologi sifilis.",
+      "en": "Condyloma lata: perianal lesions of secondary syphilis; perform syphilis serology."
+    }
+  },
+  {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Fordyces_Spots_on_penis.jpg",
+    "w": 6400,
+    "h": 2600,
+    "author": "S.Hugh",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Fordyces_Spots_on_penis.jpg",
+    "cap": {
+      "ms": "Fordyce spots: papul kecil putih kekuningan, kelenjar sebum ektopik normal.",
+      "en": "Fordyce spots: small yellow-white papules representing normal ectopic sebaceous glands."
+    }
+  }
+];
