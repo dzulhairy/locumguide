@@ -58,6 +58,7 @@
 <h2>Clinical quick access / Akses pantas</h2>
 <div class="dash-grid">
 <button type="button" data-target="searchInput">🔎 Case finder</button>
+<button type="button" data-target="homeBmiWeight">⚖ BMI Calculator</button>
 <button type="button" data-target="doseToggle" data-panel="doseTools">🧮 Dose tools</button>
 <button type="button" data-target="normToggle" data-panel="normTools">🩺 Paediatric values</button>
 <button type="button" data-target="scoreToggle" data-panel="scoreTools">📊 Scores &amp; renal</button>
@@ -75,6 +76,18 @@
 <a href="https://github.com/dzulhairy/locumguide/blob/main/REFERENCES.md" target="_blank" rel="noopener noreferrer">Clinical references and guideline sources</a>
 <p class="small">Dashboard update only. Clinical content and dose algorithms unchanged; verify current guidance before prescribing.</p>
 </details>
+</section>
+<section class="tool-card" id="homeBmi" aria-label="Adult BMI calculator">
+<p class="section-kicker">Quick calculator / Kalkulator pantas</p>
+<h2>BMI Calculator (Adult)</h2>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+<label style="display:grid;gap:5px;min-width:0">Weight / Berat (kg)<input id="homeBmiWeight" type="number" inputmode="decimal" min="0.1" max="500" step="any" placeholder="80" style="width:100%;box-sizing:border-box"></label>
+<label style="display:grid;gap:5px;min-width:0">Height / Tinggi (cm)<input id="homeBmiHeight" type="number" inputmode="decimal" min="50" max="250" step="any" placeholder="170" style="width:100%;box-sizing:border-box"></label>
+</div>
+<p id="homeBmiResult" class="dose-answer" role="status" aria-live="polite">BMI: — kg/m²</p>
+<p class="small" id="homeBmiStop">Enter weight and height / Masukkan berat dan tinggi.</p>
+<p class="small">GDL / JPJL8A: BMI &gt;35 kg/m² = 1 STOP-BANG point. BMI alone does not determine fitness to drive.</p>
+<button type="button" class="rx-copy" id="homeBmiReset">Reset</button>
 </section>
 <section id="npraSafety" class="tool-card hidden" aria-label="NPRA drug safety">
 <p class="section-kicker">Malaysia · Regulatory and clinical reference</p>
@@ -293,6 +306,19 @@ document.getElementById("clinicalDashboard").addEventListener("click",function(e
 document.getElementById("suggestionForm").addEventListener("submit",async function(e){
 e.preventDefault();const box=document.getElementById("suggestionText"),status=document.getElementById("suggestionStatus"),btn=this.querySelector('button[type=submit]');const message=box.value.trim();if(message.length<5){status.textContent="Minimum 5 characters.";return;}btn.disabled=true;try{const r=await fetch("https://dzeirapajrbuypfypusr.supabase.co/rest/v1/mcg_feedback",{method:"POST",headers:{apikey:"sb_publishable_UTaNqLEkJYEC8h0ZmgRNvQ_hG0t_KCK","Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({category:document.getElementById("suggestionCategory").value,message})});if(!r.ok)throw Error();box.value="";status.textContent="Terima kasih! Feedback telah diterima.";}catch{status.textContent="Feedback belum dihantar. Cuba lagi.";}finally{btn.disabled=false;}
 });
+</script>
+<script>
+(function(){
+ const w=document.getElementById("homeBmiWeight"),h=document.getElementById("homeBmiHeight"),out=document.getElementById("homeBmiResult"),stop=document.getElementById("homeBmiStop");
+ function update(){
+  const bmi=gdlBmiValue(w.valueAsNumber,h.valueAsNumber);
+  if(bmi===null){out.textContent="BMI: — kg/m²";stop.textContent="Enter valid weight (kg) and height (cm) / Masukkan berat dan tinggi yang sah.";return;}
+  out.textContent="BMI: "+bmi.toFixed(2)+" kg/m²";
+  stop.textContent="GDL STOP-BANG (B): "+(bmi>35+1e-10?"Yes / Ya — 1 point (BMI > 35)":"No / Tidak — 0 points (BMI ≤ 35)");
+ }
+ w.addEventListener("input",update);h.addEventListener("input",update);
+ document.getElementById("homeBmiReset").addEventListener("click",()=>{w.value="";h.value="";update();w.focus();});
+})();
 </script>
 </body>
 </html>
