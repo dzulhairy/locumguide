@@ -116,6 +116,36 @@ function counselText(c){
   const items=c.counsel[getLang()]||c.counsel.ms; const tmp=document.createElement("div");
   return `${c.title}\n`+items.map(x=>{tmp.innerHTML=x;return "• "+tmp.textContent;}).join("\n");
 }
+function gdlBmiValue(weight,height){
+  if(!Number.isFinite(weight)||!Number.isFinite(height)||weight<=0||height<=0||weight>500||height>250||height<50) return null;
+  return weight/((height/100)**2);
+}
+function gdlBmiBlock(c){
+  if(c.id!=="gdl-medical-checkup") return "";
+  const ms=getLang()==="ms";
+  return `<section class="block" id="gdlBmi"><h3>${ms?"Kalkulator BMI — GDL / STOP-BANG":"BMI calculator — GDL / STOP-BANG"}</h3>
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+      <label style="display:grid;gap:5px;min-width:0">${ms?"Berat (kg)":"Weight (kg)"}<input style="width:100%;box-sizing:border-box" type="number" id="gdlBmiWeight" inputmode="decimal" min="0.1" max="500" step="any" placeholder="80"></label>
+      <label style="display:grid;gap:5px;min-width:0">${ms?"Tinggi (cm)":"Height (cm)"}<input style="width:100%;box-sizing:border-box" type="number" id="gdlBmiHeight" inputmode="decimal" min="50" max="250" step="any" placeholder="170"></label>
+    </div>
+    <p class="dose-answer" id="gdlBmiResult" role="status" aria-live="polite">BMI: — kg/m²</p>
+    <p id="gdlBmiStop" class="small">${ms?"Masukkan berat dan tinggi.":"Enter weight and height."}</p>
+    <p class="small">${ms?"JPJL8A: BMI melebihi 35 kg/m² = 1 mata STOP-BANG. BMI sahaja tidak menentukan kelayakan memandu.":"JPJL8A: BMI greater than 35 kg/m² = 1 STOP-BANG point. BMI alone does not determine fitness to drive."}</p>
+    <button type="button" class="rx-copy" id="gdlBmiReset">Reset</button>
+  </section>`;
+}
+function refreshGdlBmi(){
+  const w=document.getElementById("gdlBmiWeight"),h=document.getElementById("gdlBmiHeight"),out=document.getElementById("gdlBmiResult"),stop=document.getElementById("gdlBmiStop");
+  if(!w||!h||!out||!stop) return;
+  const ms=getLang()==="ms", bmi=gdlBmiValue(w.valueAsNumber,h.valueAsNumber);
+  if(bmi===null){out.textContent="BMI: — kg/m²";stop.textContent=ms?"Masukkan berat dan tinggi yang sah (kg, cm).":"Enter valid weight and height (kg, cm).";return;}
+  const high=bmi>35+1e-10;
+  out.textContent="BMI: "+bmi.toFixed(2)+" kg/m²";
+  stop.textContent="STOP-BANG (B): "+(high?(ms?"Ya — 1 mata":"Yes — 1 point"):(ms?"Tidak — 0 mata":"No — 0 points"))+" | "+(high?"BMI > 35":"BMI ≤ 35");
+}
+els.results.addEventListener("input",e=>{if(e.target.id==="gdlBmiWeight"||e.target.id==="gdlBmiHeight") refreshGdlBmi();});
+els.results.addEventListener("click",e=>{if(e.target.id!=="gdlBmiReset")return;document.getElementById("gdlBmiWeight").value="";document.getElementById("gdlBmiHeight").value="";refreshGdlBmi();});
+
 function card(c){
   const on=favs.includes(c.id);
   return `<article class="case-card" data-id="${c.id}">
@@ -123,6 +153,7 @@ function card(c){
       <div class="head-side"><button type="button" class="star${on?" on":""}" data-id="${c.id}" aria-pressed="${on}" aria-label="${t(on?"unstar":"star")}">${on?"★":"☆"}</button><span class="evidence">${c.evidence}</span></div></div>
     ${section(t("redFlags"),c.redFlags,"redflags")}
     ${gallery(c)}
+    ${gdlBmiBlock(c)}
     ${toolButtons(c)}
     <div class="case-body">
       ${section(t("treatment"),c.treatment)}
