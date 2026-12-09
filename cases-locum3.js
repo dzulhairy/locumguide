@@ -272,3 +272,141 @@ window.LOCUM_CASES.push({
   ]
 });
 })();
+
+// Reproductive health clinical cards — 9 Dec 2026
+window.LOCUM_CASES.push(...[
+  {
+    "id": "emergency-contraception",
+    "title": "Emergency contraception (Postinor-2 / Escapelle / Ella)",
+    "category": "O&G",
+    "tags": [
+      "Sexual health",
+      "Adult"
+    ],
+    "synonyms": [
+      "morning after pill",
+      "emergency pill",
+      "pil perancang kecemasan",
+      "postinor",
+      "escapelle",
+      "ella",
+      "levonorgestrel",
+      "ulipristal",
+      "unprotected sex"
+    ],
+    "reviewed": "9 Dec 2026",
+    "evidence": "NPRA Malaysian product information; WHO EC; CDC U.S. SPR 2024",
+    "redFlags": [
+      "Severe unilateral pelvic pain, syncope, shoulder-tip pain or heavy bleeding: urgent assessment for ectopic pregnancy or other emergency. Sexual assault: offer trauma-informed care, STI/HIV prophylaxis assessment and appropriate referral without delaying EC."
+    ],
+    "assessment": [
+      "Establish timing of all unprotected intercourse in this cycle, LMP, cycle regularity, contraception failure, pregnancy possibility, weight/BMI, breastfeeding, medications and recent hormonal contraception. A negative early urine pregnancy test cannot exclude recent conception; do not delay time-sensitive EC unnecessarily.",
+      "Oral EC mainly delays ovulation; it is not reliable after ovulation and does not terminate an established pregnancy. Offer copper IUD as most effective EC if eligible. Higher weight/BMI can reduce oral EC effectiveness, particularly LNG; offer Cu-IUD or consider UPA if suitable, without withholding available EC."
+    ],
+    "treatment": [
+      "Within 72 h: LNG or UPA or Cu-IUD according to individual factors. At 72–120 h: prefer UPA or Cu-IUD. LNG beyond 72 h is outside Malaysian product label; some international guidance supports use up to 120 h with reduced effectiveness if preferred options unavailable. Beyond 120 h seek urgent specialist assessment; Cu-IUD may still be possible within 5 days of estimated ovulation.",
+      "Cu-IUD: generally within 5 days of first unprotected intercourse; if ovulation can be estimated, insertion may be possible later provided no more than 5 days after ovulation. Assess eligibility and refer to trained provider.",
+      "Current/recent (past 4 weeks) hepatic enzyme inducers (e.g. rifampicin, carbamazepine, phenytoin): prefer Cu-IUD; avoid UPA. If Cu-IUD declined or unsuitable, Malaysian LNG PI allows 3 mg stat within 72 h; efficacy uncertain. Avoid combining LNG and UPA. UPA not recommended in severe asthma treated with oral glucocorticoids or severe hepatic impairment. Review recent progestogen use and product-specific breastfeeding advice."
+    ],
+    "meds": [
+      "<strong>Postinor-2 0.75 mg:</strong> 2 tablets PO together (total 1.5 mg) as soon as possible, preferably within 12 h, no later than 72 h per Malaysian PI.",
+      "<strong>Levonorgestrel 1.5 mg (e.g. Escapelle):</strong> 1 tablet PO stat within 72 h; confirm product strength and PI.",
+      "<strong>Ella (ulipristal acetate 30 mg):</strong> 1 tablet PO stat within 120 h; with or without food.",
+      "If vomiting within 3 h, repeat the full dose promptly; consider antiemetic if needed."
+    ],
+    "prevention": [
+      "After LNG, start/resume hormonal contraception immediately. After UPA, wait 5 full days before starting/resuming progestogen-containing contraception (day 6); this includes norethisterone used for period delay. Use condoms/abstain during waiting and until method effective; CDC advises 7 days after restarting, and Malaysian product leaflets advise barrier protection until next menses. No protection for subsequent intercourse or STIs.",
+      "Advise UPT 21 days after last unprotected intercourse; test earlier if period delayed >5 days after LNG or >7 days after UPA, unusual bleeding or pregnancy symptoms; repeat at 21 days if earlier negative. Nausea, headache, spotting and altered timing of next period may occur. Discuss ongoing contraception and STI screening as indicated."
+    ],
+    "referral": [
+      "Same-day family planning/O&G referral for Cu-IUD or complex timing/drug interactions; urgent ED for ectopic red flags. If pregnancy confirmed, assess location as clinically indicated."
+    ],
+    "sources": [
+      [
+        "NPRA Postinor-2 Malaysian PI",
+        "https://quest3plus.bpfk.gov.my/front-end/attachment/627/pharma/213397/V_88002_20231214_151845_D3.pdf"
+      ],
+      [
+        "NPRA Ella Malaysian PI",
+        "https://quest3plus.bpfk.gov.my/front-end/attachment/3051/pharma/57578/V_90784_20240325_155320_D3.pdf"
+      ],
+      [
+        "WHO emergency contraception",
+        "https://www.who.int/news-room/fact-sheets/detail/emergency-contraception"
+      ],
+      [
+        "CDC emergency contraception",
+        "https://www.cdc.gov/contraception/hcp/usspr/emergency-contraception.html"
+      ],
+      [
+        "UK MHRA enzyme inducer interaction",
+        "https://www.gov.uk/drug-safety-update/levonorgestrel-containing-emergency-hormonal-contraception-advice-on-interactions-with-hepatic-enzyme-inducers-and-contraceptive-efficacy"
+      ]
+    ]
+  },
+  {
+    "id": "menstrual-postponement",
+    "title": "Menstrual postponement (Umrah / Haji / travel)",
+    "category": "O&G",
+    "tags": [
+      "Adult"
+    ],
+    "synonyms": [
+      "delay period",
+      "stop period",
+      "tunda haid",
+      "tahan haid",
+      "ubat stop period",
+      "umrah",
+      "haji",
+      "norethisterone",
+      "normens",
+      "norcolut",
+      "sunolut",
+      "medroxyprogesterone"
+    ],
+    "reviewed": "9 Dec 2026",
+    "evidence": "NPRA Normens 5 mg RiMUP; NHS SPS 2025; norethisterone SmPC",
+    "redFlags": [
+      "Do not prescribe norethisterone in pregnancy/suspected pregnancy, current or previous VTE, significant arterial thrombotic disease, severe active liver disease, unexplained vaginal bleeding or hormone-sensitive malignancy; check product-specific contraindications (including breastfeeding for Normens, migraine with focal neurological symptoms). Urgent ED for chest pain, breathlessness, unilateral leg swelling, sudden neurological symptoms; stop medicine and assess."
+    ],
+    "assessment": [
+      "Plan ideally several weeks before travel. Record LMP, expected next period, regularity, travel dates, contraception, recent unprotected sex and pregnancy risk. Exclude pregnancy as appropriate; early negative UPT does not exclude conception. Assess BP, BMI, smoking, migraine/aura, personal/family thrombosis history, prolonged immobility, liver disease, malignancy and interactions. Long flights add VTE risk.",
+      "Menstrual postponement differs from treatment of active heavy bleeding; if bleeding has started, the standard delay regimen may not work reliably. Investigate abnormal bleeding rather than automatically prescribing."
+    ],
+    "treatment": [
+      "For suitable patients, commence norethisterone about 3 days before expected menses, continue only for the necessary period within the selected product's approved duration. Normens Malaysian RiMUP specifies a maximum course of 10–14 days; longer Hajj itineraries need advance individual planning, not automatic refills. UK SPS permits longer use in its setting; do not assume this is the local product label.",
+      "Existing eligible users of monophasic combined oral contraceptive: omit hormone-free interval/placebo tablets and start next active pack directly; confirm formulation and contraindications. Do not apply this generically to multiphasic pills. POP alone does not reliably postpone menses.",
+      "Alternative if norethisterone unsuitable: consider oral medroxyprogesterone only after individual assessment (off-label for delay); it is not automatically safe with all thrombotic or other contraindications. Specialist input for prolonged suppression or complex history."
+    ],
+    "meds": [
+      "<strong>Norethisterone 5 mg (e.g. Normens, verify equivalent strength and brand PI):</strong> 1 tablet PO TDS, start 3 days before anticipated menses. For Normens limit total treatment to 10–14 days per Malaysian RiMUP. Withdrawal bleeding usually occurs 2–3 days after stopping. Example: expected menses on 10th, start 7th; a 10-day course requires 30 tablets. Do not double missed doses.",
+      "<strong>Medroxyprogesterone acetate 10 mg PO TDS:</strong> off-label option described by NHS SPS; breakthrough bleeding possible. Not a contraceptive. Check local PI, pregnancy and contraindications before prescribing."
+    ],
+    "prevention": [
+      "Norethisterone 5 mg TDS is not reliable contraception; use appropriate contraception. Do not start progestogen within 5 days after ulipristal EC. Spotting/breakthrough bleeding may occur; complete suppression is not guaranteed. If no withdrawal bleed, assess pregnancy.",
+      "Counsel on long-haul travel: regular walking/calf exercises, avoid prolonged immobility; individualized VTE prevention for high-risk patients. No routine aspirin solely for travel. Advise urgent review for VTE symptoms, severe headache, jaundice or unusually heavy bleeding."
+    ],
+    "referral": [
+      "Refer to O&G/family planning for prolonged Hajj suppression, irregular cycles, contraindications, suspected pregnancy or persistent abnormal bleeding."
+    ],
+    "sources": [
+      [
+        "NPRA Normens 5 mg Malaysian RiMUP",
+        "https://quest3plus.bpfk.gov.my/front-end/attachment/17780/pharma/59719/V_92181_20250613_085601_D4.pdf"
+      ],
+      [
+        "NHS SPS choosing a medicine to delay periods (2025)",
+        "https://sps.nhs.uk/articles/choosing-a-medicine-to-delay-periods/"
+      ],
+      [
+        "Norethisterone 5 mg SmPC",
+        "https://www.medicines.org.uk/emc/product/1494/smpc"
+      ],
+      [
+        "CDC emergency contraception (UPA interaction)",
+        "https://www.cdc.gov/contraception/hcp/usspr/emergency-contraception.html"
+      ]
+    ]
+  }
+]);
