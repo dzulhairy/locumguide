@@ -124,9 +124,16 @@
 <label>Current smoker<select id="frsSmoke"><option value="">Select</option><option value="1">Yes</option><option value="0">No</option></select></label>
 <label>Diabetes<select id="frsDM"><option value="">Select</option><option value="1">Yes</option><option value="0">No</option></select></label>
 <label>Established CVD<select id="frsCVD"><option value="">Select</option><option value="1">Yes</option><option value="0">No</option></select></label>
-<label>CKD / familial hypercholesterolaemia<select id="frsSpecial"><option value="">Unknown / select</option><option value="1">Yes</option><option value="0">No</option></select></label>
+<label>CKD (confirmed)<select id="frsCKD"><option value="">Unknown / select</option><option value="0">No / eGFR ≥60</option><option value="2">eGFR 30–59</option><option value="3">eGFR &lt;30</option><option value="dialysis">Dialysis</option></select></label>
+<label>Diabetes risk profile<select id="frsDMRisk"><option value="">Not assessed / not applicable</option><option value="1">Age &lt;50, duration &lt;10 years, no other CV risk factors</option><option value="2">Duration ≥10 years + other CV risk factor, no organ damage</option><option value="3">Target organ damage or ≥3 CV risk factors</option><option value="other">Other / uncertain</option></select></label>
+<label>Suspected FH / severe hypercholesterolaemia<select id="frsSpecial"><option value="">Unknown / select</option><option value="1">Yes</option><option value="0">No</option></select></label>
+<label>Current LDL-C (mmol/L)<input id="frsLDL" type="number" min="0" step="any"></label>
+<label>Untreated baseline LDL-C (mmol/L, optional)<input id="frsBaseline" type="number" min="0" step="any"></label>
+<label>Recurrent CV event within 2 years despite LDL-C &lt;1.4<select id="frsRecurrent"><option value="0">No / not confirmed</option><option value="1">Yes, confirmed</option></select></label>
 </div>
 <p class="dose-answer" id="frsResult" role="status" aria-live="polite">10-year risk: —</p><p class="small" id="frsNote">Complete all risk factors.</p>
+<div class="dose-panel" id="frsPlan" role="status" aria-live="polite"><h3>Clinical action / CPG 2023</h3><p id="frsGlobal"></p><p id="frsTarget"></p><p id="frsAction"></p><p id="frsSafety" class="small"></p></div>
+<details><summary>Statin intensity and follow-up</summary><p>Moderate intensity examples: atorvastatin 10–20 mg daily, rosuvastatin 5–10 mg daily. High intensity examples: atorvastatin 40–80 mg daily, rosuvastatin 20–40 mg daily. These are reference doses, not automatic prescriptions. Check renal limits, local product label, interactions, pregnancy/breastfeeding, liver disease and prior intolerance. Check baseline ALT; CK if muscle symptoms or risk factors. Review lipid response and tolerability about 4–12 weeks after initiation or dose change. Consider ezetimibe if target not met on maximally tolerated statin; specialist review for refractory or suspected FH. Do not initiate statin routinely in dialysis solely because of CKD; review existing therapy and established CVD separately. Address smoking, diet, exercise, BP and diabetes in all categories.</p></details>
 <table style="width:100%;text-align:left"><thead><tr><th>FRS risk</th><th>Category</th></tr></thead><tbody><tr><td>&lt;10%</td><td>Low</td></tr><tr><td>10–20%</td><td>Intermediate</td></tr><tr><td>&gt;20%</td><td>High</td></tr></tbody></table>
 <p class="small">Risk category is not automatically a treatment indication or LDL-C target. Diabetes, CKD, established CVD, severe hypercholesterolaemia and familial hypercholesterolaemia require disease-specific assessment. Calibration may differ in Malaysian populations; continuous estimates can differ from rounded point tables.</p>
 <button type="button" class="rx-copy" id="frsReset">Reset</button>
@@ -377,24 +384,43 @@ function estimate(age,sex,scr,unit){if(!Number.isInteger(age)||age<18||age>120||
 <script>
 (function(){
 const el=id=>document.getElementById(id);
-const ids=["frsAge","frsSex","frsTC","frsHDL","frsUnit","frsSBP","frsTreated","frsSmoke","frsDM","frsCVD","frsSpecial"];
+const ids=["frsAge","frsSex","frsTC","frsHDL","frsUnit","frsSBP","frsTreated","frsSmoke","frsDM","frsCVD","frsSpecial","frsCKD","frsDMRisk","frsLDL","frsBaseline","frsRecurrent"];
 function calculate(age,sex,tc,hdl,sbp,treated,smoke,dm){
 const m=sex==="m";const c=m?[3.06117,1.12370,-0.93263,treated?1.99881:1.93303,0.65451,0.57367,23.9802,0.88936]:[2.32888,1.20904,-0.70833,treated?2.82263:2.76157,0.52873,0.69154,26.1931,0.95012];
 const lp=c[0]*Math.log(age)+c[1]*Math.log(tc)+c[2]*Math.log(hdl)+c[3]*Math.log(sbp)+c[4]*smoke+c[5]*dm-c[6];
 return -100*Math.expm1(Math.log(c[7])*Math.exp(lp));
 }
+
 function update(){
-const result=el("frsResult"),note=el("frsNote");result.textContent="10-year risk: —";
-if(el("frsCVD").value==="1"){note.textContent="Established CVD: use secondary prevention guidance, not FRS.";return;}
-const age=el("frsAge").valueAsNumber,sex=el("frsSex").value,sbp=el("frsSBP").valueAsNumber,factor=el("frsUnit").value==="mmol"?38.67:1,tc=el("frsTC").valueAsNumber*factor,hdl=el("frsHDL").valueAsNumber*factor;
-if(!Number.isInteger(age)||age<30||age>74||!["m","f"].includes(sex)||!Number.isFinite(tc)||!Number.isFinite(hdl)||tc<=hdl||hdl<=0||!Number.isFinite(sbp)||sbp<70||sbp>250||!["frsTreated","frsSmoke","frsDM"].every(id=>["0","1"].includes(el(id).value))||el("frsCVD").value!=="0"){note.textContent="Complete valid inputs (age 30–74, TC > HDL > 0, SBP 70–250) and confirm no established CVD.";return;}
-const risk=calculate(age,sex,tc,hdl,sbp,Number(el("frsTreated").value),Number(el("frsSmoke").value),Number(el("frsDM").value));
-if(!Number.isFinite(risk)){note.textContent="Invalid calculation.";return;}
-const category=risk<10?"Low":risk<=20?"Intermediate":"High";
-result.textContent="10-year general CVD risk: "+(risk<0.1?"<0.1":risk>99.9?">99.9":risk.toFixed(1))+"% — "+category;
-note.textContent="Model estimate, category based on unrounded risk. "+(el("frsDM").value==="1"||el("frsSpecial").value!=="0"?"Assess diabetes, CKD and familial hypercholesterolaemia separately before selecting treatment or LDL-C target. ":"")+"Review other clinical risk modifiers.";
+const result=el("frsResult"),note=el("frsNote"),global=el("frsGlobal"),target=el("frsTarget"),action=el("frsAction"),safety=el("frsSafety");
+result.textContent="10-year risk: —";global.textContent="Global risk: assessment incomplete";target.textContent="";action.textContent="";safety.textContent="";
+const age=el("frsAge").valueAsNumber,sex=el("frsSex").value,sbp=el("frsSBP").valueAsNumber,factor=el("frsUnit").value==="mmol"?38.67:1,tc=el("frsTC").valueAsNumber*factor,hdl=el("frsHDL").valueAsNumber*factor,cvd=el("frsCVD").value,dm=el("frsDM").value,ckd=el("frsCKD").value,dr=el("frsDMRisk").value,fh=el("frsSpecial").value;
+let risk=null,rank=-1;
+if(cvd==="1"){note.textContent="Established CVD: secondary prevention; FRS not applicable.";rank=3;}
+else if(cvd==="0"&&Number.isInteger(age)&&age>=30&&age<=74&&["m","f"].includes(sex)&&Number.isFinite(tc)&&Number.isFinite(hdl)&&tc>hdl&&hdl>0&&Number.isFinite(sbp)&&sbp>=70&&sbp<=250&&["frsTreated","frsSmoke","frsDM"].every(id=>["0","1"].includes(el(id).value))){
+risk=calculate(age,sex,tc,hdl,sbp,Number(el("frsTreated").value),Number(el("frsSmoke").value),Number(dm));
+if(Number.isFinite(risk)){rank=risk<10?0:risk<=20?1:2;result.textContent="10-year general CVD risk: "+(risk<0.1?"<0.1":risk>99.9?">99.9":risk.toFixed(1))+"% — "+["Low","Intermediate","High"][rank];note.textContent="Model estimate; category based on unrounded risk.";}}
+else note.textContent="Complete valid FRS inputs for ages 30–74 and confirm CVD status.";
+if(ckd==="2")rank=Math.max(rank,2);if(ckd==="3"||ckd==="dialysis")rank=3;
+if(dm==="1"&&["1","2","3"].includes(dr))rank=Math.max(rank,Number(dr));
+const recurrent=cvd==="1"&&el("frsRecurrent").value==="1";if(recurrent)rank=3;
+const incomplete=cvd===""||ckd===""||dm===""||fh===""||fh==="1"||(dm==="1"&&!["1","2","3"].includes(dr));
+if(rank<0){safety.textContent="Complete risk assessment; no individualized treatment recommendation.";return;}
+global.textContent="Global CV risk: "+["Low","Intermediate","High","Very high"][rank]+(incomplete?" (provisional; review missing risk modifiers/FH)":"");
+const goals=["<3.0","<2.6","≤1.8","<1.4"],non=["<3.8","<3.4","≤2.6","≤2.2"];
+target.textContent="LDL-C target: "+(recurrent?"<1.0":goals[rank])+" mmol/L"+(rank>=2?" plus >50% reduction from untreated baseline":"")+". "+(recurrent?"":"Non-HDL-C target: "+non[rank]+" mmol/L.");
+const ldl=el("frsLDL").valueAsNumber,base=el("frsBaseline").valueAsNumber,has=Number.isFinite(ldl)&&ldl>0,limit=recurrent?1:[3,2.6,1.8,1.4][rank];
+const goalMet=has&&(rank===2&&!recurrent?ldl<=limit:ldl<limit);
+const reduction=has&&Number.isFinite(base)&&base>0?100*(base-ldl)/base:null;
+let plan=["Lifestyle intervention; statin based on clinical judgement after 8–12 weeks of TLC and shared decision.","Lifestyle intervention for 8–12 weeks; consider statin if LDL-C >2.6 mmol/L after TLC.","If LDL-C >1.8 mmol/L, initiate or intensify statin as appropriate; aim for >50% reduction.","If LDL-C >1.4 mmol/L, initiate or intensify lipid-lowering therapy; consider maximally tolerated statin then ezetimibe if needed."][rank];
+if(cvd==="1")plan="Secondary prevention: high-intensity or maximally tolerated statin generally indicated irrespective of baseline LDL-C; add ezetimibe if needed.";
+if(dm==="1"&&age>40)plan+=" Diabetes age >40: CPG recommends statin regardless of baseline LDL-C.";
+if(recurrent)plan+=" Recurrent event: specialist review for intensified therapy and LDL-C <1.0.";
+if(ckd==="dialysis")plan="Dialysis: do not routinely initiate statin solely for CKD; review existing statin and established CVD with treating clinician.";
+action.textContent=plan+(has?" Current LDL-C "+ldl+" mmol/L: "+(goalMet?"absolute target met":"absolute target not met")+".":" Enter current LDL-C to assess target.")+(rank>=2?(reduction===null?" Baseline reduction not assessed.":" LDL-C reduction "+reduction.toFixed(1)+"%: "+(reduction>50?"reduction target met.":"reduction target not met.")):"");
+safety.textContent=(incomplete?"Risk profile incomplete or FH suspected: confirm global category before using these provisional targets. ":"")+"Review pregnancy/breastfeeding, hepatic/renal function, interactions, tolerability and existing treatment. Recheck lipids 4–12 weeks after starting/changing treatment. No automatic prescribing.";
 }
-ids.forEach(id=>el(id).addEventListener("input",update));el("frsReset").addEventListener("click",()=>{ids.forEach(id=>el(id).value=id==="frsUnit"?"mmol":"");update();el("frsAge").focus();});update();
+ids.forEach(id=>el(id).addEventListener("input",update));el("frsReset").addEventListener("click",()=>{ids.forEach(id=>el(id).value=id==="frsUnit"?"mmol":id==="frsRecurrent"?"0":"");update();el("frsAge").focus();});update();
 })();
 </script>
 </body>
