@@ -60,6 +60,7 @@
 <button type="button" data-target="searchInput">🔎 Case finder</button>
 <button type="button" data-target="homeBmiWeight">⚖ BMI Calculator</button>
 <button type="button" data-target="ckdEgfr">CKD Staging / eGFR</button>
+<button type="button" data-target="frsAge">Framingham Risk Score</button>
 <button type="button" data-target="doseToggle" data-panel="doseTools">🧮 Dose tools</button>
 <button type="button" data-target="normToggle" data-panel="normTools">🩺 Paediatric values</button>
 <button type="button" data-target="scoreToggle" data-panel="scoreTools">📊 Scores &amp; renal</button>
@@ -110,6 +111,27 @@
 <div style="overflow-x:auto"><table id="ckdMatrix" style="border-collapse:collapse;width:100%;text-align:center;font-size:0.85rem"><caption>KDIGO risk matrix (adapted)</caption><thead><tr><th>GFR</th><th>A1</th><th>A2</th><th>A3</th></tr></thead><tbody><tr><th>G1</th><td style="padding:7px;background:#d7f0df;color:#222;border:1px solid #fff">Low*</td><td style="padding:7px;background:#fff2ac;color:#222;border:1px solid #fff">Moderate</td><td style="padding:7px;background:#ffdbad;color:#222;border:1px solid #fff">High</td></tr><tr><th>G2</th><td style="padding:7px;background:#d7f0df;color:#222;border:1px solid #fff">Low*</td><td style="padding:7px;background:#fff2ac;color:#222;border:1px solid #fff">Moderate</td><td style="padding:7px;background:#ffdbad;color:#222;border:1px solid #fff">High</td></tr><tr><th>G3a</th><td style="padding:7px;background:#fff2ac;color:#222;border:1px solid #fff">Moderate</td><td style="padding:7px;background:#ffdbad;color:#222;border:1px solid #fff">High</td><td style="padding:7px;background:#ffd0ce;color:#222;border:1px solid #fff">Very high</td></tr><tr><th>G3b</th><td style="padding:7px;background:#ffdbad;color:#222;border:1px solid #fff">High</td><td style="padding:7px;background:#ffd0ce;color:#222;border:1px solid #fff">Very high</td><td style="padding:7px;background:#ffd0ce;color:#222;border:1px solid #fff">Very high</td></tr><tr><th>G4</th><td style="padding:7px;background:#ffd0ce;color:#222;border:1px solid #fff">Very high</td><td style="padding:7px;background:#ffd0ce;color:#222;border:1px solid #fff">Very high</td><td style="padding:7px;background:#ffd0ce;color:#222;border:1px solid #fff">Very high</td></tr><tr><th>G5</th><td style="padding:7px;background:#ffd0ce;color:#222;border:1px solid #fff">Very high</td><td style="padding:7px;background:#ffd0ce;color:#222;border:1px solid #fff">Very high</td><td style="padding:7px;background:#ffd0ce;color:#222;border:1px solid #fff">Very high</td></tr></tbody></table></div><p class="small">*No CKD if no other markers of kidney damage.</p>
 <button type="button" class="rx-copy" id="ckdReset">Reset</button>
 <p><a href="https://kdigo.org/guidelines/ckd-evaluation-and-management/" target="_blank" rel="noopener noreferrer">KDIGO 2024</a> · <a href="https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults" target="_blank" rel="noopener noreferrer">NIDDK equation</a></p></section>
+<section class="tool-card" id="frsQuick" aria-label="Framingham general cardiovascular risk calculator">
+<p class="section-kicker">Cardiovascular prevention / Malaysia CPG Dyslipidaemia 2023</p><h2>Framingham 10-year General CVD Risk</h2><p class="small">D'Agostino 2008 continuous lipid-based equation. Primary prevention only, ages 30–74. Not an ASCVD-only score.</p>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+<label>Age (years)<input id="frsAge" type="number" min="30" max="74" step="1"></label>
+<label>Sex (equation)<select id="frsSex"><option value="">Select</option><option value="m">Male</option><option value="f">Female</option></select></label>
+<label>Total cholesterol<input id="frsTC" type="number" inputmode="decimal" min="0" step="any"></label>
+<label>HDL cholesterol<input id="frsHDL" type="number" inputmode="decimal" min="0" step="any"></label>
+<label>Lipid unit (both)<select id="frsUnit"><option value="mmol">mmol/L</option><option value="mg">mg/dL</option></select></label>
+<label>Systolic BP (mmHg)<input id="frsSBP" type="number" min="70" max="250" step="any"></label>
+<label>BP medication<select id="frsTreated"><option value="">Select</option><option value="1">Yes</option><option value="0">No</option></select></label>
+<label>Current smoker<select id="frsSmoke"><option value="">Select</option><option value="1">Yes</option><option value="0">No</option></select></label>
+<label>Diabetes<select id="frsDM"><option value="">Select</option><option value="1">Yes</option><option value="0">No</option></select></label>
+<label>Established CVD<select id="frsCVD"><option value="">Select</option><option value="1">Yes</option><option value="0">No</option></select></label>
+<label>CKD / familial hypercholesterolaemia<select id="frsSpecial"><option value="">Unknown / select</option><option value="1">Yes</option><option value="0">No</option></select></label>
+</div>
+<p class="dose-answer" id="frsResult" role="status" aria-live="polite">10-year risk: —</p><p class="small" id="frsNote">Complete all risk factors.</p>
+<table style="width:100%;text-align:left"><thead><tr><th>FRS risk</th><th>Category</th></tr></thead><tbody><tr><td>&lt;10%</td><td>Low</td></tr><tr><td>10–20%</td><td>Intermediate</td></tr><tr><td>&gt;20%</td><td>High</td></tr></tbody></table>
+<p class="small">Risk category is not automatically a treatment indication or LDL-C target. Diabetes, CKD, established CVD, severe hypercholesterolaemia and familial hypercholesterolaemia require disease-specific assessment. Calibration may differ in Malaysian populations; continuous estimates can differ from rounded point tables.</p>
+<button type="button" class="rx-copy" id="frsReset">Reset</button>
+<p><a href="https://www.framinghamheartstudy.org/fhs-for-researchers/fhs-risk-functions/cardiovascular-disease-10-year-risk/" target="_blank" rel="noopener noreferrer">Original equation</a> · <a href="https://www.moh.gov.my/images/04-penerbitan/penerbitan-klinikal/panduan-amalan-klinikal/e-CPG_on_Dyslipidaemia_2023_6th_Ed.pdf" target="_blank" rel="noopener noreferrer">Malaysia CPG 2023</a></p>
+</section>
 <section id="npraSafety" class="tool-card hidden" aria-label="NPRA drug safety">
 <p class="section-kicker">Malaysia · Regulatory and clinical reference</p>
 <div class="section-title-row"><h2>NPRA Drug Safety &amp; Regulatory Checker</h2><button id="npraSafetyClose" class="lang-toggle" type="button" aria-label="Close NPRA drug safety checker">✕ Close</button></div>
@@ -350,6 +372,29 @@ const matrix=[[0,1,2],[0,1,2],[1,2,3],[2,3,3],[3,3,3],[3,3,3]];
 function update(){const x=g.valueAsNumber,y=a.valueAsNumber;if(!Number.isFinite(x)||x<0){result.textContent="Category: —";note.textContent="Enter valid eGFR.";return;}const i=stage(x),name=["G1","G2","G3a","G3b","G4","G5"][i];let label=name;if(Number.isFinite(y)&&y>=0){const j=album(y,u.value);label+="A"+(j+1)+" — "+["Low","Moderate","High","Very high"][matrix[i][j]]+" risk";}else label+=" — albuminuria not classified";result.textContent="Category: "+label;note.textContent=(!ch.checked?"Chronicity not confirmed; this is not a CKD diagnosis. ":i<=1?"G1/G2 require evidence of kidney damage. ":"Interpret with cause and clinical findings. ")+(x<30?"Consider nephrology referral; urgent assessment if acute or symptomatic.":"");}
 function estimate(age,sex,scr,unit){if(!Number.isInteger(age)||age<18||age>120||!["f","m"].includes(sex)||!Number.isFinite(scr)||scr<=0)return null;const s=unit==="umol"?scr/88.4:scr,k=sex==="f"?0.7:0.9,alpha=sex==="f"?-0.241:-0.302;const v=142*Math.pow(Math.min(s/k,1),alpha)*Math.pow(Math.max(s/k,1),-1.2)*Math.pow(0.9938,age)*(sex==="f"?1.012:1);return Number.isFinite(v)?v:null;}
 [g,a,u,ch].forEach(x=>x.addEventListener("input",update));el("ckdEstimate").addEventListener("click",()=>{const v=estimate(el("ckdAge").valueAsNumber,el("ckdSex").value,el("ckdScr").valueAsNumber,el("ckdScrUnit").value);el("ckdEstimateStatus").textContent=v===null?"Enter valid adult age, sex and creatinine.":"Estimated eGFR: "+v.toFixed(1)+" mL/min/1.73 m²";if(v!==null){g.value=String(v);update();}});el("ckdReset").addEventListener("click",()=>{[g,a,el("ckdAge"),el("ckdScr"),el("ckdSex")].forEach(x=>x.value="");ch.checked=false;u.value="mmol";el("ckdScrUnit").value="umol";el("ckdEstimateStatus").textContent="";update();});update();
+})();
+</script>
+<script>
+(function(){
+const el=id=>document.getElementById(id);
+const ids=["frsAge","frsSex","frsTC","frsHDL","frsUnit","frsSBP","frsTreated","frsSmoke","frsDM","frsCVD","frsSpecial"];
+function calculate(age,sex,tc,hdl,sbp,treated,smoke,dm){
+const m=sex==="m";const c=m?[3.06117,1.12370,-0.93263,treated?1.99881:1.93303,0.65451,0.57367,23.9802,0.88936]:[2.32888,1.20904,-0.70833,treated?2.82263:2.76157,0.52873,0.69154,26.1931,0.95012];
+const lp=c[0]*Math.log(age)+c[1]*Math.log(tc)+c[2]*Math.log(hdl)+c[3]*Math.log(sbp)+c[4]*smoke+c[5]*dm-c[6];
+return -100*Math.expm1(Math.log(c[7])*Math.exp(lp));
+}
+function update(){
+const result=el("frsResult"),note=el("frsNote");result.textContent="10-year risk: —";
+if(el("frsCVD").value==="1"){note.textContent="Established CVD: use secondary prevention guidance, not FRS.";return;}
+const age=el("frsAge").valueAsNumber,sex=el("frsSex").value,sbp=el("frsSBP").valueAsNumber,factor=el("frsUnit").value==="mmol"?38.67:1,tc=el("frsTC").valueAsNumber*factor,hdl=el("frsHDL").valueAsNumber*factor;
+if(!Number.isInteger(age)||age<30||age>74||!["m","f"].includes(sex)||!Number.isFinite(tc)||!Number.isFinite(hdl)||tc<=hdl||hdl<=0||!Number.isFinite(sbp)||sbp<70||sbp>250||!["frsTreated","frsSmoke","frsDM"].every(id=>["0","1"].includes(el(id).value))||el("frsCVD").value!=="0"){note.textContent="Complete valid inputs (age 30–74, TC > HDL > 0, SBP 70–250) and confirm no established CVD.";return;}
+const risk=calculate(age,sex,tc,hdl,sbp,Number(el("frsTreated").value),Number(el("frsSmoke").value),Number(el("frsDM").value));
+if(!Number.isFinite(risk)){note.textContent="Invalid calculation.";return;}
+const category=risk<10?"Low":risk<=20?"Intermediate":"High";
+result.textContent="10-year general CVD risk: "+(risk<0.1?"<0.1":risk>99.9?">99.9":risk.toFixed(1))+"% — "+category;
+note.textContent="Model estimate, category based on unrounded risk. "+(el("frsDM").value==="1"||el("frsSpecial").value!=="0"?"Assess diabetes, CKD and familial hypercholesterolaemia separately before selecting treatment or LDL-C target. ":"")+"Review other clinical risk modifiers.";
+}
+ids.forEach(id=>el(id).addEventListener("input",update));el("frsReset").addEventListener("click",()=>{ids.forEach(id=>el(id).value=id==="frsUnit"?"mmol":"");update();el("frsAge").focus();});update();
 })();
 </script>
 </body>
