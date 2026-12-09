@@ -410,3 +410,64 @@ window.LOCUM_CASES.push(...[
     ]
   }
 ]);
+
+window.LOCUM_CASES.push({
+  "id": "ckd-staging",
+  "title": "Chronic kidney disease (CKD) — CGA staging and referral",
+  "category": "GU",
+  "tags": [
+    "Adult",
+    "Endocrine"
+  ],
+  "synonyms": [
+    "CKD",
+    "renal impairment",
+    "eGFR",
+    "GFR",
+    "albuminuria",
+    "uACR",
+    "kidney disease",
+    "CKD staging",
+    "KDIGO"
+  ],
+  "reviewed": "9 Dec 2026",
+  "evidence": "KDIGO 2024 CKD guideline; MOH Malaysia CKD CPG second edition; NIDDK CKD-EPI 2021",
+  "redFlags": [
+    "Suspected AKI, rapidly rising creatinine, severe hyperkalaemia, pulmonary oedema, severe acidosis or symptomatic uraemia: urgent assessment/ED as appropriate. Do not classify acute changes as established CKD."
+  ],
+  "assessment": [
+    "CKD: abnormal kidney structure or function for at least 3 months, including persistent eGFR <60 mL/min/1.73 m² or markers of kidney damage. Establish cause, chronicity and albuminuria; G1/G2 alone do not diagnose CKD.",
+    "G1 ≥90; G2 60–<90; G3a 45–<60; G3b 30–<45; G4 15–<30; G5 <15 mL/min/1.73 m².",
+    "uACR: A1 <3 mg/mmol (<30 mg/g); A2 3–30 mg/mmol (30–300 mg/g); A3 >30 mg/mmol (>300 mg/g). Use reported unit; confirm abnormal results, preferably first morning specimen.",
+    "KDIGO risk by A1/A2/A3: G1 and G2 low/moderate/high; G3a moderate/high/very high; G3b high/very high/very high; G4 and G5 very high across all albuminuria categories. Low risk with no other kidney damage is not CKD.",
+    "Use laboratory-reported eGFR when available; if estimating with adult CKD-EPI 2021 creatinine equation, use stable IDMS-traceable creatinine. Not reliable in AKI, pregnancy or extremes of muscle mass; consider cystatin C/combined equation when accuracy matters. eGFR indexed to 1.73 m² is not automatically interchangeable with Cockcroft–Gault CrCl for drug dosing."
+  ],
+  "treatment": [
+    "Assess cause, BP, diabetes, cardiovascular risk, volume status, medication/nephrotoxin exposure, urinalysis, electrolytes and other tests as indicated. Monitor eGFR and uACR at least annually in established CKD, more often when risk is higher or treatment changes.",
+    "Individualize kidney-protective treatment according to cause, eGFR, albuminuria, BP and contraindications; review ACEi/ARB and SGLT2 inhibitor eligibility using current guidance; check creatinine and potassium after RAS blockade initiation or titration. Avoid combining ACEi and ARB."
+  ],
+  "meds": [
+    "Review renal dosing using the measure required by the individual product label; avoid routine NSAIDs and unnecessary nephrotoxins. Do not prescribe solely from a stage number."
+  ],
+  "prevention": [
+    "Counsel on smoking cessation, appropriate activity, BP and glycaemic control, and individualized dietary advice. Avoid high-risk supplements and dehydration."
+  ],
+  "referral": [
+    "Consider nephrology referral for eGFR <30, uncertain/hereditary cause, sustained GFR decline >20% (or >30% after initiating haemodynamically active treatment), persistent ACR >700 mg/g (approximately >70 mg/mmol), significant albuminuria with haematuria, resistant hypertension, persistent potassium abnormalities or CKD complications.",
+    "For confirmed CKD G3–G5, a validated 5-year kidney failure risk of 3–5% can inform referral in addition to clinical criteria. Use local referral pathways; dialysis initiation depends on clinical status, not G5 alone."
+  ],
+  "sources": [
+    [
+      "KDIGO 2024 CKD guideline",
+      "https://kdigo.org/guidelines/ckd-evaluation-and-management/"
+    ],
+    [
+      "MOH Malaysia CKD CPG second edition",
+      "https://www2.moh.gov.my/images/04-penerbitan/penerbitan-klinikal/panduan-amalan-klinikal/CPG%20Management%20of%20Chronic%20Kidney%20%20Disease%20Second%20Edition.pdf"
+    ],
+    [
+      "NIDDK adult eGFR equations",
+      "https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults"
+    ]
+  ]
+});
