@@ -3,6 +3,7 @@ const categories = ["All","Respiratory","ENT","Eye","Dental","Dermatology","Paed
 let activeCategory = "All";
 const cases = window.LOCUM_CASES || [];
 const caseTools = {
+  "pharyngitis":[["prednisolone-sore-throat","Prednisolone — severe sore throat (STAT)"]],
   "influenza":[["oseltamivir","Oseltamivir"],["paracetamol","Paracetamol"]],
   "cap":[["amoxicillin-high","High-dose amoxicillin"]],
   "aeba-paediatric":[["aeba-bundle","AEBA bundle"],["prednisolone-asthma","Prednisolone"],["salbutamol-neb","Salbutamol neb"]],
@@ -550,6 +551,17 @@ function doseTool(){
     answer="<strong>Budesonide nebulised 0.5 mg/dose ×3 doses within the first hour</strong>; maximum total daily dose 2 mg.";
     note="MOH/MPA Paediatric Protocols 5th ed.: may be mixed with SABA/SAMA and considered in severe/life-threatening AEBA.";
     caution="Nebulised budesonide is an adjunct; it does not replace systemic corticosteroid in severe/life-threatening AEBA.";
+  } else if(tool==="prednisolone-sore-throat"){
+    if(age<5||age>=18){
+      answer="Manual clinical assessment required — calculator restricted to ages 5–17 years.";
+      note="RCH sore throat guideline; evidence for routine steroid use in younger children is limited.";
+      caution="Do not delay assessment for airway obstruction, deep neck infection or dehydration.";
+    } else {
+      const mg=Math.min(weight,50);
+      answer=`<strong>${round(mg,2)} mg PO STAT — one dose only.</strong>${[3,5,15].includes(conc)?liquidText(mg,conc):""}<br>Reference volumes (confirm actual bottle strength):<br>${[3,5,15].map(c=>`${c} mg/5 mL: <strong>${round(mg*5/c,2)} mL</strong>`).join("<br>")}`;
+      note='RCH Sore throat: prednisolone 1 mg/kg (maximum 50 mg) orally once for severe pain despite simple analgesia. <a href="https://www.rch.org.au/clinicalguide/guideline_index/sore_throat/" target="_blank" rel="noopener noreferrer">Source guideline</a>.';
+      caution="Not routine for uncomplicated tonsillitis/pharyngitis. Exclude airway red flags, quinsy/deep neck infection and contraindications first. Verify concentration and suitability of volume; large syrup volumes may warrant a more concentrated formulation. Do not repeat routinely or prescribe a 3–5 day course. Steroid does not replace analgesia, hydration or indicated antibiotics.";
+    }
   } else if(tool==="prednisolone-asthma"){
     let cap=null, capText="Enter age to apply the age-specific maximum.";
     if(age!==null){ 
