@@ -59,6 +59,7 @@
 <div class="dash-grid">
 <button type="button" data-target="searchInput">🔎 Case finder</button>
 <button type="button" data-target="homeBmiWeight">⚖ BMI Calculator</button>
+<button type="button" data-target="ckdEgfr">CKD Staging / eGFR</button>
 <button type="button" data-target="doseToggle" data-panel="doseTools">🧮 Dose tools</button>
 <button type="button" data-target="normToggle" data-panel="normTools">🩺 Paediatric values</button>
 <button type="button" data-target="scoreToggle" data-panel="scoreTools">📊 Scores &amp; renal</button>
@@ -89,6 +90,26 @@
 <p class="small">GDL / JPJL8A: BMI &gt;35 kg/m² = 1 STOP-BANG point. BMI alone does not determine fitness to drive.</p>
 <button type="button" class="rx-copy" id="homeBmiReset">Reset</button>
 </section>
+<section class="tool-card" id="ckdQuick" aria-label="CKD staging calculator">
+<p class="section-kicker">Renal / KDIGO 2024</p><h2>CKD Staging Calculator</h2>
+<label>Laboratory eGFR (mL/min/1.73 m²)<input id="ckdEgfr" type="number" inputmode="decimal" min="0" step="any" placeholder="38"></label>
+<details><summary>Estimate adult eGFR — CKD-EPI 2021</summary>
+<p class="small">Use stable creatinine only; not for AKI or pregnancy. Prefer laboratory eGFR and consider cystatin C when indicated. Not interchangeable with drug-dosing CrCl.</p>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+<label>Age (years)<input id="ckdAge" type="number" min="18" max="120" step="1"></label>
+<label>Sex (equation)<select id="ckdSex"><option value="">Select</option><option value="f">Female</option><option value="m">Male</option></select></label>
+<label>Serum creatinine<input id="ckdScr" type="number" inputmode="decimal" min="0" step="any"></label>
+<label>Unit<select id="ckdScrUnit"><option value="umol">µmol/L</option><option value="mg">mg/dL</option></select></label>
+</div><button type="button" class="rx-copy" id="ckdEstimate">Calculate eGFR</button><p id="ckdEstimateStatus" role="status" class="small"></p></details>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+<label>Urine ACR<input id="ckdAcr" type="number" inputmode="decimal" min="0" step="any" placeholder="12"></label>
+<label>ACR unit<select id="ckdAcrUnit"><option value="mmol">mg/mmol</option><option value="g">mg/g</option></select></label>
+</div><label style="display:block;margin:12px 0"><input id="ckdChronic" type="checkbox" style="width:auto"> Chronicity ≥3 months confirmed</label>
+<p id="ckdResult" class="dose-answer" role="status" aria-live="polite">Category: —</p><p id="ckdNote" class="small"></p>
+<p class="small">G1/G2 require evidence of kidney damage. Acute deterioration requires assessment for AKI. Risk classification is not a kidney failure probability.</p>
+<div style="overflow-x:auto"><table id="ckdMatrix" style="border-collapse:collapse;width:100%;text-align:center;font-size:0.85rem"><caption>KDIGO risk matrix (adapted)</caption><thead><tr><th>GFR</th><th>A1</th><th>A2</th><th>A3</th></tr></thead><tbody><tr><th>G1</th><td style="padding:7px;background:#d7f0df;color:#222;border:1px solid #fff">Low*</td><td style="padding:7px;background:#fff2ac;color:#222;border:1px solid #fff">Moderate</td><td style="padding:7px;background:#ffdbad;color:#222;border:1px solid #fff">High</td></tr><tr><th>G2</th><td style="padding:7px;background:#d7f0df;color:#222;border:1px solid #fff">Low*</td><td style="padding:7px;background:#fff2ac;color:#222;border:1px solid #fff">Moderate</td><td style="padding:7px;background:#ffdbad;color:#222;border:1px solid #fff">High</td></tr><tr><th>G3a</th><td style="padding:7px;background:#fff2ac;color:#222;border:1px solid #fff">Moderate</td><td style="padding:7px;background:#ffdbad;color:#222;border:1px solid #fff">High</td><td style="padding:7px;background:#ffd0ce;color:#222;border:1px solid #fff">Very high</td></tr><tr><th>G3b</th><td style="padding:7px;background:#ffdbad;color:#222;border:1px solid #fff">High</td><td style="padding:7px;background:#ffd0ce;color:#222;border:1px solid #fff">Very high</td><td style="padding:7px;background:#ffd0ce;color:#222;border:1px solid #fff">Very high</td></tr><tr><th>G4</th><td style="padding:7px;background:#ffd0ce;color:#222;border:1px solid #fff">Very high</td><td style="padding:7px;background:#ffd0ce;color:#222;border:1px solid #fff">Very high</td><td style="padding:7px;background:#ffd0ce;color:#222;border:1px solid #fff">Very high</td></tr><tr><th>G5</th><td style="padding:7px;background:#ffd0ce;color:#222;border:1px solid #fff">Very high</td><td style="padding:7px;background:#ffd0ce;color:#222;border:1px solid #fff">Very high</td><td style="padding:7px;background:#ffd0ce;color:#222;border:1px solid #fff">Very high</td></tr></tbody></table></div><p class="small">*No CKD if no other markers of kidney damage.</p>
+<button type="button" class="rx-copy" id="ckdReset">Reset</button>
+<p><a href="https://kdigo.org/guidelines/ckd-evaluation-and-management/" target="_blank" rel="noopener noreferrer">KDIGO 2024</a> · <a href="https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults" target="_blank" rel="noopener noreferrer">NIDDK equation</a></p></section>
 <section id="npraSafety" class="tool-card hidden" aria-label="NPRA drug safety">
 <p class="section-kicker">Malaysia · Regulatory and clinical reference</p>
 <div class="section-title-row"><h2>NPRA Drug Safety &amp; Regulatory Checker</h2><button id="npraSafetyClose" class="lang-toggle" type="button" aria-label="Close NPRA drug safety checker">✕ Close</button></div>
@@ -318,6 +339,17 @@ e.preventDefault();const box=document.getElementById("suggestionText"),status=do
  }
  w.addEventListener("input",update);h.addEventListener("input",update);
  document.getElementById("homeBmiReset").addEventListener("click",()=>{w.value="";h.value="";update();w.focus();});
+})();
+</script>
+<script>
+(function(){
+const el=id=>document.getElementById(id), g=el("ckdEgfr"),a=el("ckdAcr"),u=el("ckdAcrUnit"),ch=el("ckdChronic"),result=el("ckdResult"),note=el("ckdNote");
+const stage=x=>x>=90?0:x>=60?1:x>=45?2:x>=30?3:x>=15?4:5;
+const album=(x,unit)=>x<(unit==="mmol"?3:30)?0:x<=(unit==="mmol"?30:300)?1:2;
+const matrix=[[0,1,2],[0,1,2],[1,2,3],[2,3,3],[3,3,3],[3,3,3]];
+function update(){const x=g.valueAsNumber,y=a.valueAsNumber;if(!Number.isFinite(x)||x<0){result.textContent="Category: —";note.textContent="Enter valid eGFR.";return;}const i=stage(x),name=["G1","G2","G3a","G3b","G4","G5"][i];let label=name;if(Number.isFinite(y)&&y>=0){const j=album(y,u.value);label+="A"+(j+1)+" — "+["Low","Moderate","High","Very high"][matrix[i][j]]+" risk";}else label+=" — albuminuria not classified";result.textContent="Category: "+label;note.textContent=(!ch.checked?"Chronicity not confirmed; this is not a CKD diagnosis. ":i<=1?"G1/G2 require evidence of kidney damage. ":"Interpret with cause and clinical findings. ")+(x<30?"Consider nephrology referral; urgent assessment if acute or symptomatic.":"");}
+function estimate(age,sex,scr,unit){if(!Number.isInteger(age)||age<18||age>120||!["f","m"].includes(sex)||!Number.isFinite(scr)||scr<=0)return null;const s=unit==="umol"?scr/88.4:scr,k=sex==="f"?0.7:0.9,alpha=sex==="f"?-0.241:-0.302;const v=142*Math.pow(Math.min(s/k,1),alpha)*Math.pow(Math.max(s/k,1),-1.2)*Math.pow(0.9938,age)*(sex==="f"?1.012:1);return Number.isFinite(v)?v:null;}
+[g,a,u,ch].forEach(x=>x.addEventListener("input",update));el("ckdEstimate").addEventListener("click",()=>{const v=estimate(el("ckdAge").valueAsNumber,el("ckdSex").value,el("ckdScr").valueAsNumber,el("ckdScrUnit").value);el("ckdEstimateStatus").textContent=v===null?"Enter valid adult age, sex and creatinine.":"Estimated eGFR: "+v.toFixed(1)+" mL/min/1.73 m²";if(v!==null){g.value=String(v);update();}});el("ckdReset").addEventListener("click",()=>{[g,a,el("ckdAge"),el("ckdScr"),el("ckdSex")].forEach(x=>x.value="");ch.checked=false;u.value="mmol";el("ckdScrUnit").value="umol";el("ckdEstimateStatus").textContent="";update();});update();
 })();
 </script>
 </body>
