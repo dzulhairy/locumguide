@@ -1,0 +1,62 @@
+name: Mirror licensed paediatric ear photos
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/paediatric-ear-photo-assets.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and validate licensed clinical photographs
+        shell: bash
+        run: |
+          python - <<'PY'
+          import urllib.request, urllib.parse, re, html, pathlib, xml.etree.ElementTree as ET, tarfile, io
+          out=pathlib.Path('images/paeds-ear')
+          out.mkdir(parents=True,exist_ok=True)
+          def get(u):
+              req=urllib.request.Request(u,headers={'User-Agent':'MyClinicalGuide educational image archive (GitHub Actions)'})
+              with urllib.request.urlopen(req,timeout=25) as res:
+                  return res.read(15000000)
+          def save(name,data):
+              if not data.startswith(b'\xff\xd8\xff') or len(data)<1000:
+                  raise ValueError('Not JPEG')
+              (out/(name+'.jpg')).write_bytes(data)
+              print('Saved',name,len(data))
+          base='https://mdpi-res.com/diagnostics/diagnostics-11-02392/article_deploy/html/images/diagnostics-11-02392-g00'
+          for i,n in enumerate(['aom','cerumen','ome'],1):
+              try: save(n,get(base+str(i)+'-550.jpg'))
+              except Exception as e: print(n,e)
+          try:
+              save('perforated-aom',get('https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Otite_moyenne_perfor%C3%A9e.jpg/500px-Otite_moyenne_perfor%C3%A9e.jpg'))
+          except Exception as e: print('perforation',e)
+          try:
+              root=ET.fromstring(get('https://www.ncbi.nlm.nih.gov/pmc/utils/oa/oa.fcgi?id=PMC5039303'))
+              link=next(x.attrib['href'] for x in root.iter('link') if x.attrib.get('format')=='tgz')
+              if link.startswith('ftp://'): link='https://'+link[6:]
+              with tarfile.open(fileobj=io.BytesIO(get(link)),mode='r:gz') as tf:
+                  f=next(m for m in tf.getmembers() if m.isfile() and m.name.endswith('CRIID2016-7381564.001.jpg'))
+                  save('neonatal-otorrhoea',tf.extractfile(f).read())
+          except Exception as e:
+              print('Neonatal OA package:',e)
+              try:
+                  page=get('https://pubmed.ncbi.nlm.nih.gov/27703821/').decode('utf-8','replace')
+                  urls=re.findall(r'https://[^"\s<>]+?CRIID2016-7381564\.001\.jpg',html.unescape(page))
+                  if not urls: raise ValueError('No exact figure image found')
+                  save('neonatal-otorrhoea',get(urls[0]))
+              except Exception as e: print('Neonatal figure:',e)
+          if not list(out.glob('*.jpg')): raise SystemExit('No photos saved')
+          PY
+      - name: Commit successfully retrieved assets
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add images/paeds-ear
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Mirror licensed age-labelled paediatric ear photos"
+          git push
