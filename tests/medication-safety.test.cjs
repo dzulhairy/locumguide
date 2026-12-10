@@ -119,3 +119,20 @@ test('NPRA reference library preserves regulatory and clinical distinctions',()=
  assert.match(html,/No-match results do not mean safe/);
  assert.match(sw,/npra-safety\.js/);
 });
+
+
+test('amoxicillin 125 mg/5 mL label: fixed strength, bands, overlaps and young infant warning',()=>{
+ const start=src.indexOf('} else if(tool==="amoxicillin-label125"){');
+ const end=src.indexOf('} else if(tool==="amoxicillin-high"){',start);
+ assert.ok(start>=0 && end>start);
+ const body=src.slice(start+'} else if(tool==="amoxicillin-label125"){'.length,end);
+ const run=(age,weight,conc=125)=>vm.runInNewContext('(function(){let answer="",note="",caution="";'+body+';return answer;})()', {age,weight,conc,round:(x,n)=>Math.round(x*10**n)/10**n});
+ assert.match(run(1,5),/25–50 mg\/dose \(1–2 mL\/dose\)/);
+ assert.match(run(1,7),/50–100 mg\/dose \(2–4 mL\/dose\)/);
+ assert.match(run(3,15),/100.5–199.5 mg\/dose \(4.02–7.98 mL\/dose\)/);
+ assert.match(run(7,21),/250–500 mg\/dose \(10–20 mL\/dose\)/);
+ assert.match(run(1,6),/overlap/);
+ assert.match(run(1,8),/overlap/);
+ assert.match(run(0.16,5),/under 3 months/);
+ assert.match(run(3,15,250),/fixed to 125/);
+});
