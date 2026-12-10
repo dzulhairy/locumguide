@@ -426,6 +426,21 @@ function doseTool(){
     const mg=Math.min(weight*0.01,0.5); answer=`IM adrenaline 1 mg/mL (1:1000): <strong>${round(mg,2)} mg = ${round(mg,2)} mL</strong> into the outer mid-thigh.${age!==null?`<br>PP5 pre-hospital age-band dose: <strong>${age<6?"150 mcg (0.15 mL)":age<=12?"300 mcg (0.3 mL)":"500 mcg (0.5 mL)"}</strong>.`:""}`;
     note="PP5 Ch. 116: in hospital 10 mcg/kg (0.01 mL/kg of 1:1000), repeat after 5 min if no improvement; pre-hospital <6 y 150 mcg, 6–12 y 300 mcg, >12 y 500 mcg. Maximum 0.5 mg per dose.";
     caution="For suspected anaphylaxis only. Do not delay adrenaline for antihistamines or IV access.";
+  } else if(tool==="amoxicillin-label125"){
+    const band = age>=18 ? [250,500] : weight===6 ? null : weight===8 ? null : weight<6 ? [25,50] : weight<8 ? [50,100] : weight<=20 ? [weight*6.7,weight*13.3] : [250,500];
+    const range=(lo,hi)=>`<strong>${round(lo,1)}–${round(hi,1)} mg/dose (${round(lo/25,2)}–${round(hi/25,2)} mL/dose)</strong>`;
+    if(age<0.25){
+      answer="Infant under 3 months: individual age-specific dosing and clinical assessment required; do not apply the bottle's 8-hourly schedule automatically.";
+    } else if(Number.isFinite(conc)&&conc!==125){
+      answer="This reference is fixed to 125 mg/5 mL. Correct the concentration or leave the optional strength field blank.";
+    } else if(band===null){
+      answer=weight===6 ? `At exactly 6 kg the printed bands overlap: up to 6 kg: ${range(25,50)}; 6–8 kg: ${range(50,100)}.` : `At exactly 8 kg the printed bands overlap: 6–8 kg: ${range(50,100)}; 8–20 kg: ${range(weight*6.7,weight*13.3)}.`;
+      answer+=" Confirm the appropriate band and indication with the product insert/prescriber; no automatic selection.";
+    } else {
+      answer=range(band[0],band[1])+" every 8 hours (TDS) — manufacturer label reference only.";
+    }
+    note="Source: clinician-supplied photograph of Xepa bottle label (10 Dec 2026), strength 125 mg/5 mL as identified by clinician. Printed label: up to 6 kg 25–50 mg; 6–8 kg 50–100 mg; 8–20 kg 6.7–13.3 mg/kg/dose; above 20 kg and adults 250–500 mg, 8 hourly. Shake well before each dose. After reconstitution store in a cool, dry place below 25°C; use within 5 days. This is the storage period, not a fixed treatment duration.";
+    caution="Product-label arithmetic only; not an indication-specific prescription. Verify actual bottle strength and full PI, age, allergy, renal function, bacterial diagnosis, dose and duration. For AOM/CAP or GAS use the appropriate diagnosis-linked regimen rather than this lower label range. Do not use in penicillin hypersensitivity. No prescription copying.";
   } else if(tool==="amoxicillin-high"){
     const mg=Math.min(weight*45,1000); answer=`BID high-dose reference: <strong>${round(mg,1)} mg per dose</strong>${liquidText(mg,conc)} every 12 hours.`;
     syr={drug:"amoxicillin",rows:[{low:mg}],freq:t("f_bd"),maxMg:1000,rx:{code:"BD"}};
