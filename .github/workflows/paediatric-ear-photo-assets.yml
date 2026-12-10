@@ -11,6 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Install PDF image extractor
+        run: sudo apt-get update -qq && sudo apt-get install -y poppler-utils
       - name: Download and validate licensed clinical photographs
         shell: bash
         run: |
@@ -49,6 +51,19 @@ jobs:
                   if not urls: raise ValueError('No exact figure image found')
                   save('neonatal-otorrhoea',get(urls[0]))
               except Exception as e: print('Neonatal figure:',e)
+          if not (out/'neonatal-otorrhoea.jpg').exists():
+              try:
+                  import tempfile, subprocess
+                  pdf=get('https://pdfs.semanticscholar.org/61a5/dc3f76703901f7743787d1addc2364896d0e.pdf')
+                  if not pdf.startswith(b'%PDF'): raise ValueError('Not PDF')
+                  with tempfile.TemporaryDirectory() as td:
+                      t=pathlib.Path(td)
+                      (t/'source.pdf').write_bytes(pdf)
+                      subprocess.run(['pdfimages','-f','2','-l','2','-j',str(t/'source.pdf'),str(t/'fig')],check=True)
+                      files=list(t.glob('fig-*.jpg'))
+                      if len(files)!=1: raise ValueError('Expected exactly one JPEG figure on inspected page 2')
+                      save('neonatal-otorrhoea',files[0].read_bytes())
+              except Exception as e: print('Neonatal PDF figure extraction:',e)
           if not list(out.glob('*.jpg')): raise SystemExit('No photos saved')
           PY
       - name: Commit successfully retrieved assets
