@@ -546,6 +546,9 @@ if (ce) {
 const va = byId("varicella");
 if (va) {
   va.meds = [...va.meds, "<strong>Adult immunocompetent (NAG A14):</strong> acyclovir 800 mg PO 5 times daily for 7 days, ideally within 48 h of rash onset. Immunocompromised: acyclovir 10 mg/kg IV q8h (admit)."];
+  va.meds.push("<strong>Paediatric varicella (age 2–17, when indicated):</strong> oral acyclovir 20 mg/kg/dose QID for 5 days, max 800 mg/dose; ideally start within 24 h. Not routine in healthy uncomplicated cases. Example 23 kg: 460 mg/dose = 11.5 mL of 200 mg/5 mL suspension. Check renal function and hydration. See Dose Tool.",
+    "<strong>Acyclovir 800 mg tablet / dispersion safety:</strong> verify exact product. Some dispersible tablets permit administration of the complete dose dispersed in at least 50 mL water. For a partial dose, do not withdraw a fraction of an unvalidated tablet-water dispersion; use commercial suspension or pharmacist-validated preparation. Mathematical example only: 800 mg in an exact final volume of 50 mL would be 16 mg/mL; 460 mg would theoretically be 28.75 mL. This is not a validated preparation or caregiver administration instruction. Never store a homemade multi-dose mixture.");
+  va.sources = [...(va.sources||[]), ["CDC: Clinical guidance for varicella","https://www.cdc.gov/chickenpox/hcp/clinical-guidance/index.html"],["DailyMed: acyclovir tablet prescribing information","https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f352a641-988e-4878-8016-2b69cd6ee548"],["Example 800 mg dispersible tablet SmPC","https://www.medicines.org.uk/emc/product/11674/smpc"]];
 }
 const zo = byId("zoster");
 if (zo) {
