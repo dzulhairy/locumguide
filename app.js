@@ -238,7 +238,7 @@ const STOCK={
   cefuroxime:{rx:"Cefuroxime",syr:[{s:125}]},
   cephalexin:{rx:"Cephalexin",syr:[{s:125},{s:250}]},
   cloxacillin:{rx:"Cloxacillin",syr:[{s:125}]},
-  acyclovir:{rx:"Acyclovir",syr:[{s:200}],tab:[200,800]},
+  acyclovir:{rx:"Acyclovir",syr:[{s:200}]},
   oseltamivir:{rx:"Oseltamivir",syr:[{s:30,name:"6 mg/mL (30 mg/5 mL) — Tamiflu suspension or compounded from 75 mg capsules",rxs:"6mg/ml"}],tab:[30,45,75],cap:true},
   prednisolone:{rx:"Prednisolone",tab:[5]}
 };
@@ -515,11 +515,20 @@ function doseTool(){
     note="Malaysia NAG: cloxacillin 50–100 mg/kg/day PO in 4 divided doses for selected mild paediatric cellulitis/abscess; doses are specified for children <25 kg, then adult dosing is used.";
     caution="Abscess source control is central when indicated. Severe/systemic infection needs escalation and a different regimen.";
   } else if(tool==="acyclovir-varicella"){
-    const mg=Math.min(weight*20,800);
-    answer=`Varicella treatment reference: <strong>${round(mg,1)} mg per dose four times daily for 5 days</strong>${liquidText(mg,conc)}.`;
-    syr={drug:"acyclovir",rows:[{low:mg}],freq:t("f_qid5"),maxMg:800,rx:{code:"QID",dur:"5/7"}};
-    note="Malaysian registered acyclovir product information: 20 mg/kg/dose QID for 5 days, maximum 800 mg per dose for paediatric varicella.";
-    caution="Routine acyclovir is not required for every uncomplicated healthy child with chickenpox. Use when clinically indicated and adjust for renal impairment; maintain hydration.";
+    note='Sources: <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f352a641-988e-4878-8016-2b69cd6ee548" target="_blank" rel="noopener noreferrer">Acyclovir prescribing information</a>; <a href="https://www.cdc.gov/chickenpox/hcp/clinical-guidance/index.html" target="_blank" rel="noopener noreferrer">CDC varicella guidance</a>; <a href="https://www.medicines.org.uk/emc/product/11674/smpc" target="_blank" rel="noopener noreferrer">Example 800 mg dispersible product SmPC</a>. Reviewed 11 Dec 2026.';
+    caution="Only when oral antiviral is clinically indicated, ideally within 24 hours of rash onset. Not routine for healthy children with typical uncomplicated chickenpox. Verify renal function, hydration, severity and exact product. Severe disease or immunocompromise requires urgent specialist assessment.";
+    if(age<2||age>=18){
+      answer="<strong>Outside this paediatric reference (age 2–17 years).</strong> Use age-specific clinical guidance; no dose generated.";
+    }else if(Number.isFinite(conc)&&conc!==200){
+      answer="<strong>Confirm commercial suspension 200 mg/5 mL or clear the concentration field.</strong> No volume generated for a different strength.";
+    }else{
+      const mg=Math.min(weight*20,800), ml=mg/40;
+      answer=`Varicella treatment reference: <strong>${round(mg,1)} mg PO QID for 5 days</strong> (20 mg/kg/dose, maximum 800 mg/dose). Commercial 200 mg/5 mL suspension: <strong>${round(ml,2)} mL per dose</strong>; theoretical course volume ${round(ml*20,2)} mL before dispensing allowance.
+      <div class="dose-caution"><strong>Only 800 mg tablets available?</strong><br>Do not prepare a multi-dose bottle from tablets and water. Some dispersible products permit dispersing the whole dose in at least 50 mL water. This does not establish uniformity for withdrawing a partial dose. If the required dose is less than 800 mg, use commercial suspension or a pharmacist-validated compounding / product-specific fractional dispersion protocol. Do not give a partial volume of an unvalidated mixture or automatically round to half/whole tablets. For a confirmed full 800 mg dose, follow the exact product directions and consume the entire dispersion immediately.</div>
+      <p class="small"><strong>Arithmetic example only — not administration instructions:</strong> 23 kg gives 460 mg/dose. If a validated preparation were exactly 800 mg in a final volume of 50 mL (16 mg/mL), the theoretical volume would be 28.75 mL. No verified 800 mg/50 mL partial-dose procedure is established here.</p>
+      <p class="small"><strong>Arahan penjaga (suspension 200 mg/5 mL):</strong> Goncang botol, sukat dos yang disahkan dengan oral syringe, beri 4 kali sehari selama 5 hari. Pastikan anak minum secukupnya. Jangan gunakan bancuhan tablet separa tanpa pengesahan ahli farmasi.</p>`;
+      syr={drug:"acyclovir",rows:[{low:mg}],freq:t("f_qid5"),maxMg:800,rx:{code:"QID",dur:"5/7"}};
+    }
   } else if(tool==="aeba-bundle"){
     const salbWeight=Math.min(weight*0.15,5);
     const salbBand=age===null?null:(age<=5?2.5:5);
