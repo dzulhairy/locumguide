@@ -11,9 +11,10 @@
       "id": "paracetamol",
       "status": "pending_validation",
       "availability": "reference_only",
-      "source": "FUKKM",
+      "source": "KKM Pain Management Handbook, 3rd ed.",
       "reviewer": null,
-      "sourceLocator": null
+      "sourceLocator": "Table 10.3 (oral maintenance); FUKKM syrups for maximum 4 doses/24 h",
+      "finding": "Weight-based routine oral reference only. Age guards, two stock strengths, and arithmetic boundaries tested; clinical validation pending."
     },
     {
       "id": "paracetamol-dengue",
@@ -73,7 +74,7 @@
       "source": "NAG",
       "reviewer": null,
       "sourceLocator": "NAG B9 and/or B10",
-      "finding": "Initial source comparison only; indication, formulation, treatment duration and boundary tests pending."
+      "finding": "NAG B9/B10 checked for high-dose TDS and BD, with separate volumes and boundary tests; not a generic regimen or clinical approval."
     },
     {
       "id": "coamox14",
