@@ -46,6 +46,7 @@
     <button id="doseToggle" class="dose-toggle" type="button" aria-expanded="false" aria-controls="doseTools">🧮 Dose calculator</button>
     <button id="npraSafetyToggle" class="dose-toggle" type="button" aria-expanded="false" aria-controls="npraSafety">🛡 NPRA Drug Safety</button>
     <button id="normToggle" class="dose-toggle secondary" type="button" aria-expanded="false" aria-controls="normTools">🩺 Normal values</button>
+    <button type="button" class="dose-toggle secondary" data-target="rashGuide" aria-controls="rashGuide">Jenis Ruam &amp; Spot Diagnosis</button>
     <button id="scoreToggle" class="dose-toggle secondary" type="button" aria-expanded="false" aria-controls="scoreTools">📊 Scores &amp; CrCl</button>
   </div>
   <div class="workspace-details">
@@ -270,6 +271,118 @@
 
 
 
+    <details class="tool-card" id="rashGuide" tabindex="-1">
+      <summary>Jenis Ruam &amp; Spot Diagnosis</summary>
+      <p class="small">Kenal pasti morfologi, taburan dan perubahan mengikut masa. Semak demam, ubat baharu, pendedahan dan mukosa. Pada kulit lebih gelap, kemerahan boleh kurang jelas; nilai tekstur, warna relatif dan gejala. Corak dan foto membantu, tetapi tidak mengesahkan diagnosis.</p>
+      <div class="block" id="rashRedFlags" role="note">
+        <h3>Jangan tunggu spot diagnosis</h3>
+        <ul>
+          <li><strong>Demam dan ruam tidak pudar:</strong> penilaian segera. Jika purpura, merebak cepat atau pesakit tampak sakit, rujuk kecemasan.</li>
+          <li><strong>Sakit kulit dengan lepuh, kulit terkopek atau hakisan mukosa baharu:</strong> fikir SJS/TEN, terutama selepas ubat baharu. Rujuk kecemasan.</li>
+          <li><strong>Urtikaria dengan sesak nafas, stridor atau pengsan:</strong> anggap anafilaksis dan mulakan protokol kecemasan.</li>
+        </ul>
+        <p class="small"><a href="https://www.rch.org.au/clinicalguide/guideline_index/Petechiae_and_purpura/" target="_blank" rel="noopener noreferrer">RCH: petekia/purpura ↗</a> · <a href="https://dermnetnz.org/topics/stevens-johnson-syndrome-toxic-epidermal-necrolysis" target="_blank" rel="noopener noreferrer">DermNet: SJS/TEN ↗</a></p>
+      </div>
+      <details><summary>Morfologi: 7 corak asas</summary>
+        <dl><dt><strong>Makula / patch</strong></dt><dd>Perubahan warna, rata apabila diraba. Contoh: Roseola, campak.</dd>
+<dt><strong>Papul / plak</strong></dt><dd>Timbul dan pejal; plak lebih luas. Contoh: Ekzema, psoriasis.</dd>
+<dt><strong>Vesikel / bula</strong></dt><dd>Lepuh berisi cecair; bula lebih besar daripada vesikel. Contoh: HFMD, varicella, zoster.</dd>
+<dt><strong>Pustul</strong></dt><dd>Lesi berisi nanah. Contoh: Folikulitis, impetigo.</dd>
+<dt><strong>Wheal</strong></dt><dd>Bentol edematous sementara, biasanya gatal. Contoh: Urtikaria.</dd>
+<dt><strong>Petekia / purpura</strong></dt><dd>Bintik atau tompok darah di bawah kulit, tidak pudar bila ditekan. Contoh: Pertimbangkan sepsis, dengue, gangguan platelet atau vaskulitis ikut konteks.</dd>
+<dt><strong>Sisik / kerak / erosi</strong></dt><dd>Sisik ialah serpihan permukaan; kerak ialah bahan yang mengering; erosi ialah kehilangan epidermis cetek. Contoh: Tinea, impetigo, lepuh pecah.</dd></dl>
+        <p><a href="https://dermnetnz.org/topics/terminology" target="_blank" rel="noopener noreferrer">DermNet: istilah dan gambar lesi ↗</a></p>
+      </details>
+      <h3>Spot diagnosis: 18 corak klinikal</h3>
+      <div id="rashFilterControls" hidden>
+        <label for="rashFilter">Cari nama atau ciri ruam</label>
+        <input type="search" id="rashFilter" placeholder="Contoh: cincin, vesikel, gatal malam" autocomplete="off" style="max-width:100%">
+        <p class="small" id="rashFilterCount" aria-live="polite"></p>
+      </div>
+      <div id="rashCards"><article data-rash-card data-rash-keywords="gatal flexural lipatan kering" class="block">
+        <h4>Ekzema atopik</h4><p><strong>Petunjuk:</strong> Gatal, kulit kering dan plak ekzematous berulang; pipi/ekstensor pada bayi, lipatan lazim pada kanak-kanak lebih besar.</p><p><strong>Bezakan / tindakan:</strong> Ruam berbentuk cincin dengan tepi bersisik aktif lebih menyokong tinea.</p>
+        <p class="small"><a href="https://dermnetnz.org/topics/atopic-dermatitis" target="_blank" rel="noopener noreferrer">Gambar klinikal &amp; rujukan DermNet ↗</a></p>
+      </article>
+<article data-rash-card data-rash-keywords="cincin annular fungal bersisik" class="block">
+        <h4>Tinea corporis (kurap)</h4><p><strong>Petunjuk:</strong> Plak berbentuk cincin, tepi timbul bersisik dan tengah relatif jernih.</p><p><strong>Bezakan / tindakan:</strong> Selepas sapuan steroid, bentuk klasik boleh hilang. Jika ragu, pertimbangkan kikisan dari tepi aktif untuk mikologi.</p>
+        <p class="small"><a href="https://dermnetnz.org/topics/tinea-corporis" target="_blank" rel="noopener noreferrer">Gambar klinikal &amp; rujukan DermNet ↗</a></p>
+      </article>
+<article data-rash-card data-rash-keywords="sisik scale ekstensor kulit kepala" class="block">
+        <h4>Psoriasis plak</h4><p><strong>Petunjuk:</strong> Plak berbatas jelas, lazimnya simetri pada siku, lutut atau kulit kepala; cari nail pitting.</p><p><strong>Bezakan / tindakan:</strong> Tinea lazimnya mempunyai tepi aktif berbentuk cincin; di lipatan, psoriasis boleh kurang bersisik.</p>
+        <p class="small"><a href="https://dermnetnz.org/topics/chronic-plaque-psoriasis" target="_blank" rel="noopener noreferrer">Gambar klinikal &amp; rujukan DermNet ↗</a></p>
+      </article>
+<article data-rash-card data-rash-keywords="herald patch krismas christmas sisik" class="block">
+        <h4>Pityriasis rosea</h4><p><strong>Petunjuk:</strong> Satu herald patch, diikuti tompok oval bersisik halus sepanjang garis kulit badan.</p><p><strong>Bezakan / tindakan:</strong> Jika tapak tangan/tapak kaki terlibat atau sejarah risiko sesuai, pertimbangkan sifilis sekunder; jangan label berdasarkan gambar sahaja.</p>
+        <p class="small"><a href="https://dermnetnz.org/topics/pityriasis-rosea" target="_blank" rel="noopener noreferrer">Gambar klinikal &amp; rujukan DermNet ↗</a></p>
+      </article>
+<article data-rash-card data-rash-keywords="wheal bentol gatal hives angioedema" class="block">
+        <h4>Urtikaria</h4><p><strong>Petunjuk:</strong> Bentol timbul dan gatal, berubah tempat; setiap lesi biasanya hilang dalam 24 jam.</p><p><strong>Bezakan / tindakan:</strong> Lesi kekal lebih 24 jam, sakit atau meninggalkan lebam: fikir urticarial vasculitis. Jika sesak, stridor atau pengsan, nilai anafilaksis segera.</p>
+        <p class="small"><a href="https://dermnetnz.org/topics/urticaria-an-overview" target="_blank" rel="noopener noreferrer">Gambar klinikal &amp; rujukan DermNet ↗</a></p>
+      </article>
+<article data-rash-card data-rash-keywords="gatal malam burrow celah jari" class="block">
+        <h4>Skabies (kudis buta)</h4><p><strong>Petunjuk:</strong> Gatal kuat waktu malam, ahli rumah turut gatal; cari burrow di celah jari dan pergelangan. Bayi juga boleh kena tapak tangan atau kaki.</p><p><strong>Bezakan / tindakan:</strong> Ekzema boleh nampak serupa; sejarah orang serumah dan burrow membantu.</p>
+        <p class="small"><a href="https://dermnetnz.org/topics/scabies" target="_blank" rel="noopener noreferrer">Gambar klinikal &amp; rujukan DermNet ↗</a></p>
+      </article>
+<article data-rash-card data-rash-keywords="kerak madu honey crust pustul" class="block">
+        <h4>Impetigo</h4><p><strong>Petunjuk:</strong> Erosi cetek berkerak warna madu, sering sekitar mulut atau hidung.</p><p><strong>Bezakan / tindakan:</strong> Vesikel berkelompok yang sakit lebih menyokong herpes; kedua-dua corak boleh bertindih jika ada jangkitan sekunder.</p>
+        <p class="small"><a href="https://dermnetnz.org/topics/impetigo" target="_blank" rel="noopener noreferrer">Gambar klinikal &amp; rujukan DermNet ↗</a></p>
+      </article>
+<article data-rash-card data-rash-keywords="vesikel ulser mulut tapak tangan kaki punggung" class="block">
+        <h4>HFMD</h4><p><strong>Petunjuk:</strong> Ulser mulut yang sakit bersama papul atau vesikel pada tapak tangan dan/atau kaki; boleh kena punggung.</p><p><strong>Bezakan / tindakan:</strong> Jika tak boleh minum atau nampak sangat lesu, nilai segera. Varicella lazimnya lebih banyak di badan dan lesi pelbagai peringkat.</p>
+        <p class="small"><a href="https://dermnetnz.org/topics/hand-foot-and-mouth-disease" target="_blank" rel="noopener noreferrer">Gambar klinikal &amp; rujukan DermNet ↗</a></p>
+      </article>
+<article data-rash-card data-rash-keywords="vesikel lepuh chickenpox vesicular" class="block">
+        <h4>Varicella (cacar air)</h4><p><strong>Petunjuk:</strong> Makula, papul, vesikel dan kerak wujud serentak, biasanya banyak di badan.</p><p><strong>Bezakan / tindakan:</strong> Zoster cenderung ikut dermatom unilateral. Jika disyaki varicella, asingkan daripada pesakit lain; risiko lebih tinggi pada bayi baru lahir, ibu hamil dan individu imunokompromi.</p>
+        <p class="small"><a href="https://dermnetnz.org/topics/chickenpox" target="_blank" rel="noopener noreferrer">Gambar klinikal &amp; rujukan DermNet ↗</a></p>
+      </article>
+<article data-rash-card data-rash-keywords="dermatom unilateral vesikel sakit" class="block">
+        <h4>Herpes zoster (kayap)</h4><p><strong>Petunjuk:</strong> Vesikel berkumpulan dengan sakit atau rasa terbakar, lazimnya sebelah badan ikut satu dermatom.</p><p><strong>Bezakan / tindakan:</strong> Ruam dahi/hidung dengan mata merah, sakit mata atau perubahan penglihatan: penilaian mata segera.</p>
+        <p class="small"><a href="https://dermnetnz.org/topics/herpes-zoster" target="_blank" rel="noopener noreferrer">Gambar klinikal &amp; rujukan DermNet ↗</a></p>
+      </article>
+<article data-rash-card data-rash-keywords="charlie blister beetle linear kissing lesions" class="block">
+        <h4>Dermatitis Paederus</h4><p><strong>Petunjuk:</strong> Jalur merah pedih, kadang-kadang dengan vesikel atau pustul; lesi sepadan boleh muncul pada dua permukaan kulit yang bersentuhan.</p><p><strong>Bezakan / tindakan:</strong> Tidak semestinya ikut dermatom seperti zoster. Jika mata terlibat, nilai segera.</p>
+        <p class="small"><a href="https://dermnetnz.org/topics/paederus-dermatitis" target="_blank" rel="noopener noreferrer">Gambar klinikal &amp; rujukan DermNet ↗</a></p>
+      </article>
+<article data-rash-card data-rash-keywords="demam reda trunk maculopapular bayi" class="block">
+        <h4>Roseola</h4><p><strong>Petunjuk:</strong> Demam beberapa hari, kemudian ruam makulopapular bermula di badan apabila suhu turun; lazim pada bayi atau toddler.</p><p><strong>Bezakan / tindakan:</strong> Ruam dengan demam yang masih tinggi dan batuk, coryza, konjunktivitis lebih menyokong campak.</p>
+        <p class="small"><a href="https://dermnetnz.org/topics/roseola" target="_blank" rel="noopener noreferrer">Gambar klinikal &amp; rujukan DermNet ↗</a></p>
+      </article>
+<article data-rash-card data-rash-keywords="demam maculopapular batuk coryza conjunctivitis koplik" class="block">
+        <h4>Campak (measles)</h4><p><strong>Petunjuk:</strong> Demam, batuk, coryza dan konjunktivitis; ruam lazimnya bermula di muka atau garis rambut sebelum merebak ke bawah.</p><p><strong>Bezakan / tindakan:</strong> Jika disyaki, asingkan segera dengan langkah berjaga-jaga transmisi udara dan maklumkan PKD mengikut protokol setempat.</p>
+        <p class="small"><a href="https://dermnetnz.org/topics/measles" target="_blank" rel="noopener noreferrer">Gambar klinikal &amp; rujukan DermNet ↗</a></p>
+      </article>
+<article data-rash-card data-rash-keywords="drug rash maculopapular ubat trunk" class="block">
+        <h4>Erupsi ubat morbiliform</h4><p><strong>Petunjuk:</strong> Ruam simetri bermula di badan, lazimnya 1–2 minggu selepas ubat baharu pada pendedahan pertama; biasanya tiada lesi mukosa dalam kes tidak rumit.</p><p><strong>Bezakan / tindakan:</strong> Semak garis masa ubat dan simptom jangkitan. Sakit kulit, mukosa terlibat atau lepuh memerlukan penilaian kecemasan.</p>
+        <p class="small"><a href="https://dermnetnz.org/topics/morbilliform-drug-reaction" target="_blank" rel="noopener noreferrer">Gambar klinikal &amp; rujukan DermNet ↗</a></p>
+      </article>
+<article data-rash-card data-rash-keywords="target lesi sasaran akral" class="block">
+        <h4>Erythema multiforme</h4><p><strong>Petunjuk:</strong> Lesi sasaran klasik dengan tiga zon, lazimnya simetri pada ekstremiti.</p><p><strong>Bezakan / tindakan:</strong> Target rata atipikal bersama sakit kulit, lepuh atau pesakit tidak sihat: fikir SJS/TEN, bukan EM biasa.</p>
+        <p class="small"><a href="https://dermnetnz.org/topics/erythema-multiforme" target="_blank" rel="noopener noreferrer">Gambar klinikal &amp; rujukan DermNet ↗</a></p>
+      </article>
+<article data-rash-card data-rash-keywords="ubat mukosa nyeri sakit lepuh kulit mengelupas" class="block">
+        <h4>SJS/TEN</h4><p><strong>Petunjuk:</strong> Sakit kulit, lesi keunguan/target atipikal, lepuh, kulit terkopek atau hakisan mukosa, terutamanya selepas ubat baharu.</p><p><strong>Bezakan / tindakan:</strong> Suspek SJS/TEN: rujuk kecemasan segera. Jangan tunggu kulit mengelupas luas.</p>
+        <p class="small"><a href="https://dermnetnz.org/topics/stevens-johnson-syndrome-toxic-epidermal-necrolysis" target="_blank" rel="noopener noreferrer">Gambar klinikal &amp; rujukan DermNet ↗</a></p>
+      </article>
+<article data-rash-card data-rash-keywords="non blanching bintik tak pudar sepsis meningococcal dengue" class="block">
+        <h4>Petekia/purpura dengan demam</h4><p><strong>Petunjuk:</strong> Bintik merah/ungu yang tidak pudar bila ditekan. Morfologi ini ialah tanda, bukan diagnosis.</p><p><strong>Bezakan / tindakan:</strong> Jika demam bersama purpura, ruam merebak cepat atau pesakit tampak sakit, rujuk kecemasan. Pesakit yang nampak sihat dengan demam dan petekia masih perlukan penilaian segera.</p>
+        <p class="small"><a href="https://www.rch.org.au/clinicalguide/guideline_index/Petechiae_and_purpura/" target="_blank" rel="noopener noreferrer">Panduan klinikal RCH ↗</a></p>
+      </article>
+<article data-rash-card data-rash-keywords="purpura palpable punggung kaki abdomen buah pinggang" class="block">
+        <h4>Vaskulitis IgA (HSP)</h4><p><strong>Petunjuk:</strong> Purpura teraba, selalunya simetri pada kaki dan punggung, bersama sakit sendi atau abdomen.</p><p><strong>Bezakan / tindakan:</strong> Periksa BP dan urin walau tiada simptom renal. Pesakit febril atau tampak sakit perlu dinilai untuk sepsis sebelum dianggap HSP.</p>
+        <p class="small"><a href="https://dermnetnz.org/topics/henoch-schoenlein-purpura" target="_blank" rel="noopener noreferrer">Gambar klinikal &amp; rujukan DermNet ↗</a></p>
+      </article></div>
+      <details id="rashPractice"><summary>Kuiz spot diagnosis: 6 kes ringkas</summary>
+        <p class="small">Baca gambaran klinikal, kemudian tekan untuk buka jawapan.</p>
+        <details data-rash-case><summary>1. Gatal malam dan orang serumah turut gatal. Ada garis halus di celah jari.</summary><p>Skabies. Cari burrow; ruam gatal sahaja tidak spesifik.</p></details>
+<details data-rash-case><summary>2. Plak cincin dengan sisik di tepi aktif dan tengah lebih jernih.</summary><p>Tinea corporis. Jika corak atipikal atau sudah disapu steroid, pertimbangkan mikologi.</p></details>
+<details data-rash-case><summary>3. Demam dan sakit mulut; vesikel pada tapak tangan serta kaki.</summary><p>HFMD. Semak pengambilan cecair dan keadaan umum.</p></details>
+<details data-rash-case><summary>4. Papul, vesikel dan kerak serentak, paling banyak di badan.</summary><p>Varicella. Corak dermatom unilateral lebih menyokong herpes zoster.</p></details>
+<details data-rash-case><summary>5. Ubat baharu, kulit sakit, bibir terhakis dan lepuh mula timbul.</summary><p>Suspek SJS/TEN. Rujuk kecemasan segera.</p></details>
+<details data-rash-case><summary>6. Kanak-kanak demam dan lesu, tompok ungu tak pudar makin merebak.</summary><p>Kecemasan: fikir sepsis invasif. Rujuk segera; jangan tunggu ujian atau ruam bertambah.</p></details>
+      </details>
+      <p class="small"><a href="https://www.cdc.gov/measles/hcp/clinical-overview/index.html" target="_blank" rel="noopener noreferrer">CDC: campak dan pengasingan ↗</a> · <a href="https://www.moh.gov.my/images/04-penerbitan/garis-panduan-kkm/bahagian-kawalan-penyakit/Case_Definitions_for_Infectious_Diseases_in_Malaysia_4th_Edition_2026.pdf" target="_blank" rel="noopener noreferrer">KKM: definisi kes penyakit berjangkit ↗</a></p>
+    </details>
+
     <section class="tool-card">
       <div class="section-title-row">
         <div>
@@ -376,6 +489,30 @@ document.getElementById("clinicalDashboard").addEventListener("click",function(e
  if(b.dataset.panel){const p=document.getElementById(b.dataset.panel);if(p.classList.contains("hidden"))t.click();p.scrollIntoView({block:"start"});}
  else{if(t.tagName==="DETAILS")t.open=true;t.scrollIntoView({block:"center"});t.focus();}
 });
+</script>
+<script>
+(function(){
+  const field=document.getElementById("rashFilter"), control=document.getElementById("rashFilterControls");
+  const count=document.getElementById("rashFilterCount"), cards=[...document.querySelectorAll("#rashCards [data-rash-card]")];
+  const render=()=>{
+    const terms=field.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let visible=0;
+    cards.forEach(card=>{
+      const haystack=(card.dataset.rashKeywords+" "+card.textContent).toLowerCase();
+      const matches=terms.every(term=>haystack.includes(term));
+      card.hidden=!matches;
+      if(matches)visible++;
+    });
+    count.textContent=visible ? visible+" daripada "+cards.length+" corak" : "Tiada padanan. Cuba istilah lain; ini bukan penolakan diagnosis.";
+  };
+  field.addEventListener("input",render);
+  field.addEventListener("search",render);
+  render();
+  control.hidden=false;
+  const openLinkedGuide=()=>{if(location.hash==="#rashGuide")document.getElementById("rashGuide").open=true;};
+  openLinkedGuide();
+  window.addEventListener("hashchange",openLinkedGuide);
+})();
 </script>
 <script>
 document.getElementById("suggestionForm").addEventListener("submit",async function(e){
