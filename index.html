@@ -186,6 +186,10 @@
 <label style="display:grid;gap:5px;min-width:0">Height / Tinggi (cm)<input id="homeBmiHeight" type="number" inputmode="decimal" min="50" max="250" step="any" placeholder="170" style="width:100%;box-sizing:border-box"></label>
 </div>
 <p id="homeBmiResult" class="dose-answer" role="status" aria-live="polite">BMI: — kg/m²</p>
+<p id="homeBmiCategory" class="dose-answer" role="status" aria-live="polite">Category / Kategori: —</p>
+<p class="small" id="homeBmiRisk">Comorbidity risk / Risiko komorbiditi: —</p>
+<details><summary>KKM adult BMI categories / Kategori BMI dewasa KKM</summary><p class="small">Underweight &lt;18.5 · Normal 18.5–22.9 · Pre-obese 23.0–27.4 · Obese I 27.5–32.4 · Obese II 32.5–37.4 · Obese III ≥37.5 kg/m².</p><p class="small">Adults &gt;18 years only. Not a paediatric or pregnancy BMI classification. Categories use unrounded BMI.</p></details>
+<p class="small">Reference: <a href="https://www.moh.gov.my/images/04-penerbitan/penerbitan-klinikal/panduan-amalan-klinikal/CPG_Management_of_Obesity_Second_Edition_2023.pdf#page=26" target="_blank" rel="noopener noreferrer">KKM CPG Management of Obesity, 2nd Edition (2023), Table 2-1, p.24</a>.</p>
 <p class="small" id="homeBmiStop">Enter weight and height / Masukkan berat dan tinggi.</p>
 <p class="small">GDL / JPJL8A: BMI &gt;35 kg/m² = 1 STOP-BANG point. BMI alone does not determine fitness to drive.</p>
 <button type="button" class="rx-copy" id="homeBmiReset">Reset</button>
@@ -462,7 +466,7 @@
   <script src="images.js?v=3.2"></script>
   <script src="scores.js?v=3.2"></script>
   <script src="normals.js?v=3.2"></script>
-  <script src="app.js?v=20261212-amox-pcm"></script>
+  <script src="app.js?v=20261212-kkm-bmi"></script>
   <script src="npra-safety.js?v=20261205"></script>
   <script src="derm-guide.js?v=3.2"></script>
   <script>
@@ -522,11 +526,14 @@ e.preventDefault();const box=document.getElementById("suggestionText"),status=do
 </script>
 <script>
 (function(){
- const w=document.getElementById("homeBmiWeight"),h=document.getElementById("homeBmiHeight"),out=document.getElementById("homeBmiResult"),stop=document.getElementById("homeBmiStop");
+ const w=document.getElementById("homeBmiWeight"),h=document.getElementById("homeBmiHeight"),out=document.getElementById("homeBmiResult"),stop=document.getElementById("homeBmiStop"),category=document.getElementById("homeBmiCategory"),risk=document.getElementById("homeBmiRisk");
  function update(){
   const bmi=gdlBmiValue(w.valueAsNumber,h.valueAsNumber);
-  if(bmi===null){out.textContent="BMI: — kg/m²";stop.textContent="Enter valid weight (kg) and height (cm) / Masukkan berat dan tinggi yang sah.";return;}
+  if(bmi===null){out.textContent="BMI: — kg/m²";category.textContent="Category / Kategori: —";risk.textContent="Comorbidity risk / Risiko komorbiditi: —";stop.textContent="Enter valid weight (kg) and height (cm) / Masukkan berat dan tinggi yang sah.";return;}
   out.textContent="BMI: "+bmi.toFixed(2)+" kg/m²";
+  const en=adultBmiCategory(bmi),ms=adultBmiCategory(bmi,true);
+  category.textContent="Category: "+en.label+(en.label===ms.label?"":" / "+ms.label);
+  risk.textContent="Comorbidity risk: "+en.risk+" / "+ms.risk;
   stop.textContent="GDL STOP-BANG (B): "+(bmi>35+1e-10?"Yes / Ya — 1 point (BMI > 35)":"No / Tidak — 0 points (BMI ≤ 35)");
  }
  w.addEventListener("input",update);h.addEventListener("input",update);
