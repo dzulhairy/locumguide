@@ -540,3 +540,88 @@ window.LOCUM_CASES.push({
     ]
   ]
 });
+
+// Paediatric labial adhesion — reviewed 12 Dec 2026.
+window.LOCUM_CASES.push({
+  "id": "labial-adhesion",
+  "title": "Labial adhesion / labial fusion (Premarin)",
+  "category": "Paediatrics",
+  "tags": [
+    "O&G",
+    "GU"
+  ],
+  "synonyms": [
+    "labial adhesion",
+    "labial fusion",
+    "labial synechiae",
+    "Premarin",
+    "conjugated estrogen",
+    "conjugated oestrogen",
+    "labia bercantum",
+    "laluan vagina tertutup",
+    "kemaluan tertutup"
+  ],
+  "evidence": "NASPAG clinical recommendation; CHOP; Children's Colorado; StatPearls; NPRA registered strength — reviewed 12 Dec 2026. Paediatric use is off-label.",
+  "redFlags": [
+    "Acute urinary retention, painful distended bladder or systemic illness with suspected UTI: urgent hospital assessment.",
+    "Uncertain anatomy, unexplained genital bleeding, trauma or suspected congenital obstruction: prompt specialist assessment; do not attempt separation."
+  ],
+  "assessment": [
+    "Prepubertal labia minora joined in the midline by a thin membrane; distinguish from imperforate hymen, vaginal atresia and lichen sclerosus. External inspection only, with consent and appropriate chaperone.",
+    "Assess urinary stream, post-void dribbling, dysuria, recurrent UTI and vulval irritation. Urinalysis/culture if UTI suspected. Do not treat normal genital anatomy."
+  ],
+  "treatment": [
+    "Asymptomatic and voiding normally: reassurance, gentle vulval hygiene and observation; most resolve spontaneously. No routine estrogen.",
+    "Symptomatic confirmed adhesion: consider a short course of topical estrogen after discussing off-label use, contraindications and adverse effects. Review at 2 weeks; use shortest effective duration.",
+    "No forced manual separation, cutting, probing or needle puncture. Refer refractory or complicated cases to paediatric gynaecology/urology."
+  ],
+  "meds": [
+    "<strong>Premarin (conjugated estrogens) 0.625 mg/g cream:</strong> apply a very small thin film directly to the external adhesion line BD for an initial 2 weeks; reassess. Stop once separated; if needed continue under clinician review up to 6 weeks total. Do not insert into vagina or use adult vaginal applicator/dose. Paediatric indication off-label.",
+    "Check estrogen contraindications and product information. Possible transient breast budding, local pigmentation/irritation and rare spotting; stop and review if these occur.",
+    "After separation: petroleum jelly thin layer externally BD for at least 1 month; longer if recurrent, with clinician review."
+  ],
+  "prevention": [
+    "Avoid fragranced soaps, bubble baths and vigorous cleaning. Maintain gentle hygiene and manage vulvovaginitis or dermatitis. Recurrence is possible before puberty."
+  ],
+  "referral": [
+    "Refer if diagnosis uncertain, dense/scarred fusion, recurrent symptomatic adhesion, suspected lichen sclerosus or inadequate response after 4–6 weeks. Urgent referral for retention or systemic illness."
+  ],
+  "counsel": {
+    "ms": [
+      "Basuh tangan. Sapu krim Premarin sedikit sahaja pada garisan labia yang bercantum, pagi dan malam, selama 2 minggu sebelum pemeriksaan semula.",
+      "Jangan masukkan krim ke dalam vagina, jangan guna aplikator dan jangan paksa membuka lekatan. Hentikan krim apabila lekatan terbuka dan maklumkan doktor.",
+      "Selepas lekatan terbuka, sapu petroleum jelly nipis pada kawasan luar pagi dan malam. Jumpa doktor jika ada perubahan payudara, pendarahan atau iritasi; segera ke hospital jika tidak boleh kencing."
+    ],
+    "en": [
+      "Wash hands. Apply a tiny film of Premarin to the external adhesion line morning and evening for 2 weeks, then attend review.",
+      "Do not insert cream into the vagina or use an applicator; never force separation. Stop estrogen when the adhesion resolves and inform the clinician.",
+      "After separation use a thin external layer of petroleum jelly twice daily. Seek review for breast changes, bleeding or irritation; urgent care if unable to pass urine."
+    ]
+  },
+  "sources": [
+    [
+      "NPRA Malaysia — Premarin registered product strength",
+      "https://quest3plus.bpfk.gov.my/pmo2/detail.php?id=MAL19870655A&type=product"
+    ],
+    [
+      "NASPAG — Clinical recommendation: labial adhesions",
+      "https://pubmed.ncbi.nlm.nih.gov/26162697/"
+    ],
+    [
+      "CHOP — Labial adhesions",
+      "https://www.chop.edu/conditions-diseases/labial-adhesions"
+    ],
+    [
+      "Children's Colorado — Labial adhesions",
+      "https://www.childrenscolorado.org/conditions-and-advice/conditions-and-symptoms/conditions/labial-adhesion/"
+    ],
+    [
+      "StatPearls — Labial adhesions",
+      "https://www.ncbi.nlm.nih.gov/books/NBK470461/"
+    ],
+    [
+      "Treatment of labial fusion with topical estrogen therapy — maintenance emollient",
+      "https://pubmed.ncbi.nlm.nih.gov/15821849/"
+    ]
+  ]
+});
