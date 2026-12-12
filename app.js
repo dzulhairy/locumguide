@@ -343,11 +343,18 @@ function doseTool(){
     const result=giReference(tool,age,weight,conc);
     if(result){answer=result.answer;note=result.note;caution=result.caution;}
   } else if(tool==="paracetamol"){
-    const mg=Math.min(weight*15,1000);
-    answer=`${t("singleDose")}: <strong>${round(mg,1)} mg</strong> (15 mg/kg${weight*15>1000?", max 1 g":""})${liquidText(mg,conc)}`;
-    syr={drug:"paracetamol",rows:[{low:mg}],freq:t("f_pcm"),maxMg:1000,rx:{code:"4-6 hourly PRN (max 4x/day)"}};
-    note="Common paediatric reference: 15 mg/kg/dose; do not exceed 4 doses in 24 hours. Confirm age-specific/product instructions.";
-    caution="Check duplicate paracetamol-containing products and liver disease/overdose risk.";
+    note='Weight-based oral dosing: <a href="https://www.moh.gov.my/images/04-penerbitan/penerbitan-klinikal/perkhidmatan-pembedahan/8_May_2024_-_FINAL_ARTWORK_-_PAIN_MANAGEMENT_HANDBOOK_Third_Edition_MOH_PDF_compressed.pdf#page=158" target="_blank" rel="noopener noreferrer">KKM Pain Management Handbook, Table 10.3</a>. This routine calculator applies a conservative limit of four doses per 24 hours.';
+    if(age<0.25||age>=13){
+      answer="No routine child syrup dose generated for this age. Confirm age-specific guidance.";
+      caution="Fever ≥38°C in an infant under 3 months needs urgent assessment. Do not extrapolate this calculator to neonates or adolescents.";
+    } else if(Number.isFinite(conc)&&conc!==120&&conc!==250){
+      answer="This calculator supports 120 mg/5 mL or 250 mg/5 mL only. Recheck the bottle strength.";
+    } else {
+      const mg=Math.min(weight*15,1000);
+      const strengths=Number.isFinite(conc)?[conc]:[120,250];
+      answer=`<strong>${round(mg,2)} mg per dose orally</strong> (15 mg/kg by weight, max 1,000 mg per dose). Age is only a safety check.<ul>${strengths.map(s=>`<li>${s} mg/5 mL: <strong>${Math.floor((mg*5/s+1e-9)*100)/100} mL per dose</strong></li>`).join("")}</ul>Every 4–6 hours as needed. Maximum 4 doses and ${round(mg*4,2)} mg from all sources in 24 hours.`;
+      caution="Confirm the bottle strength and check its age restrictions. Use an oral syringe and verify measurable rounding without exceeding the dose. Check for other paracetamol products, liver disease, malnutrition or other factors that may require a lower limit.";
+    }
   } else if(tool==="paracetamol-dengue"){
     const mg=Math.min(weight*10,1000);
     answer=`${t("dengue")} — ${t("singleDose")}: <strong>${round(mg,1)} mg</strong> (10 mg/kg)${liquidText(mg,conc)}`;
@@ -437,15 +444,24 @@ function doseTool(){
       answer=weight===6 ? `At exactly 6 kg the printed bands overlap: up to 6 kg: ${range(25,50)}; 6–8 kg: ${range(50,100)}.` : `At exactly 8 kg the printed bands overlap: 6–8 kg: ${range(50,100)}; 8–20 kg: ${range(weight*6.7,weight*13.3)}.`;
       answer+=" Confirm the appropriate band and indication with the product insert/prescriber; no automatic selection.";
     } else {
-      answer=range(band[0],band[1])+" every 8 hours (TDS) — manufacturer label reference only.";
+      answer=range(band[0],band[1])+" every 8 hours (TDS) — manufacturer label reference only; not the NAG AOM/CAP or GAS regimen.";
     }
     note="Source: clinician-supplied photograph of Xepa bottle label (10 Dec 2026), strength 125 mg/5 mL as identified by clinician. Printed label: up to 6 kg 25–50 mg; 6–8 kg 50–100 mg; 8–20 kg 6.7–13.3 mg/kg/dose; above 20 kg and adults 250–500 mg, 8 hourly. Shake well before each dose. After reconstitution store in a cool, dry place below 25°C; use within 5 days. This is the storage period, not a fixed treatment duration.";
     caution="Product-label arithmetic only; not an indication-specific prescription. Verify actual bottle strength and full PI, age, allergy, renal function, bacterial diagnosis, dose and duration. For AOM/CAP or GAS use the appropriate diagnosis-linked regimen rather than this lower label range. Do not use in penicillin hypersensitivity. No prescription copying.";
   } else if(tool==="amoxicillin-high"){
-    const mg=Math.min(weight*45,1000); answer=`BID high-dose reference: <strong>${round(mg,1)} mg per dose</strong>${liquidText(mg,conc)} every 12 hours.`;
-    syr={drug:"amoxicillin",rows:[{low:mg}],freq:t("f_bd"),maxMg:1000,rx:{code:"BD"}};
-    note="Malaysia NAG: high-dose amoxicillin 80–90 mg/kg/day in 2–3 divided doses for selected paediatric AOM/CAP; this calculator uses 90 mg/kg/day divided twice daily, max 1 g/dose.";
-    caution="Check penicillin allergy, renal function, diagnosis and duration. This is not a generic antibiotic calculator.";
+    note='KKM NAG: <a href="https://sites.google.com/moh.gov.my/nag/contents/section-b-paediatrics/b9-otorhinolaryngology-infections" target="_blank" rel="noopener noreferrer">B9 (AOM)</a> and <a href="https://sites.google.com/moh.gov.my/nag/contents/section-b-paediatrics/b10-respiratory-infections" target="_blank" rel="noopener noreferrer">B10 (outpatient CAP)</a>. High-dose oral amoxicillin, when indicated: 80–90 mg/kg/day in 2 or 3 divided doses, max 1 g/dose. CAP max 3 g/day; verify duration, dose and diagnosis in the relevant pathway.';
+    if(age<0.5||age>=18){
+      answer="No automatic AOM/CAP dose for this age. Review the age-specific guideline.";
+      caution="Suspected AOM in an infant under 6 months needs same-day assessment. For CAP at age 3–5 months, review NAG B10 and assess individually.";
+    } else if(Number.isFinite(conc)&&conc!==125&&conc!==250){
+      answer="Verify the bottle: supported strengths are plain amoxicillin 125 or 250 mg per 5 mL.";
+    } else {
+      const tds=Math.min(weight*30,1000), bd=Math.min(weight*45,1000);
+      const strengths=Number.isFinite(conc)?[conc]:[125,250];
+      const schedule=(mg,label)=>`<li><strong>${label}: ${round(mg,2)} mg/dose</strong> (${strengths.map(s=>`${Math.floor((mg*5/s+1e-9)*100)/100} mL at ${s} mg/5 mL`).join("; ")})</li>`;
+      answer=`High-dose weight-based reference (90 mg/kg/day before caps). <strong>Choose one schedule only.</strong><ul>${schedule(tds,"TDS / every 8 hours")}${schedule(bd,"BD / every 12 hours")}</ul>`;
+      caution="Do not use the TDS volume on a BD schedule or vice versa. Confirm indication, actual bottle strength, penicillin allergy and renal function. These are not GAS pharyngitis doses.";
+    }
   } else if(tool==="coamox14"){
     // NAG: 80–90 mg/kg/day amoxicillin component in 2 doses. Max 3 g/day for AOM (C2, B9); 2 g/day for UTI (B13) and preseptal cellulitis (B7).
     const aom=Math.min(weight*90,3000)/2, other=Math.min(weight*90,2000)/2;
