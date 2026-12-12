@@ -158,3 +158,17 @@ test('actual dose output separates amoxicillin schedules and uses weight for PCM
  assert.match(run('paracetamol',0.16,5,120),/urgent assessment/);
  assert.match(run('paracetamol',2,10,125),/Recheck the bottle/);
 });
+
+test('baby ear guide embeds only age-verified local photographs, with a diagram for perforation',()=>{
+ const page=fs.readFileSync('index.html','utf8');
+ const start=page.indexOf('id="babyEarGuide"'),end=page.indexOf('</section>',start);
+ assert.ok(start>=0&&end>start);
+ const section=page.slice(start,end);
+ const sources=[...section.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g)].map(m=>m[1]);
+ const images=[...new Set(sources.filter(s=>s.endsWith('.jpg'))) ].sort();
+ assert.deepEqual(images,['aom','cerumen','neonatal-otorrhoea','ome'].map(s=>'images/paeds-ear/'+s+'.jpg'));
+ assert.ok(sources.includes('images/derm/baby-ear-perforation.svg'));
+ assert.ok(sources.every(s=>s.startsWith('images/paeds-ear/')||s.startsWith('images/derm/')));
+ assert.doesNotMatch(section,/data-remote-photo|onerror=|perforated-aom\.jpg/);
+ assert.doesNotMatch(fs.readFileSync('sw.js','utf8'),/perforated-aom\.jpg/);
+});
