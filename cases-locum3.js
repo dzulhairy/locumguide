@@ -471,3 +471,72 @@ window.LOCUM_CASES.push({
     ]
   ]
 });
+
+// Lactation suppression — Malaysia-specific prescribing reference.
+window.LOCUM_CASES = window.LOCUM_CASES || [];
+window.LOCUM_CASES.push({
+  "id": "lactation-suppression",
+  "title": "Lactation suppression (ubat berhenti susu / cabergoline)",
+  "category": "O&G",
+  "tags": [],
+  "synonyms": [
+    "cabergoline",
+    "Dostinex",
+    "stop susu",
+    "berhenti susu",
+    "hentikan susu badan",
+    "weaning",
+    "lactation suppression",
+    "inhibition of lactation",
+    "bromocriptine"
+  ],
+  "evidence": "FUKKM A* / Malaysia NPRA product information / SmPC — reviewed 12 Dec 2026",
+  "redFlags": [
+    "Severe or persistent headache, visual symptoms, chest pain, dyspnoea, seizure, focal neurological deficit or acute psychiatric symptoms: urgent emergency assessment; withhold further cabergoline.",
+    "Postpartum hypertension / suspected pre-eclampsia, fever with focal breast erythema or suspected abscess: assess promptly; do not treat solely with lactation suppression."
+  ],
+  "assessment": [
+    "Confirm informed decision and reason for stopping breastfeeding, postpartum timing, established milk supply, infant feeding plan and alternative feeding arrangements. Gradual weaning is preferred for routine cessation.",
+    "Check BP, pregnancy possibility, history of hypertensive disorders of pregnancy, cardiac disease/valvulopathy, fibrosis, serious psychiatric illness including puerperal psychosis, hepatic disease, ergot allergy and current medication.",
+    "Avoid in uncontrolled hypertension, pre-eclampsia or postpartum hypertension, ergot hypersensitivity or history of pulmonary/pericardial/retroperitoneal fibrosis. Avoid in puerperal psychosis or known significant valvular disease without specialist review. Seek specialist advice for significant cardiovascular, renal or hepatic disease."
+  ],
+  "treatment": [
+    "Gradually reduce feeds or pumping, express only enough to relieve discomfort, use supportive non-constricting bra, cold compresses and suitable analgesia. Do not restrict fluids or tightly bind breasts.",
+    "Consider cabergoline only after individual risk–benefit assessment and counselling. Malaysian FUKKM lists it as category A* (observe local prescribing privileges and referral pathway). US FDA labeling advises against postpartum physiological lactation suppression due to serious adverse event concerns; local approved indications differ.",
+    "Monitor BP at baseline and after dosing, especially over the first few days. Advise slow position changes, avoid driving if dizzy or drowsy; arrange follow-up if milk production persists. Do not repeat course automatically."
+  ],
+  "meds": [
+    "<strong>Inhibition on first postpartum day:</strong> Cabergoline 0.5 mg tablets, 1 mg PO once (2 tablets), with food. Dispense 2 tablets.",
+    "<strong>Established lactation:</strong> Cabergoline 0.5 mg tablets, 0.25 mg PO every 12 hours for 2 days (half tablet per dose, 4 doses, total 1 mg). Dispense 2 tablets; confirm product can be halved. Take with food. Do not exceed 0.25 mg per individual dose in this indication.",
+    "Common adverse effects: nausea, dizziness, headache, somnolence, postural hypotension. Rare serious postpartum cardiovascular, neurological and psychiatric reactions may occur.",
+    "Check interactions: avoid dopamine antagonists (e.g. metoclopramide and antipsychotics), macrolides (e.g. erythromycin) and other ergot drugs; review concomitant BP-lowering drugs. Do not use bromocriptine routinely for physiological lactation suppression."
+  ],
+  "prevention": [
+    "Counsel on adequate infant feeding and gradual weaning. Assess breast pain, engorgement or fever; seek care for worsening symptoms. Avoid pregnancy for at least one month following cabergoline per product information; discuss contraception."
+  ],
+  "referral": [
+    "Refer to O&G or appropriate specialist for high-risk postpartum patients, contraindications, unclear indication or persistent symptoms. Urgent emergency evaluation for severe headache, visual disturbance, chest pain, seizures, focal deficits or acute psychiatric symptoms."
+  ],
+  "sources": [
+    [
+      "FUKKM — Cabergoline 0.5 mg",
+      "https://pharmacy.moh.gov.my/en/apps/fukkm?page=7"
+    ],
+    [
+      "NPRA Malaysia — Dostinex prescribing information",
+      "https://quest3plus.bpfk.gov.my/front-end/attachment/286/pharma/210501/V_22602_20180928_072816_D3.pdf"
+    ],
+    [
+      "Dostinex SmPC — dosing and safety",
+      "https://www.medicines.org.uk/emc/product/1691/smpc"
+    ],
+    [
+      "MSF — Cabergoline oral",
+      "https://medicalguidelines.msf.org/en/viewport/EssDr/english/cabergoline-oral-16685428.html"
+    ],
+    [
+      "US FDA 2025 label — postpartum safety limitation",
+      "https://labeling.pfizer.com/ShowLabeling.aspx?id=1776"
+    ]
+  ]
+});
