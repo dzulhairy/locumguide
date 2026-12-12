@@ -192,3 +192,13 @@ test('rash spot guide keeps referral red flags outside the filter and opens from
  field.value='unknown';listeners.input();assert.match(count.textContent,/Tiada padanan/);
  field.value='';listeners.input();assert.deepEqual(cards.map(c=>c.hidden),[false,false]);
 });
+
+test('each rash spot card includes practical management and emergencies remain escalations',()=>{
+ const html=fs.readFileSync('index.html','utf8');
+ const cards=[...html.matchAll(/<article data-rash-card\b[^>]*>([\s\S]*?)<\/article>/g)].map(m=>m[1]);
+ assert.equal(cards.length,18);
+ cards.forEach(c=>assert.equal((c.match(/data-rash-management/g)||[]).length,1));
+ assert.match(cards.find(c=>c.includes('<h4>SJS/TEN</h4>')),/data-rash-management[^]*Hentikan ubat disyaki dan rujuk kecemasan/);
+ assert.match(cards.find(c=>c.includes('<h4>Urtikaria</h4>')),/adrenalin IM/);
+ assert.match(cards.find(c=>c.includes('<h4>Impetigo</h4>')),/b11-skin-soft-tissue-infections/);
+});
