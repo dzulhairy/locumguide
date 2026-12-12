@@ -172,3 +172,23 @@ test('baby ear guide embeds only age-verified local photographs, with a diagram 
  assert.doesNotMatch(section,/data-remote-photo|onerror=|perforated-aom\.jpg/);
  assert.doesNotMatch(fs.readFileSync('sw.js','utf8'),/perforated-aom\.jpg/);
 });
+
+test('rash spot guide keeps referral red flags outside the filter and opens from the dashboard',()=>{
+ const html=fs.readFileSync('index.html','utf8');
+ assert.match(html,/<button[^>]+data-target="rashGuide"[^>]*>/);
+ assert.match(html,/<details[^>]+id="rashGuide"[^>]+tabindex="-1"/);
+ assert.ok(html.indexOf('id="rashRedFlags"')<html.indexOf('id="rashCards"'));
+ assert.equal((html.match(/<article data-rash-card /g)||[]).length,18);
+ assert.equal((html.match(/<details data-rash-case>/g)||[]).length,6);
+ const script=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).find(s=>s.includes('const field=document.getElementById("rashFilter")'));
+ const listeners={};
+ const field={value:'',addEventListener(type,fn){listeners[type]=fn;}}, count={}, control={hidden:true}, guide={open:false};
+ const cards=[{dataset:{rashKeywords:'gatal malam'},textContent:'Skabies'},{dataset:{rashKeywords:'vesikel'},textContent:'HFMD'}];
+ const context={document:{getElementById:id=>({rashFilter:field,rashFilterCount:count,rashFilterControls:control,rashGuide:guide}[id]),querySelectorAll:()=>cards},location:{hash:'#rashGuide'},window:{addEventListener(){}}};
+ vm.runInNewContext(script,context);
+ assert.equal(guide.open,true);
+ assert.equal(control.hidden,false);
+ field.value=' GATAL malam ';listeners.input();assert.deepEqual(cards.map(c=>c.hidden),[false,true]);
+ field.value='unknown';listeners.input();assert.match(count.textContent,/Tiada padanan/);
+ field.value='';listeners.input();assert.deepEqual(cards.map(c=>c.hidden),[false,false]);
+});
