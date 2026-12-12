@@ -52,6 +52,7 @@
     <details><summary>Emergency references / Rujukan kecemasan</summary>
 <p class="small">Use existing clinical cards; do not delay emergency assessment or escalation.</p>
 <div class="dash-grid">
+<button type="button" data-target="infantSuspectedSepsis">Suspected sepsis in infants</button>
 <button type="button" data-query="anaphylaxis">Anaphylaxis</button>
 <button type="button" data-query="chest pain">Chest pain</button>
 <button type="button" data-query="seizure">Seizure</button>
@@ -235,7 +236,26 @@
 <button type="button" class="rx-copy" id="frsReset">Reset</button>
 <p><a href="https://www.framinghamheartstudy.org/fhs-for-researchers/fhs-risk-functions/cardiovascular-disease-10-year-risk/" target="_blank" rel="noopener noreferrer">Original equation</a> · <a href="https://www.moh.gov.my/images/04-penerbitan/penerbitan-klinikal/panduan-amalan-klinikal/e-CPG_on_Dyslipidaemia_2023_6th_Ed.pdf" target="_blank" rel="noopener noreferrer">Malaysia CPG 2023</a></p>
 </section>
-<section class="tool-card" id="babyEarGuide" tabindex="-1"><p class="section-kicker">Paediatrics / ENT</p><h2>Baby Ear Infection — Otoscopy &amp; Treatment</h2><p><strong>Visual reference:</strong> Clinical photographs are from age-documented neonatal or paediatric cases. Ages are shown; examples from older children are not infant photographs. Perforated AOM is shown as a labelled educational illustration, not a patient photo. Colour alone is not diagnostic.</p><p><a href="https://www.rch.org.au/clinicalguide/guideline_index/acute_otitis_media/" target="_blank" rel="noopener noreferrer">Paediatric otoscopy reference — RCH</a> · <a href="https://www.pediatrics.wisc.edu/education/acute-otitis-media/patient-evaluation/" target="_blank" rel="noopener noreferrer">Paediatric otoscopy atlas — UW–Madison</a></p><button type="button" class="rx-copy" id="earDischargeJump">Ear Discharge / Otorrhoea</button><p role="alert" style="border-left:4px solid #b42318;padding:10px"><strong>Urgent:</strong> infant &lt;3 months with temperature ≥38°C, hypothermia, poor feeding, lethargy, respiratory distress or poor perfusion: emergency paediatric assessment. Suspected AOM in infants &lt;6 months requires same-day review. Do not attribute fever solely to ear infection.</p><p>Check age, feeding, hydration, vitals, pinna, tragus, mastoid, canal and both tympanic membranes. Ear pulling alone does not establish infection. Use appropriate age-specific analgesia; avoid routine ibuprofen in young infants and do not delay referral.</p><div id="babyEarAntibioticDrops" class="block" aria-labelledby="babyEarAntibioticTitle">
+<section class="tool-card" id="infantSuspectedSepsis" tabindex="-1" aria-labelledby="infantSepsisTitle">
+  <p class="section-kicker">Paediatrics · Emergency referral</p>
+  <h2 id="infantSepsisTitle">Suspected sepsis in infants / Disyaki sepsis bayi</h2>
+  <p class="redflags" role="note"><strong>Rujuk ke Jabatan Kecemasan sekarang</strong> jika bayi <strong>&lt;3 bulan dengan suhu ≥38°C</strong>, walaupun nampak sihat, atau bayi dengan kemungkinan jangkitan dan tanda bahaya di bawah. Ini panduan rujukan, bukan alat diagnosis.</p>
+  <div class="block"><h3>Tanda bahaya: jangan tunggu demam atau hipotensi</h3>
+    <ul>
+      <li>Sukar dikejutkan, respons berkurang, terlalu lembik atau sawan.</li>
+      <li>Apnea, merintih ketika bernafas, sesak nafas ketara atau bibir kebiruan.</li>
+      <li>Kulit pucat/berbelang, perfusi lemah, capillary refill ≥3 saat, atau ruam yang tidak pudar bila ditekan.</li>
+      <li>Suhu &lt;36°C dengan kemungkinan jangkitan, enggan menyusu, atau lampin basah jauh berkurang. Nilai segera jika bayi makin tidak sihat, walaupun suhu normal.</li>
+    </ul>
+    <p><strong>Telefon 999 di Malaysia</strong> jika bayi tidak responsif, kebiruan, mengalami apnea, sawan yang sedang berlaku, atau sukar bernafas dengan ketara. Jika di klinik, maklumkan hospital penerima dan ikut protokol stabilisasi setempat tanpa melambatkan pemindahan.</p>
+  </div>
+  <div class="block"><h3>Jika tiada tanda bahaya</h3>
+    <p><strong>Umur 3–6 bulan dengan suhu ≥39°C:</strong> penilaian segera pada hari yang sama. Jika ada tanda bahaya atau sepsis disyaki, rujuk kecemasan sekarang tanpa mengira suhu.</p>
+    <p><strong>Lelehan telinga pada bayi &lt;6 bulan:</strong> jika nampak sihat tanpa tanda bahaya, periksa pada hari yang sama. Lelehan sahaja tidak bermakna sepsis, tetapi jangan anggap otitis menerangkan demam pada bayi kecil.</p>
+  </div>
+  <p class="small">Rujukan: <a href="https://www.moh.gov.my/images/04-penerbitan/penerbitan-klinikal/perkhidmatan-OG-dan-pediatrik/pediatrik/FA_-_Paediatric_Protocols_5th_Edition_MOH_PDF_1-compressed.pdf#page=134" target="_blank" rel="noopener noreferrer">KKM Paediatric Protocols, edisi ke-5, Bab 19</a> · <a href="https://www.nice.org.uk/guidance/ng254/chapter/Evaluating-risk-level" target="_blank" rel="noopener noreferrer">NICE NG254 — risiko sepsis</a> · <a href="https://www.rch.org.au/clinicalguide/guideline_index/febrile_child/" target="_blank" rel="noopener noreferrer">RCH — bayi demam</a></p>
+</section>
+<section class="tool-card" id="babyEarGuide" tabindex="-1"><p class="section-kicker">Paediatrics / ENT</p><h2>Baby Ear Infection — Otoscopy &amp; Treatment</h2><p><strong>Visual reference:</strong> Clinical photographs are from age-documented neonatal or paediatric cases. Ages are shown; examples from older children are not infant photographs. Perforated AOM is shown as a labelled educational illustration, not a patient photo. Colour alone is not diagnostic.</p><p><a href="https://www.rch.org.au/clinicalguide/guideline_index/acute_otitis_media/" target="_blank" rel="noopener noreferrer">Paediatric otoscopy reference — RCH</a> · <a href="https://www.pediatrics.wisc.edu/education/acute-otitis-media/patient-evaluation/" target="_blank" rel="noopener noreferrer">Paediatric otoscopy atlas — UW–Madison</a></p><button type="button" class="rx-copy" id="earDischargeJump">Ear Discharge / Otorrhoea</button><p role="alert" style="border-left:4px solid #b42318;padding:10px"><strong>Urgent:</strong> infant &lt;3 months with temperature ≥38°C, hypothermia, poor feeding, lethargy, respiratory distress or poor perfusion: emergency paediatric assessment. Suspected AOM in infants &lt;6 months requires same-day review. Do not attribute fever solely to ear infection. <a href="#infantSuspectedSepsis">Infant sepsis: when to refer</a>.</p><p>Check age, feeding, hydration, vitals, pinna, tragus, mastoid, canal and both tympanic membranes. Ear pulling alone does not establish infection. Use appropriate age-specific analgesia; avoid routine ibuprofen in young infants and do not delay referral.</p><div id="babyEarAntibioticDrops" class="block" aria-labelledby="babyEarAntibioticTitle">
 <h3 id="babyEarAntibioticTitle">Antibiotic ear drops in babies and children / Titis telinga antibiotik</h3>
 <p><strong>Ear discharge alone is not an indication.</strong> Examine the ear canal and tympanic membrane (TM); distinguish acute otitis externa, acute otitis media with spontaneous perforation, and drainage through a tympanostomy tube.</p>
 <ul>
