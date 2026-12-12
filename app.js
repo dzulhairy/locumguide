@@ -121,6 +121,19 @@ function gdlBmiValue(weight,height){
   if(!Number.isFinite(weight)||!Number.isFinite(height)||weight<=0||height<=0||weight>500||height>250||height<50) return null;
   return weight/((height/100)**2);
 }
+function adultBmiCategory(bmi,ms=false){
+  if(!Number.isFinite(bmi)||bmi<=0)return null;
+  const rows=[
+    [18.5,"Underweight","Kurang berat badan","Low; other clinical risks increased","Rendah; risiko masalah klinikal lain meningkat"],
+    [23,"Normal","Normal","Optimal","Optimum"],
+    [27.5,"Pre-obese (Overweight)","Pra-obes (Berlebihan berat badan)","Increased","Meningkat"],
+    [32.5,"Obese Class I","Obes Kelas I","High","Tinggi"],
+    [37.5,"Obese Class II","Obes Kelas II","Very high","Sangat tinggi"],
+    [Infinity,"Obese Class III","Obes Kelas III","Extremely high","Amat tinggi"]
+  ];
+  const row=rows.find(r=>bmi<r[0]);
+  return {label:row[ms?2:1],risk:row[ms?4:3]};
+}
 function gdlBmiBlock(c){
   if(c.id!=="gdl-medical-checkup") return "";
   const ms=getLang()==="ms";
@@ -130,16 +143,20 @@ function gdlBmiBlock(c){
       <label style="display:grid;gap:5px;min-width:0">${ms?"Tinggi (cm)":"Height (cm)"}<input style="width:100%;box-sizing:border-box" type="number" id="gdlBmiHeight" inputmode="decimal" min="50" max="250" step="any" placeholder="170"></label>
     </div>
     <p class="dose-answer" id="gdlBmiResult" role="status" aria-live="polite">BMI: — kg/m²</p>
+    <p id="gdlBmiCategory" role="status" aria-live="polite" class="small">—</p>
+    <p class="small"><a href="https://www.moh.gov.my/images/04-penerbitan/penerbitan-klinikal/panduan-amalan-klinikal/CPG_Management_of_Obesity_Second_Edition_2023.pdf#page=26" target="_blank" rel="noopener noreferrer">KKM CPG Obesity 2023, Table 2-1</a> · ${ms?"Dewasa >18 tahun sahaja; kategori menggunakan BMI sebelum pembundaran.":"Adults >18 years only; category uses unrounded BMI."}</p>
     <p id="gdlBmiStop" class="small">${ms?"Masukkan berat dan tinggi.":"Enter weight and height."}</p>
     <p class="small">${ms?"JPJL8A: BMI melebihi 35 kg/m² = 1 mata STOP-BANG. BMI sahaja tidak menentukan kelayakan memandu.":"JPJL8A: BMI greater than 35 kg/m² = 1 STOP-BANG point. BMI alone does not determine fitness to drive."}</p>
     <button type="button" class="rx-copy" id="gdlBmiReset">Reset</button>
   </section>`;
 }
 function refreshGdlBmi(){
-  const w=document.getElementById("gdlBmiWeight"),h=document.getElementById("gdlBmiHeight"),out=document.getElementById("gdlBmiResult"),stop=document.getElementById("gdlBmiStop");
-  if(!w||!h||!out||!stop) return;
+  const w=document.getElementById("gdlBmiWeight"),h=document.getElementById("gdlBmiHeight"),out=document.getElementById("gdlBmiResult"),stop=document.getElementById("gdlBmiStop"),category=document.getElementById("gdlBmiCategory");
+  if(!w||!h||!out||!stop||!category) return;
   const ms=getLang()==="ms", bmi=gdlBmiValue(w.valueAsNumber,h.valueAsNumber);
-  if(bmi===null){out.textContent="BMI: — kg/m²";stop.textContent=ms?"Masukkan berat dan tinggi yang sah (kg, cm).":"Enter valid weight and height (kg, cm).";return;}
+  if(bmi===null){out.textContent="BMI: — kg/m²";category.textContent="—";stop.textContent=ms?"Masukkan berat dan tinggi yang sah (kg, cm).":"Enter valid weight and height (kg, cm).";return;}
+  const classification=adultBmiCategory(bmi,ms);
+  category.textContent=classification.label+" | "+(ms?"Risiko komorbiditi: ":"Comorbidity risk: ")+classification.risk;
   const high=bmi>35+1e-10;
   out.textContent="BMI: "+bmi.toFixed(2)+" kg/m²";
   stop.textContent="STOP-BANG (B): "+(high?(ms?"Ya — 1 mata":"Yes — 1 point"):(ms?"Tidak — 0 mata":"No — 0 points"))+" | "+(high?"BMI > 35":"BMI ≤ 35");
