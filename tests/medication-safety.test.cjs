@@ -11,8 +11,9 @@ test('actual safety guard rejects invalid inputs and suspended tools',()=>{const
 
 
 test('dose-specific arithmetic boundaries in actual calculator branches (not clinical approval)',()=>{
- const evaluate=(id,body,weight)=>{const start=src.indexOf('if(tool==="'+id+'"){');assert.ok(start>=0);const tail=src.slice(start);const m=tail.match(body);assert.ok(m,'formula missing: '+id);return vm.runInNewContext(m[1],{weight,Math});};
- for(const [w,expected] of [[10,450],[22,990],[23,1000],[40,1000]])assert.equal(evaluate('amoxicillin-high',/const mg=([^;]+);/,w),expected);
+ const evaluate=(id,body,weight)=>{const start=src.indexOf('if(tool==="'+id+'"){');assert.ok(start>=0);const next=src.indexOf('} else if(tool===',start+1);const tail=src.slice(start,next<0?undefined:next);const m=tail.match(body);assert.ok(m,'formula missing: '+id);return vm.runInNewContext(m[1],{weight,Math});};
+ for(const [w,expected] of [[10,450],[22,990],[23,1000],[40,1000]])assert.equal(evaluate('amoxicillin-high',/, bd=([^;]+);/,w),expected);
+ for(const [w,expected] of [[10,300],[33,990],[34,1000],[40,1000]])assert.equal(evaluate('amoxicillin-high',/const tds=(Math\.min\(weight\*30,1000\)), bd=/,w),expected);
  for(const [w,expected] of [[10,150],[70,1000]])assert.equal(evaluate('paracetamol',/const mg=([^;]+);/,w),expected);
  for(const [w,expected] of [[10,100],[110,1000]])assert.equal(evaluate('paracetamol-dengue',/const mg=([^;]+);/,w),expected);
  for(const [w,expected] of [[10,100],[40,400],[50,500],[60,500]])assert.equal(evaluate('azithro5',/const d1=(Math\.min\(weight\*10,500\)), d25=/,w),expected);
@@ -135,4 +136,25 @@ test('amoxicillin 125 mg/5 mL label: fixed strength, bands, overlaps and young i
  assert.match(run(1,8),/overlap/);
  assert.match(run(0.16,5),/under 3 months/);
  assert.match(run(3,15,250),/fixed to 125/);
+});
+
+test('actual dose output separates amoxicillin schedules and uses weight for PCM',()=>{
+ const body=src.slice(src.indexOf('function doseTool(){'),src.indexOf('els.search.addEventListener("input"'));
+ const run=(tool,age,weight,conc='')=>{
+   const el=(value)=>({value:String(value),validity:{},classList:{remove(){},add(){}}});
+   const els={age:el(age),weight:el(weight),concentration:el(conc),dehydration:el(''),dose:el(''),doseSelect:{value:tool,options:[{text:tool}],selectedIndex:0}};
+   vm.runInNewContext(body+';doseTool();',{els,t:k=>k,round:(x,n)=>Math.round(x*10**n)/10**n});
+   return els.dose.innerHTML;
+ };
+ const high=run('amoxicillin-high',2,10,125);
+ assert.match(high,/TDS \/ every 8 hours: 300 mg\/dose.*12 mL at 125/);
+ assert.match(high,/BD \/ every 12 hours: 450 mg\/dose.*18 mL at 125/);
+ assert.match(high,/Choose one schedule only/);
+ assert.match(run('amoxicillin-high',0.4,6,125),/No automatic/);
+ const pcm=run('paracetamol',2,10);
+ assert.match(pcm,/150 mg per dose.*6\.25 mL per dose.*3 mL per dose.*600 mg/);
+ assert.match(run('paracetamol',8,10,250),/150 mg per dose/);
+ assert.doesNotMatch(run('paracetamol',8,10,250),/6\.25 mL/);
+ assert.match(run('paracetamol',0.16,5,120),/urgent assessment/);
+ assert.match(run('paracetamol',2,10,125),/Recheck the bottle/);
 });
