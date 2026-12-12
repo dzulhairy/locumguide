@@ -192,7 +192,7 @@ const AGE={
   "hyperglycaemic-crisis":"A","copd-exacerbation":"A","herpes-simplex-skin":"A","dental-abscess":"A",
   "aeba-paediatric":"C","measles":"B","dengue-paeds":"C","hfmd":"C","croup":"C","bronchiolitis":"C","febrile-seizure":"C","uti-paeds":"C","otorrhoea-child":"C","neonatal-conjunctivitis":"C","dacryocystitis":"A"
 };
-const ageOf=c=>AGE[c.id]||"B";
+const ageOf=c=>c.id==="labial-adhesion"?"C":(AGE[c.id]||"B");
 let openId=null;
 function row(c){
   const ag=ageOf(c), badge=ag==="A"?t("adultShort"):ag==="C"?t("childShort"):t("bothShort");
