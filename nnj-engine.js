@@ -34,7 +34,7 @@ if(loss>=7-1e-9)actions.push("Weight loss ≥7% — feeding, hydration and furth
 }
 const b=valid(d.bili,0,1000)?d.bili:null;
 if(b===null||!["umol","mg"].includes(d.unit)||!["TSB","TcB"].includes(d.method))warnings.push("Enter bilirubin, measurement method and units.");
-const v=b===null?null:(d.unit==="mg"?b*17.1:b);
+const v=b===null||!["umol","mg"].includes(d.unit)?null:(d.unit==="mg"?b*17.1:b);
 let risk=d.risk;if(d.g6pd==="yes")risk="yes";
 if(!["yes","no"].includes(risk))warnings.push("Neurotoxicity risk not confirmed — do not select low-risk chart.");
 const ref=reference(age,ga,risk);
