@@ -48,6 +48,7 @@
     <button id="normToggle" class="dose-toggle secondary" type="button" aria-expanded="false" aria-controls="normTools">🩺 Normal values</button>
     <button type="button" class="dose-toggle secondary" data-target="rashGuide" aria-controls="rashGuide">Jenis Ruam &amp; Spot Diagnosis</button>
     <button id="scoreToggle" class="dose-toggle secondary" type="button" aria-expanded="false" aria-controls="scoreTools">📊 Scores &amp; CrCl</button>
+    <a class="dose-toggle secondary" href="#myHajjPreview" onclick="document.getElementById('myHajjPreview').open=true">MyHajj Screening Malaysia (preview)</a>
   </div>
   <div class="workspace-details">
     <details><summary>Emergency references / Rujukan kecemasan</summary>
@@ -71,6 +72,7 @@
 </details>
   </div>
 </section>
+<details class="tool-card" id="myHajjPreview"><summary><strong>MyHajj Screening Malaysia — preview 1447H/2026M</strong></summary><div id="myHajjModule"></div></details>
 <section id="npraSafety" class="tool-card hidden" aria-label="NPRA drug safety">
 <p class="section-kicker">Malaysia · Regulatory and clinical reference</p>
 <div class="section-title-row"><h2>NPRA Drug Safety &amp; Regulatory Checker</h2><button id="npraSafetyClose" class="lang-toggle" type="button" aria-label="Close NPRA drug safety checker">✕ Close</button></div>
@@ -621,5 +623,7 @@ ids.forEach(id=>el(id).addEventListener("input",update));el("frsReset").addEvent
 })();
 </script>
 <script>document.getElementById("earDischargeJump").addEventListener("click",()=>{const p=document.getElementById("earDischargeGuide");p.open=true;p.scrollIntoView({behavior:"smooth",block:"start"});});</script>
+  <script src="myhajj-engine.js?v=ed11-preview"></script>
+  <script src="myhajj-ui.js?v=ed11-preview"></script>
 </body>
 </html>
