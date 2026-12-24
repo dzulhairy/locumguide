@@ -1,5 +1,5 @@
 # MyHajj Screening Malaysia — validation register (24 Dec 2026)
-Status: draft, no production release; 1448H/2027M NOT verified. Source transcription and software logic tests are not clinical validation by a credentialed Hajj examiner.
+Status: public educational preview only (requested 24 Dec 2026); 1448H/2027M NOT verified. Source transcription and software logic tests are not clinical validation by a credentialed Hajj examiner.
 ## Primary sources
 - KKM/TH Edition 11 1447H/2026M, 64 pages: https://drive.google.com/file/d/1hXYNWU5tecMl2nfE3VmjiGucZgnYq_Ff/view (accessed via JKNS https://sites.google.com/moh.gov.my/hajijkns1447h2026muntukpeserta/home).
 - KKM public landing page marked Edition 11, updated 20 Aug 2026, links to Edition 10 at audit; DO NOT use that download as Edition 11.
@@ -20,4 +20,4 @@ Status: draft, no production release; 1448H/2027M NOT verified. Source transcrip
 ## Test
 node tests/myhajj.test.cjs (74 assertions passed in local Node; syntax checks of both scripts passed). Tests cover numeric edges, missing/invalid values, fail/referral precedence and each disease group. No real patients; no independent clinical or end-to-end browser validation performed.
 ## Release gate
-Obtain official 1448H guidance from KKM/TH and Saudi authorities, resolve differences and ambiguous terms with Hajj clinical lead, independently verify disease-specific criteria, provide official examiner review and run browser/mobile/PWA integration tests. Do not merge or deploy until completed. Codes shown only as historical preliminary education, never official MyVAS decisions. Module does not transmit or persist input; existing site auth is unchanged.
+Obtain official 1448H guidance from KKM/TH and Saudi authorities, resolve differences and ambiguous terms with Hajj clinical lead, independently verify disease-specific criteria, provide official examiner review and run browser/mobile/PWA integration tests. Do not enable live-patient decision support or official 2027 use until completed. Educational preview may be published with mandatory training acknowledgement, historical-only output and explicit season lock. Codes shown only as historical preliminary education, never official MyVAS decisions. Module does not transmit or persist input; existing site auth is unchanged.
