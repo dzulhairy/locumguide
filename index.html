@@ -43,6 +43,7 @@
     <p class="subtitle" data-i18n="subtitle">Search a case, scan red flags, confirm treatment, calculate selected doses, and open the source guideline.</p>
   </div>
   <div class="workspace-actions" aria-label="Clinical tools">
+    <a class="dose-toggle secondary" href="#nnjPreview" onclick="document.getElementById('nnjPreview').open=true">Neonatal Jaundice Check</a>
     <button id="doseToggle" class="dose-toggle" type="button" aria-expanded="false" aria-controls="doseTools">🧮 Dose calculator</button>
     <button id="npraSafetyToggle" class="dose-toggle" type="button" aria-expanded="false" aria-controls="npraSafety">🛡 NPRA Drug Safety</button>
     <button id="normToggle" class="dose-toggle secondary" type="button" aria-expanded="false" aria-controls="normTools">🩺 Normal values</button>
@@ -73,6 +74,7 @@
   </div>
 </section>
 <details class="tool-card" id="myHajjPreview"><summary><strong>MyHajj Screening Malaysia — preview 1447H/2026M</strong></summary><div id="myHajjModule"></div></details>
+<details class="tool-card" id="nnjPreview"><summary><strong>Neonatal Jaundice Check</strong></summary><div id="nnjModule"></div></details>
 <section id="npraSafety" class="tool-card hidden" aria-label="NPRA drug safety">
 <p class="section-kicker">Malaysia · Regulatory and clinical reference</p>
 <div class="section-title-row"><h2>NPRA Drug Safety &amp; Regulatory Checker</h2><button id="npraSafetyClose" class="lang-toggle" type="button" aria-label="Close NPRA drug safety checker">✕ Close</button></div>
@@ -625,5 +627,7 @@ ids.forEach(id=>el(id).addEventListener("input",update));el("frsReset").addEvent
 <script>document.getElementById("earDischargeJump").addEventListener("click",()=>{const p=document.getElementById("earDischargeGuide");p.open=true;p.scrollIntoView({behavior:"smooth",block:"start"});});</script>
   <script src="myhajj-engine.js?v=ed11-preview"></script>
   <script src="myhajj-ui.js?v=ed11-preview"></script>
+<script src="nnj-engine.js?v=20261224"></script>
+<script src="nnj-ui.js?v=20261224"></script>
 </body>
 </html>
